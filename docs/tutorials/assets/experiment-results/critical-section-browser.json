@@ -1,0 +1,35 @@
+{
+  "provenance": "Two genuine isolated browser Run case results. No campaign credit was awarded.",
+  "runs": [
+    {
+      "assignment": "Critical Section",
+      "case": "routine_diagnostics",
+      "case_label": "Routine diagnostics",
+      "priority_inheritance": false,
+      "native_run_id": "r7d4097ccaa18-001",
+      "QNX": "8.0.0",
+      "validity": "VALID",
+      "cleanup_verified": true,
+      "verdict": "FAIL",
+      "attempt_to_acquire_ns": 119242977,
+      "configured_priority": 20,
+      "effective_priority": 20,
+      "graph_event_detail": "Calibration resource  /  Scheduling probe  /  Observed P20"
+    },
+    {
+      "assignment": "Critical Section",
+      "case": "routine_diagnostics",
+      "case_label": "Routine diagnostics",
+      "priority_inheritance": true,
+      "native_run_id": "r0dc7fa058a60-001",
+      "QNX": "8.0.0",
+      "validity": "VALID",
+      "cleanup_verified": true,
+      "verdict": "PASS",
+      "attempt_to_acquire_ns": 5698539,
+      "configured_priority": 20,
+      "effective_priority": 50,
+      "graph_event_detail": "Calibration resource  /  Scheduling probe  /  Effective P50 sampled \u00b7 base P20  /  Previous sample P20"
+    }
+  ]
+}

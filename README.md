@@ -8,7 +8,7 @@ QNX Global Hackathon entry · **Developer Tooling & Host Tools**
 
 ![KERNEL PANIC campaign map showing fourteen Work Orders and two field-contract branches converging at Harbor Exchange](docs/media/campaign.webp)
 
-[Try the recorded demonstration](docs/EVALUATOR_QUICK_START.md#recorded-demonstration) · [Build and play on QNX](docs/INSTALLATION.md) · [Inspect native evidence](docs/VERIFICATION.md)
+[Try the recorded demonstration](docs/EVALUATOR_QUICK_START.md#recorded-demonstration) · [Build and play on QNX](docs/INSTALLATION.md) · [Inspect native evidence](docs/VERIFICATION.md) · [Hands-on QNX codelab](docs/tutorials/priority-inheritance.md)
 
 ## From commissioning to Harbor Exchange
 
@@ -45,7 +45,7 @@ The graph animates application events and paired application-level spans. CPU re
 ## Verification and documentation
 
 - [Verification and native evidence](docs/VERIFICATION.md) covers build and test results, target identity, and genuine QNX captures.
-- [Priority inheritance codelab](docs/tutorials/qnx-priority-inheritance.md) walks through a reproducible two-run mutex experiment on QNX 8.0.
+- [**When High Priority Isn't Enough**](docs/tutorials/priority-inheritance.md) is a hands-on QNX 8.0 codelab with repeated mutex experiments, native evidence, and an optional synchronous IPC comparison.
 - [Architecture](docs/ARCHITECTURE.md), [host API](docs/FRONTEND_CONTRACT.md), and [operation reference](docs/OPERATION_REFERENCE.md) explain how the workstation, validators, and executors fit together.
 - [Documentation index](docs/README.md) · [Release notes](docs/RELEASE_NOTES.md)
 

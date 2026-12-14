@@ -1,0 +1,2409 @@
+{
+  "recorded_date": "2026-12-14",
+  "native_source_revision": "68053b2e2572d8f34d0caaaaf52417c45a679e89",
+  "host": "Windows 10 22H2 x86-64",
+  "target": {
+    "sysname": "QNX",
+    "release": "8.0.0",
+    "architecture": "x86-64",
+    "virtualization": "VMware Workstation Pro 26.0.1, one vCPU",
+    "scheduling_policy": "SCHED_FIFO"
+  },
+  "toolchain": "QNX SDP 8.0.0; qcc -Vgcc_ntox86_64 (GCC 12.2.0)",
+  "method": {
+    "mutex_priorities": {
+      "holder": 20,
+      "competitor": 40,
+      "waiter": 50
+    },
+    "holder_work_units": 4000000,
+    "competitor_work_units": 80000000,
+    "variation_competitor_work_units": 20000000,
+    "attempt_to_acquire": "Application timestamp at high_waiter MUTEX_ACQUIRED minus its MUTEX_ATTEMPT timestamp from the same trial, in ns.",
+    "relative_time_origin": "First native recorded event in each trial. Includes instrumentation and scheduling overhead and does not measure CPU residency or a worst-case guarantee."
+  },
+  "runs": [
+    {
+      "workload_id": "mutex_no_inherit",
+      "label": "priority_no_inheritance",
+      "definition": "config/workloads/priority_no_inheritance.json",
+      "requested_trials": 3,
+      "returned_trials": 3,
+      "command_exit": 1,
+      "elapsed_seconds": 10.25,
+      "run_id": "r9e85a5962de8",
+      "argv": [
+        "python",
+        "scripts/workload.py",
+        "run",
+        "config/workloads/priority_no_inheritance.json",
+        "--config",
+        ".local/phase0.json",
+        "--trials",
+        "3"
+      ],
+      "trials": [
+        {
+          "trial": 1,
+          "run_id": "r9e85a5962de8-001",
+          "validity": "VALID",
+          "verdict": "FAIL",
+          "cleanup_verified": true,
+          "native_event_sha256": "72479d866b08df043c8efe1d8ac7eeb6658404afadbfa34abf5b98e8a837dc06",
+          "observations": [
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_START",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 0
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_READY",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 54413
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 55147
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_READY",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 101381
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 101841
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_READY",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 129947
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 130373
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 136309
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 140368
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 143080
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 143526
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 143965
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 145589
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_START",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 149156
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 107650014
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 107897388
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_START",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 107898061
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 114061870
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 114069268
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 114069867
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 114134764
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_COMPLETE",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 114151822
+            }
+          ],
+          "attempt_to_acquire_ns": 113923679,
+          "owner_configured_priority": 20,
+          "owner_sampled_priority": 20,
+          "cpu_completion_order": [
+            "medium_competitor",
+            "low_holder"
+          ]
+        },
+        {
+          "trial": 2,
+          "run_id": "r9e85a5962de8-002",
+          "validity": "VALID",
+          "verdict": "FAIL",
+          "cleanup_verified": true,
+          "native_event_sha256": "e3fb8b2078bcff93dd3dbd057f3660bb2828f5f618d5a286022cb1aab388bf9b",
+          "observations": [
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_START",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 0
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_READY",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 976849
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 979416
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_READY",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 2477061
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 2478533
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_READY",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 5087396
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 5088935
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 5107247
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 5112873
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 5117473
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 5118219
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 5118886
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 5121211
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_START",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 5125779
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 152469095
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 153026514
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_START",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 153027829
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 158710357
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 158728723
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 158729305
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 158888001
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_COMPLETE",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 158935797
+            }
+          ],
+          "attempt_to_acquire_ns": 153607512,
+          "owner_configured_priority": 20,
+          "owner_sampled_priority": 20,
+          "cpu_completion_order": [
+            "medium_competitor",
+            "low_holder"
+          ]
+        },
+        {
+          "trial": 3,
+          "run_id": "r9e85a5962de8-003",
+          "validity": "VALID",
+          "verdict": "FAIL",
+          "cleanup_verified": true,
+          "native_event_sha256": "ca21741d5cfa9aef16f6adf7df746f84b81a57ef5ed0e1ea257674536c467e16",
+          "observations": [
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_START",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 0
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_READY",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 52222
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 52993
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_READY",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 96925
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 97506
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_READY",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 130222
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 130693
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 138168
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 142335
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 145764
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 146335
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 146780
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 148455
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_START",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 152191
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 108894365
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 109492648
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_START",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 109603395
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 116657799
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 116669708
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 116670325
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 116764440
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_COMPLETE",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 116793226
+            }
+          ],
+          "attempt_to_acquire_ns": 116521253,
+          "owner_configured_priority": 20,
+          "owner_sampled_priority": 20,
+          "cpu_completion_order": [
+            "medium_competitor",
+            "low_holder"
+          ]
+        }
+      ]
+    },
+    {
+      "workload_id": "mutex_inherit",
+      "label": "priority_inheritance",
+      "definition": "config/workloads/priority_inheritance.json",
+      "requested_trials": 3,
+      "returned_trials": 3,
+      "command_exit": 0,
+      "elapsed_seconds": 7.94,
+      "run_id": "r6e7dab99d5cd",
+      "argv": [
+        "python",
+        "scripts/workload.py",
+        "run",
+        "config/workloads/priority_inheritance.json",
+        "--config",
+        ".local/phase0.json",
+        "--trials",
+        "3"
+      ],
+      "trials": [
+        {
+          "trial": 1,
+          "run_id": "r6e7dab99d5cd-001",
+          "validity": "VALID",
+          "verdict": "PASS",
+          "cleanup_verified": true,
+          "native_event_sha256": "337864055557631767236dc8d5edc384789853bc5914582f7311d5fff4a6e8bb",
+          "observations": [
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_START",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 0
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_READY",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 1769347
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 1770341
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_READY",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 1810192
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 1810719
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_READY",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 1835023
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 1835460
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 1839909
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 1843621
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 1847068
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 1847619
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 1848155
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 1850154
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 50,
+              "relative_ns": 1868080
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_START",
+              "requested_priority": 20,
+              "actual_priority": 50,
+              "relative_ns": 1868758
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 20,
+              "actual_priority": 50,
+              "relative_ns": 7325312
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 7338222
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 7338793
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_START",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 7465125
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 114467795
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 114711711
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_COMPLETE",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 114728118
+            }
+          ],
+          "attempt_to_acquire_ns": 5488068,
+          "owner_configured_priority": 20,
+          "owner_sampled_priority": 50,
+          "cpu_completion_order": [
+            "low_holder",
+            "medium_competitor"
+          ]
+        },
+        {
+          "trial": 2,
+          "run_id": "r6e7dab99d5cd-002",
+          "validity": "VALID",
+          "verdict": "PASS",
+          "cleanup_verified": true,
+          "native_event_sha256": "35709dd8fda5749be57c90315c487889e6d692933e68837ed35acc241cd8a282",
+          "observations": [
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_START",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 0
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_READY",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 75936
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 77182
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_READY",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 3051980
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 3055120
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_READY",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 3527728
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 3528412
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 3537967
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 3542432
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 3545505
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 3546001
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 3546570
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 3548640
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 50,
+              "relative_ns": 3554466
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_START",
+              "requested_priority": 20,
+              "actual_priority": 50,
+              "relative_ns": 3555027
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 20,
+              "actual_priority": 50,
+              "relative_ns": 9164904
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 9176775
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 9177300
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_START",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 9262731
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 120363613
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 120814733
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_COMPLETE",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 120838634
+            }
+          ],
+          "attempt_to_acquire_ns": 5628135,
+          "owner_configured_priority": 20,
+          "owner_sampled_priority": 50,
+          "cpu_completion_order": [
+            "low_holder",
+            "medium_competitor"
+          ]
+        },
+        {
+          "trial": 3,
+          "run_id": "r6e7dab99d5cd-003",
+          "validity": "VALID",
+          "verdict": "PASS",
+          "cleanup_verified": true,
+          "native_event_sha256": "f82876638cafa999e79d34aa5deac12c7e93b6d82243e3ebb9934a12e40b888b",
+          "observations": [
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_START",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 0
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_READY",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 36629
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 37258
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_READY",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 93979
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 94502
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_READY",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 133764
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 134395
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 140002
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 144160
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 147067
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 147617
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 148137
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 150178
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 50,
+              "relative_ns": 155600
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_START",
+              "requested_priority": 20,
+              "actual_priority": 50,
+              "relative_ns": 156067
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 20,
+              "actual_priority": 50,
+              "relative_ns": 6016153
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 6036957
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 6037681
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_START",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 6196248
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 112977800
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 113320612
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_COMPLETE",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 113346471
+            }
+          ],
+          "attempt_to_acquire_ns": 5886779,
+          "owner_configured_priority": 20,
+          "owner_sampled_priority": 50,
+          "cpu_completion_order": [
+            "low_holder",
+            "medium_competitor"
+          ]
+        }
+      ]
+    },
+    {
+      "workload_id": "mutex_no_inherit",
+      "label": "priority_no_inheritance_short",
+      "definition": ".local/codelab/priority_no_inheritance_short.json",
+      "requested_trials": 2,
+      "returned_trials": 2,
+      "command_exit": 1,
+      "elapsed_seconds": 5.58,
+      "run_id": "r6bf2ec20166f",
+      "argv": [
+        "python",
+        "scripts/workload.py",
+        "run",
+        ".local/codelab/priority_no_inheritance_short.json",
+        "--config",
+        ".local/phase0.json",
+        "--trials",
+        "2"
+      ],
+      "trials": [
+        {
+          "trial": 1,
+          "run_id": "r6bf2ec20166f-001",
+          "validity": "VALID",
+          "verdict": "FAIL",
+          "cleanup_verified": true,
+          "native_event_sha256": "8549398f039093ae0353b7ab31c5ec2d8c084c24683a4cad0e4b064dcb9b1725",
+          "observations": [
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_START",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 0
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_READY",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 29010
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 29528
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_READY",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 47682
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 48131
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_READY",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 68919
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 69373
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 73997
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 76962
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 79286
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 79726
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 80182
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 81865
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_START",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 85136
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 26741502
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 26998323
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_START",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 26999711
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 32334945
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 32343300
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 32343761
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 32414765
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_COMPLETE",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 32428797
+            }
+          ],
+          "attempt_to_acquire_ns": 32261435,
+          "owner_configured_priority": 20,
+          "owner_sampled_priority": 20,
+          "cpu_completion_order": [
+            "medium_competitor",
+            "low_holder"
+          ]
+        },
+        {
+          "trial": 2,
+          "run_id": "r6bf2ec20166f-002",
+          "validity": "VALID",
+          "verdict": "FAIL",
+          "cleanup_verified": true,
+          "native_event_sha256": "eab311fdecb4666ae53ca4a7def9bc1d9a70258aac170c0d3d42cc1005370f6d",
+          "observations": [
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_START",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 0
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_READY",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 52137
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 52652
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_READY",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 104467
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 105641
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_READY",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 1256997
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 1258019
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 1266920
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 1270155
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 1272820
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 1273267
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 1273735
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 1275442
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_START",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 1278878
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 28437156
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 28615200
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_START",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 28615775
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 34475884
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 34483280
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 34483721
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 34547835
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_COMPLETE",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 34562314
+            }
+          ],
+          "attempt_to_acquire_ns": 33207838,
+          "owner_configured_priority": 20,
+          "owner_sampled_priority": 20,
+          "cpu_completion_order": [
+            "medium_competitor",
+            "low_holder"
+          ]
+        }
+      ]
+    },
+    {
+      "workload_id": "mutex_inherit",
+      "label": "priority_inheritance_short",
+      "definition": ".local/codelab/priority_inheritance_short.json",
+      "requested_trials": 2,
+      "returned_trials": 2,
+      "command_exit": 0,
+      "elapsed_seconds": 6.25,
+      "run_id": "rdb6381a55ae8",
+      "argv": [
+        "python",
+        "scripts/workload.py",
+        "run",
+        ".local/codelab/priority_inheritance_short.json",
+        "--config",
+        ".local/phase0.json",
+        "--trials",
+        "2"
+      ],
+      "trials": [
+        {
+          "trial": 1,
+          "run_id": "rdb6381a55ae8-001",
+          "validity": "VALID",
+          "verdict": "PASS",
+          "cleanup_verified": true,
+          "native_event_sha256": "007007111c5e9bca6868254a697245db28d9c16e4d7d9a32fea291aefea01e85",
+          "observations": [
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_START",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 0
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_READY",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 74597
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 75503
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_READY",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 115076
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 115670
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_READY",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 163940
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 164599
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 170624
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 174557
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 177625
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 178173
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 178780
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 180785
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 50,
+              "relative_ns": 186213
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_START",
+              "requested_priority": 20,
+              "actual_priority": 50,
+              "relative_ns": 186734
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 20,
+              "actual_priority": 50,
+              "relative_ns": 7297421
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 7320878
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 7321534
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_START",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 7438415
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 48343982
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 48644947
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_COMPLETE",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 48673408
+            }
+          ],
+          "attempt_to_acquire_ns": 7140093,
+          "owner_configured_priority": 20,
+          "owner_sampled_priority": 50,
+          "cpu_completion_order": [
+            "low_holder",
+            "medium_competitor"
+          ]
+        },
+        {
+          "trial": 2,
+          "run_id": "rdb6381a55ae8-002",
+          "validity": "VALID",
+          "verdict": "PASS",
+          "cleanup_verified": true,
+          "native_event_sha256": "f34d8162973eb82c46e3b586daff3b5152714c059c1463f78602dd38eaf6b4da",
+          "observations": [
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_START",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 0
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_READY",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 26257
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 26827
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_READY",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 53075
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 53521
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_READY",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 70590
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 71025
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 75427
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 78597
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 80951
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 81396
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 81823
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ATTEMPT",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 83476
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 50,
+              "relative_ns": 88197
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_START",
+              "requested_priority": 20,
+              "actual_priority": 50,
+              "relative_ns": 88631
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 20,
+              "actual_priority": 50,
+              "relative_ns": 5415618
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_ACQUIRED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 5420569
+            },
+            {
+              "worker_id": "high_waiter",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 50,
+              "actual_priority": 50,
+              "relative_ns": 5421102
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_START",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 5461369
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 40,
+              "actual_priority": 40,
+              "relative_ns": 32690418
+            },
+            {
+              "worker_id": "low_holder",
+              "event": "MUTEX_RELEASED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 32985568
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_COMPLETE",
+              "requested_priority": -1,
+              "actual_priority": 10,
+              "relative_ns": 33002463
+            }
+          ],
+          "attempt_to_acquire_ns": 5337093,
+          "owner_configured_priority": 20,
+          "owner_sampled_priority": 50,
+          "cpu_completion_order": [
+            "low_holder",
+            "medium_competitor"
+          ]
+        }
+      ]
+    },
+    {
+      "workload_id": "message_fixed",
+      "label": "message_fixed_priority",
+      "definition": "config/workloads/message_fixed_priority.json",
+      "requested_trials": 2,
+      "returned_trials": 2,
+      "command_exit": 1,
+      "elapsed_seconds": 7.89,
+      "run_id": "raea5172aa42a",
+      "argv": [
+        "python",
+        "scripts/workload.py",
+        "run",
+        "config/workloads/message_fixed_priority.json",
+        "--config",
+        ".local/phase0.json",
+        "--trials",
+        "2"
+      ],
+      "trials": [
+        {
+          "trial": 1,
+          "run_id": "raea5172aa42a-001",
+          "validity": "VALID",
+          "verdict": "FAIL",
+          "cleanup_verified": true,
+          "native_event_sha256": "50045f7a5eb4efe5f65b6eeddc754b76b7623f76f43a5a92f91bcc7d460a0018",
+          "observations": [
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_START",
+              "requested_priority": -1,
+              "actual_priority": 20,
+              "relative_ns": 0
+            },
+            {
+              "worker_id": "server",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 2571
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_READY",
+              "requested_priority": 35,
+              "actual_priority": 35,
+              "relative_ns": 40779
+            },
+            {
+              "worker_id": "server",
+              "event": "MESSAGE_RECEIVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 782873245
+            },
+            {
+              "worker_id": "server",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 782874369
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 35,
+              "actual_priority": 35,
+              "relative_ns": 782878519
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_START",
+              "requested_priority": 35,
+              "actual_priority": 35,
+              "relative_ns": 782878987
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 35,
+              "actual_priority": 35,
+              "relative_ns": 904063654
+            },
+            {
+              "worker_id": "server",
+              "event": "CPU_START",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 904558528
+            },
+            {
+              "worker_id": "server",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 918373046
+            },
+            {
+              "worker_id": "server",
+              "event": "MESSAGE_REPLY",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 921967539
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_COMPLETE",
+              "requested_priority": -1,
+              "actual_priority": 20,
+              "relative_ns": 921975811
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_START",
+              "requested_priority": -1,
+              "actual_priority": 45,
+              "relative_ns": 782864105
+            },
+            {
+              "worker_id": "client",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 45,
+              "actual_priority": 45,
+              "relative_ns": 782865379
+            },
+            {
+              "worker_id": "client",
+              "event": "IPC_SEND_ATTEMPT",
+              "requested_priority": 45,
+              "actual_priority": 45,
+              "relative_ns": 782867340
+            },
+            {
+              "worker_id": "client",
+              "event": "IPC_COMPLETE",
+              "requested_priority": 45,
+              "actual_priority": 45,
+              "relative_ns": 918393896
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_COMPLETE",
+              "requested_priority": -1,
+              "actual_priority": 45,
+              "relative_ns": 918515785
+            }
+          ],
+          "server_base_priority": 20,
+          "server_sample_after_receive": 20,
+          "cpu_completion_order": [
+            "medium_competitor",
+            "server"
+          ]
+        },
+        {
+          "trial": 2,
+          "run_id": "raea5172aa42a-002",
+          "validity": "VALID",
+          "verdict": "FAIL",
+          "cleanup_verified": true,
+          "native_event_sha256": "48bd63485d0ca3ba8dfb7165f5fe7f66dacc8c88ea9307ecd0549db6c8eb2ea9",
+          "observations": [
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_START",
+              "requested_priority": -1,
+              "actual_priority": 20,
+              "relative_ns": 0
+            },
+            {
+              "worker_id": "server",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 1739
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_READY",
+              "requested_priority": 35,
+              "actual_priority": 35,
+              "relative_ns": 223612
+            },
+            {
+              "worker_id": "server",
+              "event": "MESSAGE_RECEIVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 682120699
+            },
+            {
+              "worker_id": "server",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 682121432
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 35,
+              "actual_priority": 35,
+              "relative_ns": 682126759
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_START",
+              "requested_priority": 35,
+              "actual_priority": 35,
+              "relative_ns": 682127178
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 35,
+              "actual_priority": 35,
+              "relative_ns": 788886260
+            },
+            {
+              "worker_id": "server",
+              "event": "CPU_START",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 789157206
+            },
+            {
+              "worker_id": "server",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 799913545
+            },
+            {
+              "worker_id": "server",
+              "event": "MESSAGE_REPLY",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 801256727
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_COMPLETE",
+              "requested_priority": -1,
+              "actual_priority": 20,
+              "relative_ns": 801261580
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_START",
+              "requested_priority": -1,
+              "actual_priority": 45,
+              "relative_ns": 682110156
+            },
+            {
+              "worker_id": "client",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 45,
+              "actual_priority": 45,
+              "relative_ns": 682111587
+            },
+            {
+              "worker_id": "client",
+              "event": "IPC_SEND_ATTEMPT",
+              "requested_priority": 45,
+              "actual_priority": 45,
+              "relative_ns": 682113918
+            },
+            {
+              "worker_id": "client",
+              "event": "IPC_COMPLETE",
+              "requested_priority": 45,
+              "actual_priority": 45,
+              "relative_ns": 799927736
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_COMPLETE",
+              "requested_priority": -1,
+              "actual_priority": 45,
+              "relative_ns": 800010136
+            }
+          ],
+          "server_base_priority": 20,
+          "server_sample_after_receive": 20,
+          "cpu_completion_order": [
+            "medium_competitor",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "workload_id": "message_inherit",
+      "label": "message_inheritance",
+      "definition": "config/workloads/message_inheritance.json",
+      "requested_trials": 2,
+      "returned_trials": 2,
+      "command_exit": 0,
+      "elapsed_seconds": 7.81,
+      "run_id": "rb012bff02cf4",
+      "argv": [
+        "python",
+        "scripts/workload.py",
+        "run",
+        "config/workloads/message_inheritance.json",
+        "--config",
+        ".local/phase0.json",
+        "--trials",
+        "2"
+      ],
+      "trials": [
+        {
+          "trial": 1,
+          "run_id": "rb012bff02cf4-001",
+          "validity": "VALID",
+          "verdict": "PASS",
+          "cleanup_verified": true,
+          "native_event_sha256": "69f654fdcee12e4e07ce41b8f0953334550069be50a32b9f15306d85866c9fe3",
+          "observations": [
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_START",
+              "requested_priority": -1,
+              "actual_priority": 20,
+              "relative_ns": 0
+            },
+            {
+              "worker_id": "server",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 1718
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_READY",
+              "requested_priority": 35,
+              "actual_priority": 35,
+              "relative_ns": 49133
+            },
+            {
+              "worker_id": "server",
+              "event": "MESSAGE_RECEIVED",
+              "requested_priority": 20,
+              "actual_priority": 45,
+              "relative_ns": 602071085
+            },
+            {
+              "worker_id": "server",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 45,
+              "relative_ns": 602071850
+            },
+            {
+              "worker_id": "server",
+              "event": "CPU_START",
+              "requested_priority": 20,
+              "actual_priority": 45,
+              "relative_ns": 602074966
+            },
+            {
+              "worker_id": "server",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 20,
+              "actual_priority": 45,
+              "relative_ns": 613114875
+            },
+            {
+              "worker_id": "server",
+              "event": "MESSAGE_REPLY",
+              "requested_priority": 20,
+              "actual_priority": 45,
+              "relative_ns": 613123210
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 35,
+              "actual_priority": 35,
+              "relative_ns": 616301641
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_START",
+              "requested_priority": 35,
+              "actual_priority": 35,
+              "relative_ns": 616302707
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 35,
+              "actual_priority": 35,
+              "relative_ns": 723574738
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_COMPLETE",
+              "requested_priority": -1,
+              "actual_priority": 45,
+              "relative_ns": 723695352
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_START",
+              "requested_priority": -1,
+              "actual_priority": 45,
+              "relative_ns": 602060005
+            },
+            {
+              "worker_id": "client",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 45,
+              "actual_priority": 45,
+              "relative_ns": 602061547
+            },
+            {
+              "worker_id": "client",
+              "event": "IPC_SEND_ATTEMPT",
+              "requested_priority": 45,
+              "actual_priority": 45,
+              "relative_ns": 602064733
+            },
+            {
+              "worker_id": "client",
+              "event": "IPC_COMPLETE",
+              "requested_priority": 45,
+              "actual_priority": 45,
+              "relative_ns": 613143948
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_COMPLETE",
+              "requested_priority": -1,
+              "actual_priority": 45,
+              "relative_ns": 613259943
+            }
+          ],
+          "server_base_priority": 20,
+          "server_sample_after_receive": 45,
+          "cpu_completion_order": [
+            "server",
+            "medium_competitor"
+          ]
+        },
+        {
+          "trial": 2,
+          "run_id": "rb012bff02cf4-002",
+          "validity": "VALID",
+          "verdict": "PASS",
+          "cleanup_verified": true,
+          "native_event_sha256": "9b2712a5381a84b5ab8fbb8ef837f549578dbd09f76d3b90ed18859cda389d3f",
+          "observations": [
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_START",
+              "requested_priority": -1,
+              "actual_priority": 20,
+              "relative_ns": 0
+            },
+            {
+              "worker_id": "server",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 20,
+              "relative_ns": 1229
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_READY",
+              "requested_priority": 35,
+              "actual_priority": 35,
+              "relative_ns": 20538
+            },
+            {
+              "worker_id": "server",
+              "event": "MESSAGE_RECEIVED",
+              "requested_priority": 20,
+              "actual_priority": 45,
+              "relative_ns": 625694408
+            },
+            {
+              "worker_id": "server",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 20,
+              "actual_priority": 45,
+              "relative_ns": 625695566
+            },
+            {
+              "worker_id": "server",
+              "event": "CPU_START",
+              "requested_priority": 20,
+              "actual_priority": 45,
+              "relative_ns": 625699913
+            },
+            {
+              "worker_id": "server",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 20,
+              "actual_priority": 45,
+              "relative_ns": 637084525
+            },
+            {
+              "worker_id": "server",
+              "event": "MESSAGE_REPLY",
+              "requested_priority": 20,
+              "actual_priority": 45,
+              "relative_ns": 637089499
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "WORKER_RELEASED",
+              "requested_priority": 35,
+              "actual_priority": 35,
+              "relative_ns": 639351939
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_START",
+              "requested_priority": 35,
+              "actual_priority": 35,
+              "relative_ns": 639352884
+            },
+            {
+              "worker_id": "medium_competitor",
+              "event": "CPU_COMPLETE",
+              "requested_priority": 35,
+              "actual_priority": 35,
+              "relative_ns": 745967509
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_COMPLETE",
+              "requested_priority": -1,
+              "actual_priority": 45,
+              "relative_ns": 746100334
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_START",
+              "requested_priority": -1,
+              "actual_priority": 45,
+              "relative_ns": 625681000
+            },
+            {
+              "worker_id": "client",
+              "event": "SCHED_OBSERVED",
+              "requested_priority": 45,
+              "actual_priority": 45,
+              "relative_ns": 625682771
+            },
+            {
+              "worker_id": "client",
+              "event": "IPC_SEND_ATTEMPT",
+              "requested_priority": 45,
+              "actual_priority": 45,
+              "relative_ns": 625686156
+            },
+            {
+              "worker_id": "client",
+              "event": "IPC_COMPLETE",
+              "requested_priority": 45,
+              "actual_priority": 45,
+              "relative_ns": 637106167
+            },
+            {
+              "worker_id": "engine",
+              "event": "WORKLOAD_COMPLETE",
+              "requested_priority": -1,
+              "actual_priority": 45,
+              "relative_ns": 637203731
+            }
+          ],
+          "server_base_priority": 20,
+          "server_sample_after_receive": 45,
+          "cpu_completion_order": [
+            "server",
+            "medium_competitor"
+          ]
+        }
+      ]
+    }
+  ]
+}

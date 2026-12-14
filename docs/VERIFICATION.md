@@ -27,7 +27,7 @@ These three historical, target-backed commissioning runs produced genuine applic
 
 The construction evidence records an earlier compatible Inspection Latch starter attempt. Evaluation used the observed outputs and reported unmet requirements. [QNX identity and verdict](../artifacts/verification/inspection-latch-starter.json) · [Application event stream](../artifacts/verification/inspection-latch-starter.jsonl)
 
-See the [priority inheritance codelab](tutorials/qnx-priority-inheritance.md) for a reproducible native comparison and [its genuine sanitized events](../artifacts/verification/priority-inheritance-codelab.json).
+See the [priority inheritance codelab](tutorials/priority-inheritance.md) for a reproducible native comparison and [its genuine sanitized events](../artifacts/verification/priority-inheritance-codelab.json).
 
 ## Reproduce the checks
 
