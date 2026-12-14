@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "assignment_id": "meter_exchange",
+  "campaign_order": 8,
+  "customer": "Hawthorn District Heating",
+  "initial_solution_id": "meter_exchange_initial",
+  "title": "Meter Exchange",
+  "briefing": "A billing meter was swapped mid-season. The replacement must publish adjusted readings at each inlet, a combined reading, and the service tag for the technician's records.",
+  "engineering_context": "The installed metering card holds eleven instructions for this entire work order. A local value stays available to later instructions in its thread, so multiple calculations can use the same reading. There are no shared memory or message ports on this card.",
+  "objective_summary": "Adjust both inlet readings, reconcile their total, and record the service tag.",
+  "requirements": [
+    "For each inlet, add the start of offset to the inclusive sum of its unit range. Publish north_adjusted and south_adjusted.",
+    "Publish combined_meter as the total of both adjusted readings and service_tag as the end of service.",
+    "Publish each result once. Publication order is unrestricted.",
+    "Fit the complete design in the installed card's eleven instruction slots."
+  ],
+  "input_cases": [
+    {
+      "id": "calibration_day",
+      "inputs": [
+        {
+          "id": "offset",
+          "start": 13,
+          "end": 20
+        },
+        {
+          "id": "north_units",
+          "start": 27,
+          "end": 30
+        },
+        {
+          "id": "south_units",
+          "start": 120,
+          "end": 124
+        },
+        {
+          "id": "service",
+          "start": 8,
+          "end": 15
+        }
+      ],
+      "expected_outputs": {
+        "north_adjusted": 127,
+        "south_adjusted": 623,
+        "combined_meter": 750,
+        "service_tag": 15
+      }
+    },
+    {
+      "id": "zero_offset",
+      "inputs": [
+        {
+          "id": "offset",
+          "start": 0,
+          "end": 0
+        },
+        {
+          "id": "north_units",
+          "start": 7,
+          "end": 7
+        },
+        {
+          "id": "south_units",
+          "start": 0,
+          "end": 0
+        },
+        {
+          "id": "service",
+          "start": 1,
+          "end": 3
+        }
+      ],
+      "expected_outputs": {
+        "north_adjusted": 7,
+        "south_adjusted": 0,
+        "combined_meter": 7,
+        "service_tag": 3
+      }
+    },
+    {
+      "id": "high_load",
+      "inputs": [
+        {
+          "id": "offset",
+          "start": 38,
+          "end": 93
+        },
+        {
+          "id": "north_units",
+          "start": 1930,
+          "end": 1980
+        },
+        {
+          "id": "south_units",
+          "start": 49998,
+          "end": 50024
+        },
+        {
+          "id": "service",
+          "start": 81,
+          "end": 150
+        }
+      ],
+      "expected_outputs": {
+        "north_adjusted": 99743,
+        "south_adjusted": 1350335,
+        "combined_meter": 1450078,
+        "service_tag": 150
+      }
+    }
+  ],
+  "budget": {
+    "max_components": 4,
+    "max_endpoints": 0,
+    "max_resources": 0,
+    "max_shared_slots": 0,
+    "max_operations_per_worker": 12,
+    "max_total_operations": 11,
+    "max_events": 1024,
+    "duration_limit_ms": 8000
+  },
+  "allowed_operations": [
+    "load_input",
+    "sum_range",
+    "arithmetic_series_sum",
+    "add_values",
+    "publish_output"
+  ],
+  "mandatory_objectives": [
+    {
+      "type": "functional_outputs",
+      "outputs": [
+        "north_adjusted",
+        "south_adjusted",
+        "combined_meter",
+        "service_tag"
+      ]
+    },
+    {
+      "type": "all_workers_complete"
+    },
+    {
+      "type": "no_unexpected_errors"
+    }
+  ],
+  "certification_trials": 1,
+  "prerequisites": [
+    "signal_marshalling"
+  ],
+  "contract_revision": 2,
+  "draft_operation_limit": 13
+}

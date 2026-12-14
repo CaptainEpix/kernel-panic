@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "puzzle_id": "assignment_01_first_shift",
+  "campaign_order": 1,
+  "title": "First Shift",
+  "briefing": "Northline Foods has one processor for its new packaging controller. A safety interlock, line-control update, and quality log all wake together at shift start. The safety interlock must finish its bounded check before either lower-importance job finishes. The submitted initial priority map is the plant's current unsatisfactory configuration.",
+  "educational_context": "QNX schedules the highest-priority ready FIFO thread first. This assignment isolates priority ordering; the workload and scheduling policy are fixed so an observed native completion order—not a declared strategy—determines success.",
+  "initial_system_configuration": {
+    "schema_version": 1,
+    "workload_id": "first-shift",
+    "experiment": "scheduling",
+    "duration_limit_ms": 25000,
+    "watchdog_ms": 30000,
+    "workers": [
+      {"id": "safety", "type": "cpu_thread", "role": "competitor", "priority": 20, "scheduling_policy": "SCHED_FIFO", "depends_on": [], "operations": [{"op": "cpu_work", "units": 2000000}]},
+      {"id": "production", "type": "cpu_thread", "role": "competitor", "priority": 30, "scheduling_policy": "SCHED_FIFO", "depends_on": [], "operations": [{"op": "cpu_work", "units": 4000000}]},
+      {"id": "quality_log", "type": "cpu_thread", "role": "competitor", "priority": 40, "scheduling_policy": "SCHED_FIFO", "depends_on": [], "operations": [{"op": "cpu_work", "units": 6000000}]}
+    ],
+    "options": {}
+  },
+  "editable_parameters": [
+    {"id": "safety_priority", "path": "workers.safety.priority", "type": "integer", "initial": 20, "minimum": 10, "maximum": 50, "values": null, "description": "Scheduling priority of the safety interlock."},
+    {"id": "production_priority", "path": "workers.production.priority", "type": "integer", "initial": 30, "minimum": 10, "maximum": 50, "values": null, "description": "Scheduling priority of the production update."},
+    {"id": "quality_priority", "path": "workers.quality_log.priority", "type": "integer", "initial": 40, "minimum": 10, "maximum": 50, "values": null, "description": "Scheduling priority of the quality log."}
+  ],
+  "locked_parameters": [
+    {"path": "workers.production.operations.0.units", "value": 4000000, "reason": "Production's fixed control calculation is part of the assigned workload."},
+    {"path": "workers.quality_log.operations.0.units", "value": 6000000, "reason": "The quality-log work cannot be removed to game the ordering objective."},
+    {"path": "workers.safety.role", "value": "competitor", "reason": "Worker roles and identities are part of the native workload contract."},
+    {"path": "workers.safety.scheduling_policy", "value": "SCHED_FIFO", "reason": "This introductory assignment isolates configurable priority; policy changes are introduced in later work."},
+    {"path": "workers.production.scheduling_policy", "value": "SCHED_FIFO", "reason": "This introductory assignment isolates configurable priority; policy changes are introduced in later work."},
+    {"path": "workers.quality_log.scheduling_policy", "value": "SCHED_FIFO", "reason": "This introductory assignment isolates configurable priority; policy changes are introduced in later work."}
+  ],
+  "engineering_constraints": [
+    {"id": "safety_priority_range", "type": "parameter_range", "parameter": "safety_priority", "minimum": 10, "maximum": 50, "description": "Use a supported native scheduling priority.", "when": null},
+    {"id": "production_priority_range", "type": "parameter_range", "parameter": "production_priority", "minimum": 10, "maximum": 50, "description": "Use a supported native scheduling priority.", "when": null},
+    {"id": "quality_priority_range", "type": "parameter_range", "parameter": "quality_priority", "minimum": 10, "maximum": 50, "description": "Use a supported native scheduling priority.", "when": null}
+  ],
+  "mandatory_objectives": [
+    {"id": "safety_before_production", "type": "event_order", "events": [{"worker_id": "safety", "event": "CPU_COMPLETE"}, {"worker_id": "production", "event": "CPU_COMPLETE"}], "description": "The safety check completes before the production update."},
+    {"id": "safety_before_quality", "type": "event_order", "events": [{"worker_id": "safety", "event": "CPU_COMPLETE"}, {"worker_id": "quality_log", "event": "CPU_COMPLETE"}], "description": "The safety check completes before quality logging."},
+    {"id": "all_workers_finish", "type": "all_workers_completed", "description": "All three native workers finish successfully."},
+    {"id": "no_worker_errors", "type": "no_unexpected_errors", "description": "The native run has no unexpected worker errors."}
+  ],
+  "optional_optimization_objectives": [
+    {"id": "priority_change_report", "type": "report_metric", "metric": "priority_adjustments", "description": "Review the number and magnitude of priority changes; lower priority is not automatically better."},
+    {"id": "repeatability_report", "type": "report_metric", "metric": "completion_consistency", "description": "Review whether the observed objective results repeat across trials."}
+  ],
+  "evaluation_cases": [
+    {"case_id": "steady_shift", "title": "Steady shift", "scenario": "All three FIFO workers become ready together; production and quality work continue after the bounded interlock check.", "workload_overrides": {"workers.production.operations.0.units": 40000000, "workers.quality_log.operations.0.units": 60000000}},
+    {"case_id": "line_surge", "title": "Line surge", "scenario": "Production and logging load increase further while the safety check remains fixed.", "workload_overrides": {"workers.production.operations.0.units": 80000000, "workers.quality_log.operations.0.units": 120000000}}
+  ],
+  "certification_trials": 1,
+  "tutorial_text": "Inspect the three fixed FIFO workers and change only their priorities. Predict the order in which the safety check and other work may complete, then Run against QNX and compare the recorded completion events. Certification tests a second workload case without changing your priority configuration.",
+  "technical_explanation": "This is a constrained scheduling exercise, not a functional optimization puzzle: its CPU operations are fixed and there is no claim that reducing work preserves customer behavior. QNX's highest-priority ready FIFO thread runs first, but the result is accepted only when all required native worker events show safety completion before both competing responsibilities; application events do not constitute a complete scheduler trace. Different priority values that cause the same observed order are equivalent for this assignment."
+}

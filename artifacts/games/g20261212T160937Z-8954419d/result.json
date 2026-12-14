@@ -1,0 +1,1487 @@
+{
+  "behavioral_objectives": [
+    {
+      "case_id": "routine_diagnostics",
+      "description": "Maintenance acquires the shared resource before the controller waits.",
+      "diagnostic": "Maintenance acquires the shared resource before the controller waits.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "maintenance_owns_resource",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "required_event"
+    },
+    {
+      "case_id": "routine_diagnostics",
+      "description": "The controller's native mutex attempt is observed.",
+      "diagnostic": "The controller's native mutex attempt is observed.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "controller_contends",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "required_event"
+    },
+    {
+      "case_id": "routine_diagnostics",
+      "description": "After maintenance releases the lock, the waiting controller acquires it.",
+      "diagnostic": "After maintenance releases the lock, the waiting controller acquires it.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "controller_gets_resource",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "required_event"
+    },
+    {
+      "case_id": "routine_diagnostics",
+      "description": "The resource holder completes its critical CPU work before diagnostics finish.",
+      "diagnostic": "Observed order: diagnostic CPU_COMPLETE (+0.0 µs) → maintenance CPU_COMPLETE (+5.85 ms); required order: maintenance CPU_COMPLETE → diagnostic CPU_COMPLETE.",
+      "evaluated_trials": 1,
+      "failed_trials": 1,
+      "id": "critical_before_diag",
+      "passed_trials": 0,
+      "status": "FAIL",
+      "type": "event_order"
+    },
+    {
+      "case_id": "routine_diagnostics",
+      "description": "All native workers complete successfully.",
+      "diagnostic": "All native workers complete successfully.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "all_workers_finish",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "all_workers_completed"
+    },
+    {
+      "case_id": "routine_diagnostics",
+      "description": "The native workload reports no worker errors.",
+      "diagnostic": "The native workload reports no worker errors.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "no_worker_errors",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "no_unexpected_errors"
+    },
+    {
+      "case_id": "deep_diagnostics",
+      "description": "Maintenance acquires the shared resource before the controller waits.",
+      "diagnostic": "Maintenance acquires the shared resource before the controller waits.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "maintenance_owns_resource",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "required_event"
+    },
+    {
+      "case_id": "deep_diagnostics",
+      "description": "The controller's native mutex attempt is observed.",
+      "diagnostic": "The controller's native mutex attempt is observed.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "controller_contends",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "required_event"
+    },
+    {
+      "case_id": "deep_diagnostics",
+      "description": "After maintenance releases the lock, the waiting controller acquires it.",
+      "diagnostic": "After maintenance releases the lock, the waiting controller acquires it.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "controller_gets_resource",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "required_event"
+    },
+    {
+      "case_id": "deep_diagnostics",
+      "description": "The resource holder completes its critical CPU work before diagnostics finish.",
+      "diagnostic": "Observed order: diagnostic CPU_COMPLETE (+0.0 µs) → maintenance CPU_COMPLETE (+6.49 ms); required order: maintenance CPU_COMPLETE → diagnostic CPU_COMPLETE.",
+      "evaluated_trials": 1,
+      "failed_trials": 1,
+      "id": "critical_before_diag",
+      "passed_trials": 0,
+      "status": "FAIL",
+      "type": "event_order"
+    },
+    {
+      "case_id": "deep_diagnostics",
+      "description": "All native workers complete successfully.",
+      "diagnostic": "All native workers complete successfully.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "all_workers_finish",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "all_workers_completed"
+    },
+    {
+      "case_id": "deep_diagnostics",
+      "description": "The native workload reports no worker errors.",
+      "diagnostic": "The native workload reports no worker errors.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "no_worker_errors",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "no_unexpected_errors"
+    }
+  ],
+  "cancelled": false,
+  "certification_trials_required": 1,
+  "cleanup_verified": true,
+  "created_at_utc": "2026-12-12T16:09:37Z",
+  "diagnostics": [
+    "Observed order: diagnostic CPU_COMPLETE (+0.0 µs) → maintenance CPU_COMPLETE (+5.85 ms); required order: maintenance CPU_COMPLETE → diagnostic CPU_COMPLETE.",
+    "Observed order: diagnostic CPU_COMPLETE (+0.0 µs) → maintenance CPU_COMPLETE (+6.49 ms); required order: maintenance CPU_COMPLETE → diagnostic CPU_COMPLETE."
+  ],
+  "end_to_end_latency_ms": 15117.65,
+  "engineering_constraints": [
+    {
+      "applicable": true,
+      "description": "Keep diagnostics below the controller and within the safe player range.",
+      "diagnostic": "Value is within the engineering envelope.",
+      "id": "diagnostic_priority_envelope",
+      "observed": 40,
+      "passed": true
+    },
+    {
+      "applicable": true,
+      "description": "Preserve low maintenance, medium diagnostic, and high controller base priorities.",
+      "diagnostic": "Values satisfy the required strict ordering.",
+      "id": "priority_relationship",
+      "observed": [
+        20,
+        40,
+        50
+      ],
+      "passed": true
+    }
+  ],
+  "evaluation_cases": [
+    {
+      "cancelled": false,
+      "case_id": "routine_diagnostics",
+      "cleanup_verified": true,
+      "counts": {
+        "FAIL": 1,
+        "INCONCLUSIVE": 0,
+        "INFRASTRUCTURE_ERROR": 0,
+        "PASS": 0
+      },
+      "evidence_directories": [
+        "artifacts/workloads/r07765a5bcf0d/trial-001"
+      ],
+      "infrastructure_error": null,
+      "scenario": "A bounded diagnostic pass competes with the shared-resource holder.",
+      "stage_timings_ms": {
+        "build_cache_reused": true,
+        "cancel_watchdog_ms": 0.0,
+        "cleanup_ms": 1586.292,
+        "deployment_ms": 2528.775,
+        "engine_evaluation_ms": 0.104,
+        "event_parse_ms": 0.785,
+        "game_evaluation_ms": 15.074,
+        "host_spec_validation_ms": 0.33,
+        "native_build_ms": 11.697,
+        "native_execution_event_span_ns": [
+          134245015
+        ],
+        "remote_process_startup_ms": 702.873,
+        "remote_process_wait_ms": 1435.59,
+        "target_identity_check_ms": 891.61,
+        "telemetry_retrieval_ms": 589.162,
+        "vm_start_ms": 0.0
+      },
+      "status": "FAIL",
+      "title": "Routine diagnostics",
+      "trials": [
+        {
+          "base_and_effective_priorities": [
+            {
+              "detail": "barrier",
+              "effective_priority": 20,
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "t_ns": 232751892184582,
+              "worker_id": "maintenance"
+            },
+            {
+              "detail": "thread_start",
+              "effective_priority": 20,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "t_ns": 232751892186754,
+              "worker_id": "maintenance"
+            },
+            {
+              "detail": "barrier",
+              "effective_priority": 50,
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "t_ns": 232751894495614,
+              "worker_id": "controller"
+            },
+            {
+              "detail": "thread_start",
+              "effective_priority": 50,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "t_ns": 232751894497285,
+              "worker_id": "controller"
+            },
+            {
+              "detail": "barrier",
+              "effective_priority": 40,
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "t_ns": 232751897815370,
+              "worker_id": "diagnostic"
+            },
+            {
+              "detail": "thread_start",
+              "effective_priority": 40,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "t_ns": 232751897817244,
+              "worker_id": "diagnostic"
+            },
+            {
+              "detail": "mutex_contention",
+              "effective_priority": 20,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "t_ns": 232752018656122,
+              "worker_id": "maintenance"
+            }
+          ],
+          "cancelled": false,
+          "completion_order": [
+            "diagnostic",
+            "controller",
+            "maintenance"
+          ],
+          "diagnostics": [
+            "Observed order: diagnostic CPU_COMPLETE (+0.0 µs) → maintenance CPU_COMPLETE (+5.85 ms); required order: maintenance CPU_COMPLETE → diagnostic CPU_COMPLETE."
+          ],
+          "evidence_directory": "artifacts/workloads/r07765a5bcf0d/trial-001",
+          "execution_validity": "VALID",
+          "native_execution": true,
+          "native_output": "{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"engine\",\"event\":\"WORKLOAD_START\",\"t_ns\":232751890247378,\"requested_priority\":-1,\"actual_priority\":10,\"policy\":\"SCHED_RR\",\"detail\":\"priority_inversion\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"maintenance\",\"event\":\"WORKER_CREATE\",\"t_ns\":232751890252681,\"requested_priority\":20,\"actual_priority\":-1,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"maintenance\",\"event\":\"WORKER_READY\",\"t_ns\":232751892184582,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"maintenance\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232751892186754,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread_start\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"controller\",\"event\":\"WORKER_CREATE\",\"t_ns\":232751892195731,\"requested_priority\":50,\"actual_priority\":-1,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"controller\",\"event\":\"WORKER_READY\",\"t_ns\":232751894495614,\"requested_priority\":50,\"actual_priority\":50,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"controller\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232751894497285,\"requested_priority\":50,\"actual_priority\":50,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread_start\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"diagnostic\",\"event\":\"WORKER_CREATE\",\"t_ns\":232751894518460,\"requested_priority\":40,\"actual_priority\":-1,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"diagnostic\",\"event\":\"WORKER_READY\",\"t_ns\":232751897815370,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"diagnostic\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232751897817244,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread_start\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"controller\",\"event\":\"WORKER_RELEASED\",\"t_ns\":232751897835367,\"requested_priority\":50,\"actual_priority\":50,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"diagnostic\",\"event\":\"WORKER_RELEASED\",\"t_ns\":232751897841765,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"maintenance\",\"event\":\"WORKER_RELEASED\",\"t_ns\":232751897846327,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"maintenance\",\"event\":\"MUTEX_ATTEMPT\",\"t_ns\":232751897847713,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"shared_resource\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"maintenance\",\"event\":\"MUTEX_ACQUIRED\",\"t_ns\":232751897849710,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"shared_resource\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"controller\",\"event\":\"MUTEX_ATTEMPT\",\"t_ns\":232751897852036,\"requested_priority\":50,\"actual_priority\":50,\"policy\":\"SCHED_FIFO\",\"detail\":\"shared_resource\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"diagnostic\",\"event\":\"CPU_START\",\"t_ns\":232751897856646,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"competing\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"diagnostic\",\"event\":\"CPU_COMPLETE\",\"t_ns\":232752018478825,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"competing\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"diagnostic\",\"event\":\"WORKER_COMPLETE\",\"t_ns\":232752018479821,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"maintenance\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232752018656122,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"mutex_contention\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"maintenance\",\"event\":\"CPU_START\",\"t_ns\":232752018657046,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"critical_section\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"maintenance\",\"event\":\"CPU_COMPLETE\",\"t_ns\":232752024330974,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"critical_section\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"controller\",\"event\":\"MUTEX_ACQUIRED\",\"t_ns\":232752024342711,\"requested_priority\":50,\"actual_priority\":50,\"policy\":\"SCHED_FIFO\",\"detail\":\"shared_resource\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"controller\",\"event\":\"MUTEX_RELEASED\",\"t_ns\":232752024343155,\"requested_priority\":50,\"actual_priority\":50,\"policy\":\"SCHED_FIFO\",\"detail\":\"shared_resource\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"controller\",\"event\":\"WORKER_COMPLETE\",\"t_ns\":232752024343647,\"requested_priority\":50,\"actual_priority\":50,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"maintenance\",\"event\":\"MUTEX_RELEASED\",\"t_ns\":232752024440331,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"shared_resource\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"maintenance\",\"event\":\"WORKER_COMPLETE\",\"t_ns\":232752024441253,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\n{\"schema_version\":1,\"run_id\":\"r07765a5bcf0d-001\",\"worker_id\":\"engine\",\"event\":\"WORKLOAD_COMPLETE\",\"t_ns\":232752024492393,\"requested_priority\":-1,\"actual_priority\":10,\"policy\":\"SCHED_RR\",\"detail\":\"ok\"}",
+          "objectives": [
+            {
+              "description": "Maintenance acquires the shared resource before the controller waits.",
+              "diagnostic": "Maintenance acquires the shared resource before the controller waits.",
+              "id": "maintenance_owns_resource",
+              "observed": {
+                "actual_priority": 20,
+                "detail": "shared_resource",
+                "event": "MUTEX_ACQUIRED",
+                "policy": "SCHED_FIFO",
+                "requested_priority": 20,
+                "run_id": "r07765a5bcf0d-001",
+                "schema_version": 1,
+                "t_ns": 232751897849710,
+                "worker_id": "maintenance"
+              },
+              "passed": true,
+              "type": "required_event"
+            },
+            {
+              "description": "The controller's native mutex attempt is observed.",
+              "diagnostic": "The controller's native mutex attempt is observed.",
+              "id": "controller_contends",
+              "observed": {
+                "actual_priority": 50,
+                "detail": "shared_resource",
+                "event": "MUTEX_ATTEMPT",
+                "policy": "SCHED_FIFO",
+                "requested_priority": 50,
+                "run_id": "r07765a5bcf0d-001",
+                "schema_version": 1,
+                "t_ns": 232751897852036,
+                "worker_id": "controller"
+              },
+              "passed": true,
+              "type": "required_event"
+            },
+            {
+              "description": "After maintenance releases the lock, the waiting controller acquires it.",
+              "diagnostic": "After maintenance releases the lock, the waiting controller acquires it.",
+              "id": "controller_gets_resource",
+              "observed": {
+                "actual_priority": 50,
+                "detail": "shared_resource",
+                "event": "MUTEX_ACQUIRED",
+                "policy": "SCHED_FIFO",
+                "requested_priority": 50,
+                "run_id": "r07765a5bcf0d-001",
+                "schema_version": 1,
+                "t_ns": 232752024342711,
+                "worker_id": "controller"
+              },
+              "passed": true,
+              "type": "required_event"
+            },
+            {
+              "description": "The resource holder completes its critical CPU work before diagnostics finish.",
+              "diagnostic": "Observed order: diagnostic CPU_COMPLETE (+0.0 µs) → maintenance CPU_COMPLETE (+5.85 ms); required order: maintenance CPU_COMPLETE → diagnostic CPU_COMPLETE.",
+              "id": "critical_before_diag",
+              "observed": [
+                232752024330974,
+                232752018478825
+              ],
+              "passed": false,
+              "type": "event_order"
+            },
+            {
+              "description": "All native workers complete successfully.",
+              "diagnostic": "All native workers complete successfully.",
+              "id": "all_workers_finish",
+              "observed": [
+                "controller",
+                "diagnostic",
+                "maintenance"
+              ],
+              "passed": true,
+              "type": "all_workers_completed"
+            },
+            {
+              "description": "The native workload reports no worker errors.",
+              "diagnostic": "The native workload reports no worker errors.",
+              "id": "no_worker_errors",
+              "observed": [],
+              "passed": true,
+              "type": "no_unexpected_errors"
+            }
+          ],
+          "performance_metrics": {
+            "cpu_work_median_ns": 63148053,
+            "cpu_work_ns": [
+              120622179,
+              5673928
+            ],
+            "elapsed_ns": 134245015,
+            "ipc_response_latency_ns": null
+          },
+          "puzzle_satisfaction": "NOT_SATISFIED",
+          "run_id": "r07765a5bcf0d-001",
+          "status": "FAIL",
+          "synchronization_events": [
+            {
+              "actual_priority": 20,
+              "detail": "shared_resource",
+              "event": "MUTEX_ATTEMPT",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751897847713,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "shared_resource",
+              "event": "MUTEX_ACQUIRED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751897849710,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "shared_resource",
+              "event": "MUTEX_ATTEMPT",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751897852036,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "shared_resource",
+              "event": "MUTEX_ACQUIRED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232752024342711,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "shared_resource",
+              "event": "MUTEX_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232752024343155,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "shared_resource",
+              "event": "MUTEX_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232752024440331,
+              "worker_id": "maintenance"
+            }
+          ],
+          "target_identity": {
+            "release": "8.0.0",
+            "sysname": "QNX",
+            "verified_qnx_8_0": true
+          },
+          "trial": 1,
+          "worker_events": [
+            {
+              "actual_priority": 10,
+              "detail": "priority_inversion",
+              "event": "WORKLOAD_START",
+              "policy": "SCHED_RR",
+              "requested_priority": -1,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751890247378,
+              "worker_id": "engine"
+            },
+            {
+              "actual_priority": -1,
+              "detail": "thread",
+              "event": "WORKER_CREATE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751890252681,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "barrier",
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751892184582,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "thread_start",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751892186754,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": -1,
+              "detail": "thread",
+              "event": "WORKER_CREATE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751892195731,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "barrier",
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751894495614,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "thread_start",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751894497285,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": -1,
+              "detail": "thread",
+              "event": "WORKER_CREATE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751894518460,
+              "worker_id": "diagnostic"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "barrier",
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751897815370,
+              "worker_id": "diagnostic"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "thread_start",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751897817244,
+              "worker_id": "diagnostic"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "barrier",
+              "event": "WORKER_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751897835367,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "barrier",
+              "event": "WORKER_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751897841765,
+              "worker_id": "diagnostic"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "barrier",
+              "event": "WORKER_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751897846327,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "shared_resource",
+              "event": "MUTEX_ATTEMPT",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751897847713,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "shared_resource",
+              "event": "MUTEX_ACQUIRED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751897849710,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "shared_resource",
+              "event": "MUTEX_ATTEMPT",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751897852036,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "competing",
+              "event": "CPU_START",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232751897856646,
+              "worker_id": "diagnostic"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "competing",
+              "event": "CPU_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232752018478825,
+              "worker_id": "diagnostic"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "ok",
+              "event": "WORKER_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232752018479821,
+              "worker_id": "diagnostic"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "mutex_contention",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232752018656122,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "critical_section",
+              "event": "CPU_START",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232752018657046,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "critical_section",
+              "event": "CPU_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232752024330974,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "shared_resource",
+              "event": "MUTEX_ACQUIRED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232752024342711,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "shared_resource",
+              "event": "MUTEX_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232752024343155,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "ok",
+              "event": "WORKER_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232752024343647,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "shared_resource",
+              "event": "MUTEX_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232752024440331,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "ok",
+              "event": "WORKER_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232752024441253,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 10,
+              "detail": "ok",
+              "event": "WORKLOAD_COMPLETE",
+              "policy": "SCHED_RR",
+              "requested_priority": -1,
+              "run_id": "r07765a5bcf0d-001",
+              "schema_version": 1,
+              "t_ns": 232752024492393,
+              "worker_id": "engine"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cancelled": false,
+      "case_id": "deep_diagnostics",
+      "cleanup_verified": true,
+      "counts": {
+        "FAIL": 1,
+        "INCONCLUSIVE": 0,
+        "INFRASTRUCTURE_ERROR": 0,
+        "PASS": 0
+      },
+      "evidence_directories": [
+        "artifacts/workloads/rbe229ae8b045/trial-001"
+      ],
+      "infrastructure_error": null,
+      "scenario": "The diagnostic CPU budget grows while the critical section remains unchanged.",
+      "stage_timings_ms": {
+        "build_cache_reused": true,
+        "cancel_watchdog_ms": 0.0,
+        "cleanup_ms": 1460.643,
+        "deployment_ms": 2253.155,
+        "engine_evaluation_ms": 0.135,
+        "event_parse_ms": 0.747,
+        "game_evaluation_ms": 16.525,
+        "host_spec_validation_ms": 0.404,
+        "native_build_ms": 7.509,
+        "native_execution_event_span_ns": [
+          205280295
+        ],
+        "remote_process_startup_ms": 733.6,
+        "remote_process_wait_ms": 1366.768,
+        "target_identity_check_ms": 787.923,
+        "telemetry_retrieval_ms": 593.854,
+        "vm_start_ms": 0.0
+      },
+      "status": "FAIL",
+      "title": "Deep diagnostics",
+      "trials": [
+        {
+          "base_and_effective_priorities": [
+            {
+              "detail": "barrier",
+              "effective_priority": 20,
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "t_ns": 232759252291188,
+              "worker_id": "maintenance"
+            },
+            {
+              "detail": "thread_start",
+              "effective_priority": 20,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "t_ns": 232759252293221,
+              "worker_id": "maintenance"
+            },
+            {
+              "detail": "barrier",
+              "effective_priority": 50,
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "t_ns": 232759253741410,
+              "worker_id": "controller"
+            },
+            {
+              "detail": "thread_start",
+              "effective_priority": 50,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "t_ns": 232759253743138,
+              "worker_id": "controller"
+            },
+            {
+              "detail": "barrier",
+              "effective_priority": 40,
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "t_ns": 232759260804779,
+              "worker_id": "diagnostic"
+            },
+            {
+              "detail": "thread_start",
+              "effective_priority": 40,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "t_ns": 232759260806440,
+              "worker_id": "diagnostic"
+            },
+            {
+              "detail": "mutex_contention",
+              "effective_priority": 20,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "t_ns": 232759449318035,
+              "worker_id": "maintenance"
+            }
+          ],
+          "cancelled": false,
+          "completion_order": [
+            "diagnostic",
+            "controller",
+            "maintenance"
+          ],
+          "diagnostics": [
+            "Observed order: diagnostic CPU_COMPLETE (+0.0 µs) → maintenance CPU_COMPLETE (+6.49 ms); required order: maintenance CPU_COMPLETE → diagnostic CPU_COMPLETE."
+          ],
+          "evidence_directory": "artifacts/workloads/rbe229ae8b045/trial-001",
+          "execution_validity": "VALID",
+          "native_execution": true,
+          "native_output": "{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"engine\",\"event\":\"WORKLOAD_START\",\"t_ns\":232759250281454,\"requested_priority\":-1,\"actual_priority\":10,\"policy\":\"SCHED_RR\",\"detail\":\"priority_inversion\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"maintenance\",\"event\":\"WORKER_CREATE\",\"t_ns\":232759250286725,\"requested_priority\":20,\"actual_priority\":-1,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"maintenance\",\"event\":\"WORKER_READY\",\"t_ns\":232759252291188,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"maintenance\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232759252293221,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread_start\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"controller\",\"event\":\"WORKER_CREATE\",\"t_ns\":232759252301081,\"requested_priority\":50,\"actual_priority\":-1,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"controller\",\"event\":\"WORKER_READY\",\"t_ns\":232759253741410,\"requested_priority\":50,\"actual_priority\":50,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"controller\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232759253743138,\"requested_priority\":50,\"actual_priority\":50,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread_start\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"diagnostic\",\"event\":\"WORKER_CREATE\",\"t_ns\":232759253756360,\"requested_priority\":40,\"actual_priority\":-1,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"diagnostic\",\"event\":\"WORKER_READY\",\"t_ns\":232759260804779,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"diagnostic\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232759260806440,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread_start\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"controller\",\"event\":\"WORKER_RELEASED\",\"t_ns\":232759260821359,\"requested_priority\":50,\"actual_priority\":50,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"diagnostic\",\"event\":\"WORKER_RELEASED\",\"t_ns\":232759260826532,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"maintenance\",\"event\":\"WORKER_RELEASED\",\"t_ns\":232759260830491,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"maintenance\",\"event\":\"MUTEX_ATTEMPT\",\"t_ns\":232759260830955,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"shared_resource\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"maintenance\",\"event\":\"MUTEX_ACQUIRED\",\"t_ns\":232759260831410,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"shared_resource\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"controller\",\"event\":\"MUTEX_ATTEMPT\",\"t_ns\":232759260833075,\"requested_priority\":50,\"actual_priority\":50,\"policy\":\"SCHED_FIFO\",\"detail\":\"shared_resource\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"diagnostic\",\"event\":\"CPU_START\",\"t_ns\":232759260836365,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"competing\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"diagnostic\",\"event\":\"CPU_COMPLETE\",\"t_ns\":232759448830873,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"competing\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"diagnostic\",\"event\":\"WORKER_COMPLETE\",\"t_ns\":232759448833975,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"maintenance\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232759449318035,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"mutex_contention\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"maintenance\",\"event\":\"CPU_START\",\"t_ns\":232759449319093,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"critical_section\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"maintenance\",\"event\":\"CPU_COMPLETE\",\"t_ns\":232759455321662,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"critical_section\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"controller\",\"event\":\"MUTEX_ACQUIRED\",\"t_ns\":232759455343546,\"requested_priority\":50,\"actual_priority\":50,\"policy\":\"SCHED_FIFO\",\"detail\":\"shared_resource\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"controller\",\"event\":\"MUTEX_RELEASED\",\"t_ns\":232759455344919,\"requested_priority\":50,\"actual_priority\":50,\"policy\":\"SCHED_FIFO\",\"detail\":\"shared_resource\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"controller\",\"event\":\"WORKER_COMPLETE\",\"t_ns\":232759455345578,\"requested_priority\":50,\"actual_priority\":50,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"maintenance\",\"event\":\"MUTEX_RELEASED\",\"t_ns\":232759455514102,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"shared_resource\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"maintenance\",\"event\":\"WORKER_COMPLETE\",\"t_ns\":232759455515810,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\n{\"schema_version\":1,\"run_id\":\"rbe229ae8b045-001\",\"worker_id\":\"engine\",\"event\":\"WORKLOAD_COMPLETE\",\"t_ns\":232759455561749,\"requested_priority\":-1,\"actual_priority\":10,\"policy\":\"SCHED_RR\",\"detail\":\"ok\"}",
+          "objectives": [
+            {
+              "description": "Maintenance acquires the shared resource before the controller waits.",
+              "diagnostic": "Maintenance acquires the shared resource before the controller waits.",
+              "id": "maintenance_owns_resource",
+              "observed": {
+                "actual_priority": 20,
+                "detail": "shared_resource",
+                "event": "MUTEX_ACQUIRED",
+                "policy": "SCHED_FIFO",
+                "requested_priority": 20,
+                "run_id": "rbe229ae8b045-001",
+                "schema_version": 1,
+                "t_ns": 232759260831410,
+                "worker_id": "maintenance"
+              },
+              "passed": true,
+              "type": "required_event"
+            },
+            {
+              "description": "The controller's native mutex attempt is observed.",
+              "diagnostic": "The controller's native mutex attempt is observed.",
+              "id": "controller_contends",
+              "observed": {
+                "actual_priority": 50,
+                "detail": "shared_resource",
+                "event": "MUTEX_ATTEMPT",
+                "policy": "SCHED_FIFO",
+                "requested_priority": 50,
+                "run_id": "rbe229ae8b045-001",
+                "schema_version": 1,
+                "t_ns": 232759260833075,
+                "worker_id": "controller"
+              },
+              "passed": true,
+              "type": "required_event"
+            },
+            {
+              "description": "After maintenance releases the lock, the waiting controller acquires it.",
+              "diagnostic": "After maintenance releases the lock, the waiting controller acquires it.",
+              "id": "controller_gets_resource",
+              "observed": {
+                "actual_priority": 50,
+                "detail": "shared_resource",
+                "event": "MUTEX_ACQUIRED",
+                "policy": "SCHED_FIFO",
+                "requested_priority": 50,
+                "run_id": "rbe229ae8b045-001",
+                "schema_version": 1,
+                "t_ns": 232759455343546,
+                "worker_id": "controller"
+              },
+              "passed": true,
+              "type": "required_event"
+            },
+            {
+              "description": "The resource holder completes its critical CPU work before diagnostics finish.",
+              "diagnostic": "Observed order: diagnostic CPU_COMPLETE (+0.0 µs) → maintenance CPU_COMPLETE (+6.49 ms); required order: maintenance CPU_COMPLETE → diagnostic CPU_COMPLETE.",
+              "id": "critical_before_diag",
+              "observed": [
+                232759455321662,
+                232759448830873
+              ],
+              "passed": false,
+              "type": "event_order"
+            },
+            {
+              "description": "All native workers complete successfully.",
+              "diagnostic": "All native workers complete successfully.",
+              "id": "all_workers_finish",
+              "observed": [
+                "controller",
+                "diagnostic",
+                "maintenance"
+              ],
+              "passed": true,
+              "type": "all_workers_completed"
+            },
+            {
+              "description": "The native workload reports no worker errors.",
+              "diagnostic": "The native workload reports no worker errors.",
+              "id": "no_worker_errors",
+              "observed": [],
+              "passed": true,
+              "type": "no_unexpected_errors"
+            }
+          ],
+          "performance_metrics": {
+            "cpu_work_median_ns": 96998538,
+            "cpu_work_ns": [
+              187994508,
+              6002569
+            ],
+            "elapsed_ns": 205280295,
+            "ipc_response_latency_ns": null
+          },
+          "puzzle_satisfaction": "NOT_SATISFIED",
+          "run_id": "rbe229ae8b045-001",
+          "status": "FAIL",
+          "synchronization_events": [
+            {
+              "actual_priority": 20,
+              "detail": "shared_resource",
+              "event": "MUTEX_ATTEMPT",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759260830955,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "shared_resource",
+              "event": "MUTEX_ACQUIRED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759260831410,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "shared_resource",
+              "event": "MUTEX_ATTEMPT",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759260833075,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "shared_resource",
+              "event": "MUTEX_ACQUIRED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759455343546,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "shared_resource",
+              "event": "MUTEX_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759455344919,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "shared_resource",
+              "event": "MUTEX_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759455514102,
+              "worker_id": "maintenance"
+            }
+          ],
+          "target_identity": {
+            "release": "8.0.0",
+            "sysname": "QNX",
+            "verified_qnx_8_0": true
+          },
+          "trial": 1,
+          "worker_events": [
+            {
+              "actual_priority": 10,
+              "detail": "priority_inversion",
+              "event": "WORKLOAD_START",
+              "policy": "SCHED_RR",
+              "requested_priority": -1,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759250281454,
+              "worker_id": "engine"
+            },
+            {
+              "actual_priority": -1,
+              "detail": "thread",
+              "event": "WORKER_CREATE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759250286725,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "barrier",
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759252291188,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "thread_start",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759252293221,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": -1,
+              "detail": "thread",
+              "event": "WORKER_CREATE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759252301081,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "barrier",
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759253741410,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "thread_start",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759253743138,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": -1,
+              "detail": "thread",
+              "event": "WORKER_CREATE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759253756360,
+              "worker_id": "diagnostic"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "barrier",
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759260804779,
+              "worker_id": "diagnostic"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "thread_start",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759260806440,
+              "worker_id": "diagnostic"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "barrier",
+              "event": "WORKER_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759260821359,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "barrier",
+              "event": "WORKER_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759260826532,
+              "worker_id": "diagnostic"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "barrier",
+              "event": "WORKER_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759260830491,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "shared_resource",
+              "event": "MUTEX_ATTEMPT",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759260830955,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "shared_resource",
+              "event": "MUTEX_ACQUIRED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759260831410,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "shared_resource",
+              "event": "MUTEX_ATTEMPT",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759260833075,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "competing",
+              "event": "CPU_START",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759260836365,
+              "worker_id": "diagnostic"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "competing",
+              "event": "CPU_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759448830873,
+              "worker_id": "diagnostic"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "ok",
+              "event": "WORKER_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759448833975,
+              "worker_id": "diagnostic"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "mutex_contention",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759449318035,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "critical_section",
+              "event": "CPU_START",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759449319093,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "critical_section",
+              "event": "CPU_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759455321662,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "shared_resource",
+              "event": "MUTEX_ACQUIRED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759455343546,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "shared_resource",
+              "event": "MUTEX_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759455344919,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 50,
+              "detail": "ok",
+              "event": "WORKER_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 50,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759455345578,
+              "worker_id": "controller"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "shared_resource",
+              "event": "MUTEX_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759455514102,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "ok",
+              "event": "WORKER_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759455515810,
+              "worker_id": "maintenance"
+            },
+            {
+              "actual_priority": 10,
+              "detail": "ok",
+              "event": "WORKLOAD_COMPLETE",
+              "policy": "SCHED_RR",
+              "requested_priority": -1,
+              "run_id": "rbe229ae8b045-001",
+              "schema_version": 1,
+              "t_ns": 232759455561749,
+              "worker_id": "engine"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evaluation_scope": "ALL_CASES",
+  "execution_timing": {
+    "cases": [
+      {
+        "case_id": "routine_diagnostics",
+        "stages_ms": {
+          "build_cache_reused": true,
+          "cancel_watchdog_ms": 0.0,
+          "cleanup_ms": 1586.292,
+          "deployment_ms": 2528.775,
+          "engine_evaluation_ms": 0.104,
+          "event_parse_ms": 0.785,
+          "game_evaluation_ms": 15.074,
+          "host_spec_validation_ms": 0.33,
+          "native_build_ms": 11.697,
+          "native_execution_event_span_ns": [
+            134245015
+          ],
+          "remote_process_startup_ms": 702.873,
+          "remote_process_wait_ms": 1435.59,
+          "target_identity_check_ms": 891.61,
+          "telemetry_retrieval_ms": 589.162,
+          "vm_start_ms": 0.0
+        }
+      },
+      {
+        "case_id": "deep_diagnostics",
+        "stages_ms": {
+          "build_cache_reused": true,
+          "cancel_watchdog_ms": 0.0,
+          "cleanup_ms": 1460.643,
+          "deployment_ms": 2253.155,
+          "engine_evaluation_ms": 0.135,
+          "event_parse_ms": 0.747,
+          "game_evaluation_ms": 16.525,
+          "host_spec_validation_ms": 0.404,
+          "native_build_ms": 7.509,
+          "native_execution_event_span_ns": [
+            205280295
+          ],
+          "remote_process_startup_ms": 733.6,
+          "remote_process_wait_ms": 1366.768,
+          "target_identity_check_ms": 787.923,
+          "telemetry_retrieval_ms": 593.854,
+          "vm_start_ms": 0.0
+        }
+      }
+    ],
+    "result_and_progress_persistence_ms": 17.283,
+    "total_wall_ms": 15117.65
+  },
+  "execution_validity": "VALID",
+  "game_run_id": "g20261212T160937Z-8954419d",
+  "infrastructure_error": null,
+  "native_execution": true,
+  "overall_result": "FAIL",
+  "performance_metrics": {
+    "architecture_change_count": 0,
+    "architecture_changes": [],
+    "completion_consistency": {
+      "completed_trials": 2,
+      "ratio": 0.0,
+      "successful_trials": 0
+    },
+    "event_span_ns": {
+      "max": 205280295,
+      "median": 169762655,
+      "min": 134245015
+    },
+    "ipc_response_latency_ns": {
+      "max": null,
+      "median": null,
+      "min": null
+    },
+    "optional_objectives": [
+      {
+        "description": "Inspect priority changes without rewarding unnecessary priority inflation.",
+        "id": "diagnostic_priority_report",
+        "metric": "priority_adjustments",
+        "value": {
+          "absolute_delta": 0,
+          "count": 0
+        }
+      },
+      {
+        "description": "Compare objective consistency across the diagnostic-load cases.",
+        "id": "repeatability_report",
+        "metric": "completion_consistency",
+        "value": {
+          "completed_trials": 2,
+          "ratio": 0.0,
+          "successful_trials": 0
+        }
+      }
+    ],
+    "priority_adjustments": {
+      "absolute_delta": 0,
+      "count": 0
+    }
+  },
+  "puzzle_id": "assignment_02_critical_section",
+  "result_artifact": "artifacts/games/g20261212T160937Z-8954419d/result.json",
+  "result_schema_version": 1,
+  "solution": {
+    "changes": {},
+    "puzzle_id": "assignment_02_critical_section",
+    "schema_version": 1
+  },
+  "solution_id": "s44136fa355b3",
+  "target_identity": {
+    "release": "8.0.0",
+    "sysname": "QNX",
+    "verified_qnx_8_0": true
+  }
+}

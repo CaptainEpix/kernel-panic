@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kernel-panic.invalid/schemas/player-solution-v1.json",
+  "title": "KERNEL PANIC player solution, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "puzzle_id", "changes"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "puzzle_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,31}$"},
+    "changes": {
+      "type": "object",
+      "maxProperties": 24,
+      "propertyNames": {"pattern": "^[A-Za-z0-9_-]{1,31}$"},
+      "additionalProperties": {"anyOf": [{"type": "integer"}, {"type": "boolean"}, {"type": "string"}]}
+    }
+  }
+}

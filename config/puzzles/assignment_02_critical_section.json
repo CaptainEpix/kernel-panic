@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "puzzle_id": "assignment_02_critical_section",
+  "campaign_order": 2,
+  "title": "Critical Section",
+  "briefing": "Aster Robotics reports intermittent delays in its arm controller. The low-priority maintenance task owns a shared calibration resource; a high-priority controller waits for it while a diagnostic task consumes CPU. Preserve maintenance's low base priority, but ensure its critical section is not needlessly delayed by diagnostics.",
+  "educational_context": "Priority inversion occurs when a high-priority waiter depends on a low-priority lock holder and a medium-priority competitor preempts that holder. Native pthread mutex priority inheritance can temporarily raise the owner's effective priority while contention exists.",
+  "initial_system_configuration": {
+    "schema_version": 1,
+    "workload_id": "critical-section",
+    "experiment": "priority_inversion",
+    "duration_limit_ms": 25000,
+    "watchdog_ms": 30000,
+    "workers": [
+      {"id": "maintenance", "type": "cpu_thread", "role": "holder", "priority": 20, "scheduling_policy": "SCHED_FIFO", "depends_on": [], "operations": [{"op": "mutex_acquire", "resource": "calibration"}, {"op": "cpu_work", "units": 4000000}, {"op": "mutex_release", "resource": "calibration"}]},
+      {"id": "controller", "type": "cpu_thread", "role": "waiter", "priority": 50, "scheduling_policy": "SCHED_FIFO", "depends_on": ["maintenance"], "operations": [{"op": "mutex_acquire", "resource": "calibration"}, {"op": "mutex_release", "resource": "calibration"}]},
+      {"id": "diagnostic", "type": "cpu_thread", "role": "competitor", "priority": 40, "scheduling_policy": "SCHED_FIFO", "depends_on": ["controller"], "operations": [{"op": "cpu_work", "units": 80000000}]}
+    ],
+    "options": {"mutex_priority_inheritance": false}
+  },
+  "editable_parameters": [
+    {"id": "diagnostic_priority", "path": "workers.diagnostic.priority", "type": "integer", "initial": 40, "minimum": 30, "maximum": 45, "values": null, "description": "Priority assigned to non-critical diagnostics, below the controller."},
+    {"id": "mutex_priority_inheritance", "path": "options.mutex_priority_inheritance", "type": "boolean", "initial": false, "minimum": null, "maximum": null, "values": [false, true], "description": "Choose the native pthread mutex protocol; its effect is judged from observed execution."}
+  ],
+  "locked_parameters": [
+    {"path": "workers.maintenance.priority", "value": 20, "reason": "Maintenance must retain its low base priority for broader system responsibilities."},
+    {"path": "workers.controller.priority", "value": 50, "reason": "The control task's high scheduling importance is a fixed customer requirement."},
+    {"path": "workers.maintenance.operations.0.resource", "value": "calibration", "reason": "Both tasks must contend for the same calibration resource."},
+    {"path": "workers.controller.operations.0.resource", "value": "calibration", "reason": "The controller must request the resource held by maintenance."}
+  ],
+  "engineering_constraints": [
+    {"id": "diagnostic_priority_envelope", "type": "parameter_range", "parameter": "diagnostic_priority", "minimum": 30, "maximum": 45, "description": "Keep diagnostics below the controller and within the safe player range.", "when": null},
+    {"id": "priority_relationship", "type": "ordered_values", "parameters": ["@workers.maintenance.priority", "diagnostic_priority", "@workers.controller.priority"], "description": "Preserve low maintenance, medium diagnostic, and high controller base priorities.", "when": null}
+  ],
+  "mandatory_objectives": [
+    {"id": "maintenance_owns_resource", "type": "required_event", "worker_id": "maintenance", "event": "MUTEX_ACQUIRED", "description": "Maintenance acquires the shared resource before the controller waits."},
+    {"id": "controller_contends", "type": "required_event", "worker_id": "controller", "event": "MUTEX_ATTEMPT", "description": "The controller's native mutex attempt is observed."},
+    {"id": "controller_gets_resource", "type": "required_event", "worker_id": "controller", "event": "MUTEX_ACQUIRED", "description": "After maintenance releases the lock, the waiting controller acquires it."},
+    {"id": "critical_before_diag", "type": "event_order", "events": [{"worker_id": "maintenance", "event": "CPU_COMPLETE"}, {"worker_id": "diagnostic", "event": "CPU_COMPLETE"}], "description": "The resource holder completes its critical CPU work before diagnostics finish."},
+    {"id": "all_workers_finish", "type": "all_workers_completed", "description": "All native workers complete successfully."},
+    {"id": "no_worker_errors", "type": "no_unexpected_errors", "description": "The native workload reports no worker errors."}
+  ],
+  "optional_optimization_objectives": [
+    {"id": "diagnostic_priority_report", "type": "report_metric", "metric": "priority_adjustments", "description": "Inspect priority changes without rewarding unnecessary priority inflation."},
+    {"id": "repeatability_report", "type": "report_metric", "metric": "completion_consistency", "description": "Compare objective consistency across the diagnostic-load cases."}
+  ],
+  "evaluation_cases": [
+    {"case_id": "routine_diagnostics", "title": "Routine diagnostics", "scenario": "A bounded diagnostic pass competes with the shared-resource holder.", "workload_overrides": {}},
+    {"case_id": "deep_diagnostics", "title": "Deep diagnostics", "scenario": "The diagnostic CPU budget grows while the critical section remains unchanged.", "workload_overrides": {"workers.diagnostic.operations.0.units": 120000000}}
+  ],
+  "certification_trials": 1,
+  "tutorial_text": "Maintenance must keep its low base priority. Run the same resource-contention workload with either supported mutex protocol and compare the holder's observed effective priority, the controller's acquisition event, and completion order. Certification judges the required hand-off behavior; a protocol setting alone cannot pass.",
+  "technical_explanation": "The initial system creates a native low-holder/high-waiter/medium-competitor interaction. Success is based on observed lock acquisition and the holder finishing critical work before diagnostics, not on checking a mutex option or one exact effective-priority number. Priority inheritance may raise a holder temporarily under contention; the recorded base and effective priorities help explain that behavior, but the event markers are application instrumentation rather than a complete scheduler trace. The diagnostic work changes across cases to test the behavioral contract."
+}

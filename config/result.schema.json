@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kernel-panic.invalid/schemas/result-v1.json",
+  "title": "Kernel Panic native workload results, version 1",
+  "oneOf": [
+    {"$ref": "#/$defs/workloadRun"},
+    {"$ref": "#/$defs/timeoutTest"}
+  ],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,31}$"},
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "run_id", "worker_id", "event", "t_ns", "requested_priority", "actual_priority", "policy", "detail"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "run_id": {"$ref": "#/$defs/id"},
+        "worker_id": {"$ref": "#/$defs/id"},
+        "event": {"type": "string"},
+        "t_ns": {"type": "integer", "minimum": 1},
+        "requested_priority": {"type": "integer", "minimum": -1, "maximum": 253},
+        "actual_priority": {"type": "integer", "minimum": -1, "maximum": 253},
+        "policy": {"type": "string"},
+        "detail": {"type": "string"}
+      }
+    },
+    "targetIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["release", "sysname", "uname_a", "verified_qnx_8_0"],
+      "properties": {
+        "release": {"type": "string"},
+        "sysname": {"type": "string"},
+        "uname_a": {"type": "string"},
+        "verified_qnx_8_0": {"type": "boolean"}
+      }
+    },
+    "objectiveResult": {
+      "type": "object",
+      "required": ["type", "passed", "objective"],
+      "properties": {
+        "type": {"type": "string"},
+        "passed": {"type": "boolean"},
+        "objective": {"type": "object"}
+      }
+    },
+    "performance": {
+      "type": "object",
+      "required": ["elapsed_ns", "cpu_work_ns"],
+      "properties": {
+        "elapsed_ns": {"type": ["integer", "null"], "minimum": 0},
+        "cpu_work_ns": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "cpu_work_median_ns": {"type": ["integer", "null"], "minimum": 0}
+      }
+    },
+    "trialResult": {
+      "type": "object",
+      "required": ["result_schema_version", "run_id", "status", "execution_validity", "puzzle_satisfaction", "objectives", "incomplete_reasons", "unexpected_errors", "performance_metrics", "trial", "native_execution", "target_identity"],
+      "properties": {
+        "result_schema_version": {"const": 1},
+        "run_id": {"$ref": "#/$defs/id"},
+        "status": {"enum": ["PASS", "FAIL", "INCONCLUSIVE", "INFRASTRUCTURE_ERROR"]},
+        "execution_validity": {"enum": ["VALID", "INVALID", "INCOMPLETE", "NOT_RUN"]},
+        "puzzle_satisfaction": {"enum": ["SATISFIED", "NOT_SATISFIED", "INCONCLUSIVE", "NOT_EVALUATED"]},
+        "objectives": {"type": "array", "items": {"$ref": "#/$defs/objectiveResult"}},
+        "incomplete_reasons": {"type": "array", "items": {"type": "string"}},
+        "unexpected_errors": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+        "performance_metrics": {"$ref": "#/$defs/performance"},
+        "trial": {"type": "integer", "minimum": 1},
+        "native_execution": {"type": "boolean"},
+        "target_identity": {"oneOf": [{"$ref": "#/$defs/targetIdentity"}, {"type": "null"}]}
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["PASS", "FAIL", "INCONCLUSIVE", "INFRASTRUCTURE_ERROR"],
+      "properties": {
+        "PASS": {"type": "integer", "minimum": 0},
+        "FAIL": {"type": "integer", "minimum": 0},
+        "INCONCLUSIVE": {"type": "integer", "minimum": 0},
+        "INFRASTRUCTURE_ERROR": {"type": "integer", "minimum": 0}
+      }
+    },
+    "timingRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "median", "max"],
+      "properties": {
+        "min": {"type": ["integer", "null"], "minimum": 0},
+        "median": {"type": ["integer", "null"], "minimum": 0},
+        "max": {"type": ["integer", "null"], "minimum": 0}
+      }
+    },
+    "workloadRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result_schema_version", "run_id", "workload_id", "experiment", "native_execution", "target_identity", "trials", "summary", "infrastructure_error"],
+      "properties": {
+        "result_schema_version": {"const": 1},
+        "run_id": {"$ref": "#/$defs/id"},
+        "workload_id": {"$ref": "#/$defs/id"},
+        "experiment": {"enum": ["scheduling", "priority_inversion", "message_inheritance"]},
+        "native_execution": {"type": "boolean"},
+        "target_identity": {"oneOf": [{"$ref": "#/$defs/targetIdentity"}, {"type": "null"}]},
+        "trials": {"type": "array", "items": {"$ref": "#/$defs/trialResult"}},
+        "summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["trial_count", "counts", "elapsed_ns"],
+          "properties": {
+            "trial_count": {"type": "integer", "minimum": 0},
+            "counts": {"$ref": "#/$defs/counts"},
+            "elapsed_ns": {"$ref": "#/$defs/timingRange"}
+          }
+        },
+        "infrastructure_error": {"type": ["string", "null"]}
+      }
+    },
+    "timeoutTest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result_schema_version", "test_id", "workload_id", "native_execution", "cleanup_verified", "status"],
+      "properties": {
+        "result_schema_version": {"const": 1},
+        "test_id": {"$ref": "#/$defs/id"},
+        "workload_id": {"$ref": "#/$defs/id"},
+        "native_execution": {"type": "boolean"},
+        "cleanup_verified": {"type": "boolean"},
+        "status": {"enum": ["PASS", "FAIL", "INFRASTRUCTURE_ERROR"]},
+        "target_identity": {"$ref": "#/$defs/targetIdentity"},
+        "stalled_for_ms": {"type": "integer", "minimum": 500, "maximum": 10000},
+        "pid_scoped_cleanup": {"type": "string"},
+        "error": {"type": "string"},
+        "cleanup_error": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "qcc": "qcc",
+  "qemu": "qemu-system-x86_64",
+  "vmrun": "C:\\Program Files\\VMware\\VMware Workstation\\vmrun.exe",
+  "mkqnximage": "mkqnximage",
+  "vmware_vmx": "C:\\Users\\OWNER\\qnx_phase0_vmware\\local\\vmware_files\\vmware.vmx",
+  "target_host": "192.0.2.10",
+  "target_user": "root",
+  "identity_file": "C:\\Users\\OWNER\\.ssh\\qnx_qsti_ed25519",
+  "known_hosts_file": "C:\\Users\\OWNER\\.ssh\\known_hosts",
+  "remote_base_dir": "/tmp/kernel-panic-phase0",
+  "command_timeout_seconds": 20,
+  "target_ready_timeout_seconds": 300,
+  "shutdown_timeout_seconds": 180,
+  "run_timeout_seconds": 30
+}

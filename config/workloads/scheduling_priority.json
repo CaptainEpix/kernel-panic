@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "workload_id": "priority_order",
+  "experiment": "scheduling",
+  "duration_limit_ms": 25000,
+  "watchdog_ms": 30000,
+  "workers": [
+    {
+      "id": "worker_low",
+      "type": "cpu_thread",
+      "role": "competitor",
+      "priority": 20,
+      "scheduling_policy": "SCHED_FIFO",
+      "depends_on": [],
+      "operations": [{"op": "cpu_work", "units": 4000000}]
+    },
+    {
+      "id": "worker_medium",
+      "type": "cpu_thread",
+      "role": "competitor",
+      "priority": 30,
+      "scheduling_policy": "SCHED_FIFO",
+      "depends_on": [],
+      "operations": [{"op": "cpu_work", "units": 4000000}]
+    },
+    {
+      "id": "worker_high",
+      "type": "cpu_thread",
+      "role": "competitor",
+      "priority": 40,
+      "scheduling_policy": "SCHED_FIFO",
+      "depends_on": [],
+      "operations": [{"op": "cpu_work", "units": 4000000}]
+    }
+  ],
+  "options": {},
+  "objectives": [
+    {"type": "observed_priority", "worker_id": "worker_low", "event": "SCHED_OBSERVED", "priority": 20},
+    {"type": "observed_priority", "worker_id": "worker_medium", "event": "SCHED_OBSERVED", "priority": 30},
+    {"type": "observed_priority", "worker_id": "worker_high", "event": "SCHED_OBSERVED", "priority": 40},
+    {"type": "completion_order", "workers": ["worker_high", "worker_medium", "worker_low"]},
+    {"type": "all_workers_completed"},
+    {"type": "no_unexpected_errors"},
+    {"type": "maximum_worker_count", "maximum": 3}
+  ]
+}

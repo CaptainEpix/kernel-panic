@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "assignment_id": "shared_actuator",
+  "campaign_order": 5,
+  "customer": "Meridian Cold Storage",
+  "initial_solution_id": "shared_actuator_initial",
+  "title": "Shared Actuator",
+  "briefing": "Meridian Cold Storage has two command sources that contribute approved position changes to one loading-bay actuator. The current controller can publish a partial state when commands arrive together. Every accepted contribution must be accounted for before the final actuator state is reported.",
+  "engineering_context": "The QNX controller receives two independent command streams. The customer accepts either safe shared-state ownership or a request/reply service that serializes both commands. The work order does not mandate a mutex or channel; native output records and observed protection or acknowledgements establish the accepted path.",
+  "requirements": [
+    "Publish each command contribution exactly once with its trusted value.",
+    "Publish one final actuator_state equal to the sum of both accepted contributions.",
+    "Demonstrate either a mutex-protected shared-state update before the final read or a native synchronous request, service receipt, reply, and client completion for each contribution.",
+    "All configured threads must complete without runtime errors."
+  ],
+  "input_cases": [
+    {"id": "startup_pair", "inputs": [{"id": "command_north", "start": 5, "end": 5}, {"id": "command_south", "start": 19, "end": 20}], "expected_outputs": {"contribution_north": 5, "contribution_south": 39, "actuator_state": 44}},
+    {"id": "night_shift", "inputs": [{"id": "command_north", "start": 100, "end": 102}, {"id": "command_south", "start": 1101, "end": 1101}], "expected_outputs": {"contribution_north": 303, "contribution_south": 1101, "actuator_state": 1404}},
+    {"id": "limit_edge", "inputs": [{"id": "command_north", "start": 0, "end": 1}, {"id": "command_south", "start": 100000, "end": 100003}], "expected_outputs": {"contribution_north": 1, "contribution_south": 400006, "actuator_state": 400007}}
+  ],
+  "budget": {"max_components": 5, "max_endpoints": 2, "max_resources": 1, "max_shared_slots": 1, "max_operations_per_worker": 10, "max_total_operations": 32, "max_events": 1024, "duration_limit_ms": 12000},
+  "allowed_operations": ["sum_range", "arithmetic_series_sum", "add_values", "ipc_send", "ipc_receive", "ipc_reply", "mutex_lock", "mutex_unlock", "shared_add", "shared_load", "publish_output"],
+  "mandatory_objectives": [
+    {"type": "functional_outputs", "outputs": ["contribution_north", "contribution_south", "actuator_state"]},
+    {"type": "serialized_contributions", "outputs": ["contribution_north", "contribution_south"], "aggregate_output": "actuator_state"},
+    {"type": "all_workers_complete"},
+    {"type": "all_messages_replied"},
+    {"type": "no_unexpected_errors"}
+  ],
+  "certification_trials": 1
+}

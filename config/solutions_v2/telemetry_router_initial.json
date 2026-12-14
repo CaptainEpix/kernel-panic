@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "assignment_id": "telemetry_router",
+  "components": [
+    {"id": "sensor_a_worker", "kind": "thread", "priority": 34, "scheduling_policy": "SCHED_RR", "start_after": [], "operations": [
+      {"op": "sum_range", "input_id": "sensor_a", "output_id": "value_a"},
+      {"op": "publish_output", "output_id": "sensor_total_a", "value_id": "value_a"},
+      {"op": "ipc_send", "endpoint_id": "plant_report", "value_id": "value_a"}
+    ]},
+    {"id": "sensor_b_worker", "kind": "thread", "priority": 34, "scheduling_policy": "SCHED_RR", "start_after": [], "operations": [
+      {"op": "sum_range", "input_id": "sensor_b", "output_id": "value_b"},
+      {"op": "publish_output", "output_id": "sensor_total_b", "value_id": "value_b"},
+      {"op": "ipc_send", "endpoint_id": "plant_report", "value_id": "value_b"}
+    ]},
+    {"id": "sensor_c_worker", "kind": "thread", "priority": 34, "scheduling_policy": "SCHED_RR", "start_after": [], "operations": [
+      {"op": "sum_range", "input_id": "sensor_c", "output_id": "value_c"},
+      {"op": "publish_output", "output_id": "sensor_total_c", "value_id": "value_c"}
+    ]},
+    {"id": "reporting_service", "kind": "thread", "priority": 36, "scheduling_policy": "SCHED_RR", "start_after": [], "operations": [
+      {"op": "ipc_receive", "endpoint_id": "plant_report", "output_id": "received_a"},
+      {"op": "ipc_reply", "endpoint_id": "plant_report"},
+      {"op": "ipc_receive", "endpoint_id": "plant_report", "output_id": "received_b"},
+      {"op": "ipc_reply", "endpoint_id": "plant_report"},
+      {"op": "sum_range", "input_id": "sensor_c", "output_id": "recomputed_c"},
+      {"op": "add_values", "left_id": "received_a", "right_id": "received_b", "output_id": "partial_total"},
+      {"op": "add_values", "left_id": "partial_total", "right_id": "recomputed_c", "output_id": "final_total"},
+      {"op": "publish_output", "output_id": "telemetry_total", "value_id": "final_total"}
+    ]}
+  ],
+  "endpoints": [{"id": "plant_report", "transport": "qnx_msg", "server": "reporting_service", "clients": ["sensor_a_worker", "sensor_b_worker"], "channel_priority": "inherit"}],
+  "resources": []
+}

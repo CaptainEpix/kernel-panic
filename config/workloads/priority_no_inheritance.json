@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "workload_id": "mutex_no_inherit",
+  "experiment": "priority_inversion",
+  "duration_limit_ms": 25000,
+  "watchdog_ms": 30000,
+  "workers": [
+    {
+      "id": "low_holder",
+      "type": "cpu_thread",
+      "role": "holder",
+      "priority": 20,
+      "scheduling_policy": "SCHED_FIFO",
+      "depends_on": [],
+      "operations": [
+        {"op": "mutex_acquire", "resource": "shared_resource"},
+        {"op": "cpu_work", "units": 4000000},
+        {"op": "mutex_release", "resource": "shared_resource"}
+      ]
+    },
+    {
+      "id": "high_waiter",
+      "type": "cpu_thread",
+      "role": "waiter",
+      "priority": 50,
+      "scheduling_policy": "SCHED_FIFO",
+      "depends_on": ["low_holder"],
+      "operations": [
+        {"op": "mutex_acquire", "resource": "shared_resource"},
+        {"op": "mutex_release", "resource": "shared_resource"}
+      ]
+    },
+    {
+      "id": "medium_competitor",
+      "type": "cpu_thread",
+      "role": "competitor",
+      "priority": 40,
+      "scheduling_policy": "SCHED_FIFO",
+      "depends_on": ["high_waiter"],
+      "operations": [{"op": "cpu_work", "units": 80000000}]
+    }
+  ],
+  "options": {"mutex_priority_inheritance": false},
+  "objectives": [
+    {"type": "observed_priority", "worker_id": "low_holder", "event": "SCHED_OBSERVED", "priority": 50},
+    {"type": "observed_priority", "worker_id": "high_waiter", "event": "SCHED_OBSERVED", "priority": 50},
+    {"type": "observed_priority", "worker_id": "medium_competitor", "event": "SCHED_OBSERVED", "priority": 40},
+    {"type": "event_order", "events": [
+      {"worker_id": "low_holder", "event": "CPU_COMPLETE"},
+      {"worker_id": "medium_competitor", "event": "CPU_COMPLETE"}
+    ]},
+    {"type": "all_workers_completed"},
+    {"type": "no_unexpected_errors"},
+    {"type": "maximum_worker_count", "maximum": 3}
+  ]
+}

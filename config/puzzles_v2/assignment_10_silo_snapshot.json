@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "assignment_id": "silo_snapshot",
+  "campaign_order": 10,
+  "customer": "Dovetail Grain",
+  "initial_solution_id": "silo_snapshot_initial",
+  "title": "Silo Snapshot",
+  "briefing": "Two conveyors weigh grain before storage. The silo log must identify the manifest, record both amounts, and produce a reconciled total the warehouse can audit during changeover.",
+  "engineering_context": "The old controller only logged the individual amounts. The replacement must preserve evidence of both protected deposits before it gives the inventory snapshot. This controller has no message channels.",
+  "objective_summary": "Report the manifest, commit both conveyor amounts, and reconcile the silo inventory.",
+  "requirements": [
+    "Publish manifest_tag from the start of manifest before either intake report.",
+    "Publish the inclusive sums of belt_a and belt_b once as intake_a and intake_b from different threads.",
+    "After each intake report, commit its amount to protected shared storage. Publish one silo_total equal to both intakes after their deposits. Build the published total from the committed storage values so the customer can reconcile the log."
+  ],
+  "input_cases": [
+    {
+      "id": "split_load",
+      "inputs": [
+        {
+          "id": "manifest",
+          "start": 560,
+          "end": 563
+        },
+        {
+          "id": "belt_a",
+          "start": 34,
+          "end": 38
+        },
+        {
+          "id": "belt_b",
+          "start": 102,
+          "end": 104
+        }
+      ],
+      "expected_outputs": {
+        "manifest_tag": 560,
+        "intake_a": 180,
+        "intake_b": 309,
+        "silo_total": 489
+      }
+    },
+    {
+      "id": "empty_belt",
+      "inputs": [
+        {
+          "id": "manifest",
+          "start": 558,
+          "end": 559
+        },
+        {
+          "id": "belt_a",
+          "start": 0,
+          "end": 0
+        },
+        {
+          "id": "belt_b",
+          "start": 4,
+          "end": 4
+        }
+      ],
+      "expected_outputs": {
+        "manifest_tag": 558,
+        "intake_a": 0,
+        "intake_b": 4,
+        "silo_total": 4
+      }
+    },
+    {
+      "id": "from_storage",
+      "inputs": [
+        {
+          "id": "manifest",
+          "start": 555,
+          "end": 570
+        },
+        {
+          "id": "belt_a",
+          "start": 340,
+          "end": 399
+        },
+        {
+          "id": "belt_b",
+          "start": 6000,
+          "end": 6015
+        }
+      ],
+      "expected_outputs": {
+        "manifest_tag": 555,
+        "intake_a": 22170,
+        "intake_b": 96120,
+        "silo_total": 118290
+      }
+    }
+  ],
+  "budget": {
+    "max_components": 6,
+    "max_endpoints": 0,
+    "max_resources": 2,
+    "max_shared_slots": 3,
+    "max_operations_per_worker": 12,
+    "max_total_operations": 24,
+    "max_events": 1024,
+    "duration_limit_ms": 8000
+  },
+  "allowed_operations": [
+    "load_input",
+    "sum_range",
+    "arithmetic_series_sum",
+    "add_values",
+    "publish_output",
+    "mutex_lock",
+    "mutex_unlock",
+    "shared_add",
+    "shared_load"
+  ],
+  "mandatory_objectives": [
+    {
+      "type": "functional_outputs",
+      "outputs": [
+        "manifest_tag",
+        "intake_a",
+        "intake_b",
+        "silo_total"
+      ]
+    },
+    {
+      "type": "serialized_contributions",
+      "outputs": [
+        "intake_a",
+        "intake_b"
+      ],
+      "aggregate_output": "silo_total",
+      "require_provenance": true
+    },
+    {
+      "type": "output_order",
+      "groups": [
+        [
+          "manifest_tag"
+        ],
+        [
+          "intake_a",
+          "intake_b"
+        ],
+        [
+          "silo_total"
+        ]
+      ]
+    },
+    {
+      "type": "all_workers_complete"
+    },
+    {
+      "type": "no_unexpected_errors"
+    }
+  ],
+  "certification_trials": 1,
+  "prerequisites": [
+    "cold_start"
+  ],
+  "contract_revision": 2
+}

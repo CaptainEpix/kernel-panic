@@ -1,0 +1,32 @@
+{
+  "assignment_id": "inspection_latch",
+  "case_id": "live_plant",
+  "status": "FAIL",
+  "execution_validity": "VALID",
+  "native_execution": true,
+  "cleanup_verified": true,
+  "cleanup_status": {
+    "client.pid": "absent",
+    "server.pid": "absent",
+    "workload.pid": "absent"
+  },
+  "contract_revision": 2,
+  "run_id": "kp4b-53c0b0560c9e",
+  "summary": {
+    "endpoint_count": 0,
+    "event_count": 32,
+    "event_overflow": false,
+    "exit_status": 0,
+    "record_type": "summary",
+    "resource_count": 0,
+    "run_id": "kp4b-53c0b0560c9e",
+    "schema_version": 2,
+    "worker_count": 3
+  },
+  "target_identity": {
+    "sysname": "QNX",
+    "release": "8.0.0",
+    "verified_qnx_8_0": true
+  },
+  "native_output_sha256": "1cba01f62716fe6d92877ad7985bb12667b2751099cce0b114526b812499aac5"
+}

@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "assignment_id": "relay_station",
+  "campaign_order": 12,
+  "customer": "Redwood Flood Bureau",
+  "initial_solution_id": "relay_station_initial",
+  "title": "Relay Station",
+  "briefing": "The district report now includes a canal station. The existing upland radio office must still acknowledge both hillside stations and file its own report before the district considers their contribution.",
+  "engineering_context": "The customer audits the upland and district message exchanges separately. A service can be a receiving server for one channel and a client of another.",
+  "objective_summary": "Relay the upland report and canal tally into an acknowledged district total.",
+  "requirements": [
+    "Publish north_tally and south_tally as the sum of each ridge range. Before publishing their sum as upland_report, receive and acknowledge both tallies through QNX IPC.",
+    "Publish canal_tally from the canal_station range. Send both upland_report and canal_tally through a second stage of acknowledged native IPC.",
+    "Publish district_total from a receiving service after acknowledging both district inputs. It must include the two ridge tallies and the canal tally exactly once."
+  ],
+  "input_cases": [
+    {
+      "id": "clear_weather",
+      "inputs": [
+        {
+          "id": "ridge_north",
+          "start": 11,
+          "end": 14
+        },
+        {
+          "id": "ridge_south",
+          "start": 205,
+          "end": 214
+        },
+        {
+          "id": "canal_station",
+          "start": 6,
+          "end": 7
+        }
+      ],
+      "expected_outputs": {
+        "north_tally": 50,
+        "south_tally": 2095,
+        "upland_report": 2145,
+        "canal_tally": 13,
+        "district_total": 2158
+      }
+    },
+    {
+      "id": "canal_closed",
+      "inputs": [
+        {
+          "id": "ridge_north",
+          "start": 0,
+          "end": 0
+        },
+        {
+          "id": "ridge_south",
+          "start": 24,
+          "end": 28
+        },
+        {
+          "id": "canal_station",
+          "start": 0,
+          "end": 0
+        }
+      ],
+      "expected_outputs": {
+        "north_tally": 0,
+        "south_tally": 130,
+        "upland_report": 130,
+        "canal_tally": 0,
+        "district_total": 130
+      }
+    },
+    {
+      "id": "high_water",
+      "inputs": [
+        {
+          "id": "ridge_north",
+          "start": 92,
+          "end": 130
+        },
+        {
+          "id": "ridge_south",
+          "start": 970,
+          "end": 982
+        },
+        {
+          "id": "canal_station",
+          "start": 15000,
+          "end": 15020
+        }
+      ],
+      "expected_outputs": {
+        "north_tally": 4329,
+        "south_tally": 12688,
+        "upland_report": 17017,
+        "canal_tally": 315210,
+        "district_total": 332227
+      }
+    }
+  ],
+  "budget": {
+    "max_components": 7,
+    "max_endpoints": 4,
+    "max_resources": 0,
+    "max_shared_slots": 0,
+    "max_operations_per_worker": 12,
+    "max_total_operations": 37,
+    "max_events": 1024,
+    "duration_limit_ms": 8000
+  },
+  "allowed_operations": [
+    "load_input",
+    "sum_range",
+    "arithmetic_series_sum",
+    "add_values",
+    "publish_output",
+    "ipc_send",
+    "ipc_receive",
+    "ipc_reply"
+  ],
+  "mandatory_objectives": [
+    {
+      "type": "functional_outputs",
+      "outputs": [
+        "north_tally",
+        "south_tally",
+        "upland_report",
+        "canal_tally",
+        "district_total"
+      ]
+    },
+    {
+      "type": "message_routes",
+      "outputs": [
+        "north_tally",
+        "south_tally"
+      ],
+      "aggregate_output": "upland_report"
+    },
+    {
+      "type": "message_routes",
+      "outputs": [
+        "upland_report",
+        "canal_tally"
+      ],
+      "aggregate_output": "district_total"
+    },
+    {
+      "type": "all_workers_complete"
+    },
+    {
+      "type": "all_messages_replied"
+    },
+    {
+      "type": "no_unexpected_errors"
+    }
+  ],
+  "certification_trials": 1,
+  "prerequisites": [
+    "twin_dispatch"
+  ]
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181a1a">
+  <title>KERNEL PANIC // Systems Workbench</title>
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/training.css">
+  <link rel="stylesheet" href="/playback.css">
+  <link rel="stylesheet" href="/workstation.css">
+  <link rel="stylesheet" href="/desktop.css">
+  <script src="/training.js" defer></script>
+  <script src="/work-orders.js" defer></script>
+  <script src="/execution-graph.js" defer></script>
+  <script src="/playback.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body class="commissioning" data-training-loading>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Kernel Panic workstation home">
+      <span class="brand-mark">KP</span>
+      <span><strong>KERNEL PANIC</strong><small>AXIOM SYSTEMS / FIELD ENGINEERING</small></span>
+    </a>
+    <section class="header-order" aria-labelledby="assignment-title">
+      <div class="order-identification">
+        <span class="assignment-id" id="assignment-order">ORDER --</span>
+        <h1 id="assignment-title" tabindex="-1">Systems workbench</h1>
+        <p id="customer-line" class="order-customer"></p>
+        <div class="stamp" id="assignment-stamp">Awaiting assignment</div>
+        <button id="open-work-order" class="button button-secondary" data-open-work-order>Work order</button>
+      </div>
+      <div class="order-summary">
+        <p class="customer-goal" id="customer-goal"></p>
+        <details class="order-criteria" id="order-criteria" hidden><summary>Acceptance requirements</summary><ul></ul></details>
+      </div>
+    </section>
+    <div class="topbar-right"><button id="browse-orders" class="button button-secondary" aria-haspopup="dialog">Order register</button><a class="button button-quiet v2-workbench-link" href="/construction">System construction ↗</a><span id="clock">--:--:--</span></div>
+  </header>
+
+  <div id="training-introduction"></div>
+  <div class="shell">
+    <aside class="campaign-rail" aria-label="Campaign assignments">
+      <div class="rail-heading">Work orders</div>
+      <div id="campaign-list" class="campaign-list" aria-live="polite"></div>
+      <div class="rail-footer">
+        <div class="rail-label">LOCAL RECORDINGS</div>
+        <select id="recording-select" aria-label="Select a saved recording">
+          <option value="">No recording selected</option>
+        </select>
+        <button id="replay-button" class="button button-quiet button-wide" disabled>LOAD RECORDING</button>
+        <button id="qualification-button" class="button button-secondary" hidden>QUALIFICATION REPORT</button>
+        <p>Recorded QNX runs are read-only and award no campaign credit.</p>
+      </div>
+    </aside>
+
+    <main class="workbench">
+      <div id="training-slot"></div>
+
+      <section class="target-strip panel" aria-live="polite">
+        <div class="target-state"><span id="target-light" class="status-light status-unknown"></span><div><strong id="target-title">TARGET STATUS / CHECKING</strong><small id="target-message">Identity is checked again for every native job.</small></div></div>
+        <div class="target-actions"><span id="target-identity" class="mono target-identity">NO VERIFIED TARGET</span><button id="refresh-target" class="button button-quiet">RECHECK</button></div>
+      </section>
+
+      <section class="work-area-grid">
+        <article class="panel schematic-panel">
+          <div class="section-heading"><span>System schematic</span><span class="heading-rule"></span></div>
+          <p class="panel-note">Select a worker to inspect its settings.</p>
+          <div class="schematic-board">
+            <div id="schematic" class="schematic-grid"></div>
+            <div id="relationships" class="relationships" aria-label="Workload relationships"></div>
+          </div>
+        </article>
+
+        <article class="panel inspector-panel">
+          <div class="section-heading"><span>Parameter inspector</span><span class="heading-rule"></span></div>
+          <div id="inspector-heading" class="inspector-heading">SELECT A WORKER</div>
+          <div id="parameters" class="parameter-list"></div>
+          <div id="validation" class="validation-box" aria-live="polite">Select an assignment to validate the current configuration.</div>
+          <div class="inspector-actions"><button id="load-button" class="button button-quiet">LOAD SAVED</button><button id="reset-button" class="button button-quiet">RESET ASSIGNMENT</button><button id="save-button" class="button button-secondary">SAVE SOLUTION</button></div>
+          <details class="reference-details"><summary>REFERENCE DESK / OPERATOR NOTES</summary><p id="technical-explanation"></p><p>All settings are translated through the versioned workload contract. No shell commands, source files, or arbitrary scripts are accepted.</p></details>
+          <details class="reference-details"><summary>Customer-locked settings</summary><div id="system-locked" class="system-locked"></div></details>
+        </article>
+      </section>
+
+      <section class="panel execution-panel" aria-label="Native execution">
+        <div class="execution-heading">
+          <div class="section-heading">Native execution</div>
+          <div class="execution-buttons">
+            <label for="case-select">Test case</label><select id="case-select" disabled></select>
+            <button id="run-button" class="button button-run" disabled>▶ &nbsp;Run case</button>
+            <button id="open-evaluation" class="button button-secondary" aria-haspopup="dialog" disabled>View evaluation</button>
+            <button id="restore-capture" class="button button-quiet" hidden>Show graph</button>
+            <button id="open-event-recorder" class="button button-quiet" aria-haspopup="dialog" hidden>Event recorder</button>
+            <button id="leave-recording" class="button button-secondary" hidden>Return to design</button>
+            <button id="cancel-button" class="button button-danger" disabled>Cancel</button>
+          </div>
+        </div>
+        <div class="run-options"><span id="job-state" class="job-state">IDLE / NO NATIVE JOB</span><span id="result-provenance" class="provenance">NO RESULT LOADED</span></div>
+        <div id="setup-message" class="setup-message hidden"><strong>NATIVE TARGET UNAVAILABLE</strong><span>Recorded-event replay is available, but it is not native gameplay and cannot certify a solution. Configure the private target in <code>.local/phase0.json</code>, then follow <code>docs/INSTALLATION.md</code> or <code>docs/EVALUATOR_QUICK_START.md</code>.</span></div>
+      </section>
+
+      <section id="schematic-playback" class="schematic-playback" aria-label="Recorded execution" hidden></section>
+
+    </main>
+  </div>
+
+  <dialog id="campaign-register" class="work-order-dialog panel" aria-labelledby="register-title">
+    <div class="modal-head"><h2 id="register-title" tabindex="-1">Axiom order register</h2><button class="button button-quiet close-modal">Close</button></div>
+    <div class="register-sections"></div>
+  </dialog>
+
+  <dialog id="recorder-dialog" class="work-order-dialog panel" aria-labelledby="recorder-title">
+    <div class="modal-head"><h2 id="recorder-title" tabindex="-1">Event recorder</h2><button class="button button-quiet close-modal">Close</button></div>
+    <div id="event-recorder" class="recorder-body" hidden>
+      <div class="timeline-toolbar"><select id="trial-select" aria-label="Select case and trial" disabled></select><div id="timeline-position" class="mono">NO EVENT DATA</div></div>
+      <div class="timeline-legend" aria-label="Event marker legend"><span><i class="legend-cpu"></i>CPU</span><span><i class="legend-mutex"></i>RESOURCE</span><span><i class="legend-ipc"></i>IPC</span><span><i class="legend-complete"></i>COMPLETE</span><span><i class="legend-error"></i>ERROR</span></div>
+      <p class="timeline-caveat">Exact timestamps for observed application events. Gaps do not imply CPU residency or kernel state.</p>
+      <div id="timeline" class="timeline-empty"></div>
+      <input id="timeline-scrubber" class="timeline-scrubber" type="range" min="0" max="0" value="0" disabled aria-label="Scrub recorded events">
+      <div id="event-detail" class="event-detail">Select an event marker for its recorded worker, priority, timestamp, and detail.</div>
+    </div>
+  </dialog>
+
+  <dialog id="evaluation-dialog" class="work-order-dialog panel" aria-labelledby="evaluation-title">
+    <div class="modal-head">
+      <div><p class="training-kicker" id="evaluation-order"></p><h2 id="evaluation-title" tabindex="-1">Evaluation</h2></div>
+      <button id="close-evaluation" class="button button-quiet close-modal">Close</button>
+    </div>
+    <div class="result-panel">
+      <div id="result-summary" class="result-summary"></div>
+      <div id="objectives" class="objective-list"></div>
+      <div id="diagnostics" class="diagnostics"></div>
+      <details class="evaluation-measurements"><summary>Measurements</summary><div id="metrics" class="metrics-list"></div></details>
+      <button id="compare-button" class="text-button" disabled>Compare last run</button>
+      <div id="comparison" class="comparison-box hidden"></div>
+    </div>
+    <footer class="evaluation-actions">
+      <p id="certify-description">Certify runs your current design through every required test case.</p>
+      <button id="certify-button" class="button button-certify" aria-describedby="certify-description" disabled>Certify all cases</button>
+      <button id="evaluation-lesson-action" class="training-primary" type="button" hidden></button>
+    </footer>
+  </dialog>
+
+  <dialog id="work-order-dialog" class="work-order-dialog panel" data-work-order aria-labelledby="work-order-heading"></dialog>
+
+  <dialog id="qualification-dialog" class="work-order-dialog panel">
+    <div class="modal-head"><div><div class="section-heading"><span>AXIOM SYSTEMS / PERSONNEL RECORD</span></div><h2>Engineering qualification</h2></div><button class="button button-quiet close-modal">CLOSE</button></div>
+    <div class="qualification-copy"><p>Six commissioning and qualification orders accepted on verified native QNX evidence.</p><p>You’re cleared to take on Axiom Systems field contracts.</p></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

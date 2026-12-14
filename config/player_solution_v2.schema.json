@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kernel-panic.invalid/schemas/player-solution-v2.json",
+  "title": "Kernel Panic player-authored system components, version 2",
+  "description": "Player data contains only thread topology and operation sequences. Trusted inputs, budgets, campaign objectives, and expected outputs are not editable here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "assignment_id", "components", "endpoints", "resources"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "assignment_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,31}$"},
+    "components": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "composed_system_plan_v2.schema.json#/$defs/component"}},
+    "endpoints": {"type": "array", "maxItems": 8, "items": {"$ref": "composed_system_plan_v2.schema.json#/$defs/endpoint"}},
+    "resources": {"type": "array", "maxItems": 4, "items": {"$ref": "composed_system_plan_v2.schema.json#/$defs/resource"}}
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kernel-panic.invalid/schemas/campaign-progress-v1.json",
+  "title": "KERNEL PANIC local campaign progress, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "completed_assignments", "last_results", "completion_evidence"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "completed_assignments": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,31}$"}},
+    "last_results": {"type": "object", "propertyNames": {"pattern": "^[A-Za-z0-9_-]{1,31}$"}, "additionalProperties": {"type": "object"}},
+    "completion_evidence": {"type": "object", "propertyNames": {"pattern": "^[A-Za-z0-9_-]{1,31}$"}, "additionalProperties": {"type": "object"}}
+  }
+}

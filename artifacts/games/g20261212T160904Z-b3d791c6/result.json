@@ -1,0 +1,1105 @@
+{
+  "behavioral_objectives": [
+    {
+      "case_id": "steady_shift",
+      "description": "The safety check completes before the production update.",
+      "diagnostic": "Observed order: production CPU_COMPLETE (+0.0 µs) → safety CPU_COMPLETE (+3.12 ms); required order: safety CPU_COMPLETE → production CPU_COMPLETE.",
+      "evaluated_trials": 1,
+      "failed_trials": 1,
+      "id": "safety_before_production",
+      "passed_trials": 0,
+      "status": "FAIL",
+      "type": "event_order"
+    },
+    {
+      "case_id": "steady_shift",
+      "description": "The safety check completes before quality logging.",
+      "diagnostic": "Observed order: quality_log CPU_COMPLETE (+0.0 µs) → safety CPU_COMPLETE (+59.31 ms); required order: safety CPU_COMPLETE → quality_log CPU_COMPLETE.",
+      "evaluated_trials": 1,
+      "failed_trials": 1,
+      "id": "safety_before_quality",
+      "passed_trials": 0,
+      "status": "FAIL",
+      "type": "event_order"
+    },
+    {
+      "case_id": "steady_shift",
+      "description": "All three native workers finish successfully.",
+      "diagnostic": "All three native workers finish successfully.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "all_workers_finish",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "all_workers_completed"
+    },
+    {
+      "case_id": "steady_shift",
+      "description": "The native run has no unexpected worker errors.",
+      "diagnostic": "The native run has no unexpected worker errors.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "no_worker_errors",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "no_unexpected_errors"
+    },
+    {
+      "case_id": "line_surge",
+      "description": "The safety check completes before the production update.",
+      "diagnostic": "Observed order: production CPU_COMPLETE (+0.0 µs) → safety CPU_COMPLETE (+29.58 ms); required order: safety CPU_COMPLETE → production CPU_COMPLETE.",
+      "evaluated_trials": 1,
+      "failed_trials": 1,
+      "id": "safety_before_production",
+      "passed_trials": 0,
+      "status": "FAIL",
+      "type": "event_order"
+    },
+    {
+      "case_id": "line_surge",
+      "description": "The safety check completes before quality logging.",
+      "diagnostic": "Observed order: quality_log CPU_COMPLETE (+0.0 µs) → safety CPU_COMPLETE (+154.08 ms); required order: safety CPU_COMPLETE → quality_log CPU_COMPLETE.",
+      "evaluated_trials": 1,
+      "failed_trials": 1,
+      "id": "safety_before_quality",
+      "passed_trials": 0,
+      "status": "FAIL",
+      "type": "event_order"
+    },
+    {
+      "case_id": "line_surge",
+      "description": "All three native workers finish successfully.",
+      "diagnostic": "All three native workers finish successfully.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "all_workers_finish",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "all_workers_completed"
+    },
+    {
+      "case_id": "line_surge",
+      "description": "The native run has no unexpected worker errors.",
+      "diagnostic": "The native run has no unexpected worker errors.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "no_worker_errors",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "no_unexpected_errors"
+    }
+  ],
+  "cancelled": false,
+  "certification_trials_required": 1,
+  "cleanup_verified": true,
+  "created_at_utc": "2026-12-12T16:09:04Z",
+  "diagnostics": [
+    "Observed order: production CPU_COMPLETE (+0.0 µs) → safety CPU_COMPLETE (+3.12 ms); required order: safety CPU_COMPLETE → production CPU_COMPLETE.",
+    "Observed order: quality_log CPU_COMPLETE (+0.0 µs) → safety CPU_COMPLETE (+59.31 ms); required order: safety CPU_COMPLETE → quality_log CPU_COMPLETE.",
+    "Observed order: production CPU_COMPLETE (+0.0 µs) → safety CPU_COMPLETE (+29.58 ms); required order: safety CPU_COMPLETE → production CPU_COMPLETE.",
+    "Observed order: quality_log CPU_COMPLETE (+0.0 µs) → safety CPU_COMPLETE (+154.08 ms); required order: safety CPU_COMPLETE → quality_log CPU_COMPLETE."
+  ],
+  "end_to_end_latency_ms": 13168.157,
+  "engineering_constraints": [
+    {
+      "applicable": true,
+      "description": "Use a supported native scheduling priority.",
+      "diagnostic": "Value is within the engineering envelope.",
+      "id": "safety_priority_range",
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "applicable": true,
+      "description": "Use a supported native scheduling priority.",
+      "diagnostic": "Value is within the engineering envelope.",
+      "id": "production_priority_range",
+      "observed": 30,
+      "passed": true
+    },
+    {
+      "applicable": true,
+      "description": "Use a supported native scheduling priority.",
+      "diagnostic": "Value is within the engineering envelope.",
+      "id": "quality_priority_range",
+      "observed": 40,
+      "passed": true
+    }
+  ],
+  "evaluation_cases": [
+    {
+      "cancelled": false,
+      "case_id": "steady_shift",
+      "cleanup_verified": true,
+      "counts": {
+        "FAIL": 1,
+        "INCONCLUSIVE": 0,
+        "INFRASTRUCTURE_ERROR": 0,
+        "PASS": 0
+      },
+      "evidence_directories": [
+        "artifacts/workloads/r9baf86c5265d/trial-001"
+      ],
+      "infrastructure_error": null,
+      "scenario": "All three FIFO workers become ready together; production and quality work continue after the bounded interlock check.",
+      "stage_timings_ms": {
+        "build_cache_reused": true,
+        "cancel_watchdog_ms": 0.0,
+        "cleanup_ms": 1195.692,
+        "deployment_ms": 1689.566,
+        "engine_evaluation_ms": 0.109,
+        "event_parse_ms": 0.656,
+        "game_evaluation_ms": 14.682,
+        "host_spec_validation_ms": 0.25,
+        "native_build_ms": 11.62,
+        "native_execution_event_span_ns": [
+          149096098
+        ],
+        "remote_process_startup_ms": 575.135,
+        "remote_process_wait_ms": 1153.067,
+        "target_identity_check_ms": 468.824,
+        "telemetry_retrieval_ms": 493.423,
+        "vm_start_ms": 0.0
+      },
+      "status": "FAIL",
+      "title": "Steady shift",
+      "trials": [
+        {
+          "base_and_effective_priorities": [
+            {
+              "detail": "barrier",
+              "effective_priority": 20,
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "t_ns": 232719304505545,
+              "worker_id": "safety"
+            },
+            {
+              "detail": "thread_start",
+              "effective_priority": 20,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "t_ns": 232719304507061,
+              "worker_id": "safety"
+            },
+            {
+              "detail": "barrier",
+              "effective_priority": 30,
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 30,
+              "t_ns": 232719306930485,
+              "worker_id": "production"
+            },
+            {
+              "detail": "thread_start",
+              "effective_priority": 30,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 30,
+              "t_ns": 232719306932413,
+              "worker_id": "production"
+            },
+            {
+              "detail": "barrier",
+              "effective_priority": 40,
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "t_ns": 232719308556148,
+              "worker_id": "quality_log"
+            },
+            {
+              "detail": "thread_start",
+              "effective_priority": 40,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "t_ns": 232719308558123,
+              "worker_id": "quality_log"
+            }
+          ],
+          "cancelled": false,
+          "completion_order": [
+            "quality_log",
+            "production",
+            "safety"
+          ],
+          "diagnostics": [
+            "Observed order: production CPU_COMPLETE (+0.0 µs) → safety CPU_COMPLETE (+3.12 ms); required order: safety CPU_COMPLETE → production CPU_COMPLETE.",
+            "Observed order: quality_log CPU_COMPLETE (+0.0 µs) → safety CPU_COMPLETE (+59.31 ms); required order: safety CPU_COMPLETE → quality_log CPU_COMPLETE."
+          ],
+          "evidence_directory": "artifacts/workloads/r9baf86c5265d/trial-001",
+          "execution_validity": "VALID",
+          "native_execution": true,
+          "native_output": "{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"engine\",\"event\":\"WORKLOAD_START\",\"t_ns\":232719303635611,\"requested_priority\":-1,\"actual_priority\":10,\"policy\":\"SCHED_RR\",\"detail\":\"scheduling\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"safety\",\"event\":\"WORKER_CREATE\",\"t_ns\":232719303643086,\"requested_priority\":20,\"actual_priority\":-1,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"safety\",\"event\":\"WORKER_READY\",\"t_ns\":232719304505545,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"safety\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232719304507061,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread_start\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"production\",\"event\":\"WORKER_CREATE\",\"t_ns\":232719304514893,\"requested_priority\":30,\"actual_priority\":-1,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"production\",\"event\":\"WORKER_READY\",\"t_ns\":232719306930485,\"requested_priority\":30,\"actual_priority\":30,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"production\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232719306932413,\"requested_priority\":30,\"actual_priority\":30,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread_start\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"quality_log\",\"event\":\"WORKER_CREATE\",\"t_ns\":232719306950772,\"requested_priority\":40,\"actual_priority\":-1,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"quality_log\",\"event\":\"WORKER_READY\",\"t_ns\":232719308556148,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"quality_log\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232719308558123,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread_start\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"quality_log\",\"event\":\"WORKER_RELEASED\",\"t_ns\":232719308577849,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"quality_log\",\"event\":\"CPU_START\",\"t_ns\":232719308578595,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"bounded\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"quality_log\",\"event\":\"CPU_COMPLETE\",\"t_ns\":232719393300575,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"bounded\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"quality_log\",\"event\":\"WORKER_COMPLETE\",\"t_ns\":232719393302712,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"production\",\"event\":\"WORKER_RELEASED\",\"t_ns\":232719393430713,\"requested_priority\":30,\"actual_priority\":30,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"production\",\"event\":\"CPU_START\",\"t_ns\":232719393431685,\"requested_priority\":30,\"actual_priority\":30,\"policy\":\"SCHED_FIFO\",\"detail\":\"bounded\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"production\",\"event\":\"CPU_COMPLETE\",\"t_ns\":232719449494081,\"requested_priority\":30,\"actual_priority\":30,\"policy\":\"SCHED_FIFO\",\"detail\":\"bounded\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"production\",\"event\":\"WORKER_COMPLETE\",\"t_ns\":232719449495480,\"requested_priority\":30,\"actual_priority\":30,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"safety\",\"event\":\"WORKER_RELEASED\",\"t_ns\":232719449751969,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"safety\",\"event\":\"CPU_START\",\"t_ns\":232719449752710,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"bounded\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"safety\",\"event\":\"CPU_COMPLETE\",\"t_ns\":232719452615046,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"bounded\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"safety\",\"event\":\"WORKER_COMPLETE\",\"t_ns\":232719452617028,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\n{\"schema_version\":1,\"run_id\":\"r9baf86c5265d-001\",\"worker_id\":\"engine\",\"event\":\"WORKLOAD_COMPLETE\",\"t_ns\":232719452731709,\"requested_priority\":-1,\"actual_priority\":10,\"policy\":\"SCHED_RR\",\"detail\":\"ok\"}",
+          "objectives": [
+            {
+              "description": "The safety check completes before the production update.",
+              "diagnostic": "Observed order: production CPU_COMPLETE (+0.0 µs) → safety CPU_COMPLETE (+3.12 ms); required order: safety CPU_COMPLETE → production CPU_COMPLETE.",
+              "id": "safety_before_production",
+              "observed": [
+                232719452615046,
+                232719449494081
+              ],
+              "passed": false,
+              "type": "event_order"
+            },
+            {
+              "description": "The safety check completes before quality logging.",
+              "diagnostic": "Observed order: quality_log CPU_COMPLETE (+0.0 µs) → safety CPU_COMPLETE (+59.31 ms); required order: safety CPU_COMPLETE → quality_log CPU_COMPLETE.",
+              "id": "safety_before_quality",
+              "observed": [
+                232719452615046,
+                232719393300575
+              ],
+              "passed": false,
+              "type": "event_order"
+            },
+            {
+              "description": "All three native workers finish successfully.",
+              "diagnostic": "All three native workers finish successfully.",
+              "id": "all_workers_finish",
+              "observed": [
+                "production",
+                "quality_log",
+                "safety"
+              ],
+              "passed": true,
+              "type": "all_workers_completed"
+            },
+            {
+              "description": "The native run has no unexpected worker errors.",
+              "diagnostic": "The native run has no unexpected worker errors.",
+              "id": "no_worker_errors",
+              "observed": [],
+              "passed": true,
+              "type": "no_unexpected_errors"
+            }
+          ],
+          "performance_metrics": {
+            "cpu_work_median_ns": 56062396,
+            "cpu_work_ns": [
+              84721980,
+              56062396,
+              2862336
+            ],
+            "elapsed_ns": 149096098,
+            "ipc_response_latency_ns": null
+          },
+          "puzzle_satisfaction": "NOT_SATISFIED",
+          "run_id": "r9baf86c5265d-001",
+          "status": "FAIL",
+          "synchronization_events": [],
+          "target_identity": {
+            "release": "8.0.0",
+            "sysname": "QNX",
+            "verified_qnx_8_0": true
+          },
+          "trial": 1,
+          "worker_events": [
+            {
+              "actual_priority": 10,
+              "detail": "scheduling",
+              "event": "WORKLOAD_START",
+              "policy": "SCHED_RR",
+              "requested_priority": -1,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719303635611,
+              "worker_id": "engine"
+            },
+            {
+              "actual_priority": -1,
+              "detail": "thread",
+              "event": "WORKER_CREATE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719303643086,
+              "worker_id": "safety"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "barrier",
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719304505545,
+              "worker_id": "safety"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "thread_start",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719304507061,
+              "worker_id": "safety"
+            },
+            {
+              "actual_priority": -1,
+              "detail": "thread",
+              "event": "WORKER_CREATE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 30,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719304514893,
+              "worker_id": "production"
+            },
+            {
+              "actual_priority": 30,
+              "detail": "barrier",
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 30,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719306930485,
+              "worker_id": "production"
+            },
+            {
+              "actual_priority": 30,
+              "detail": "thread_start",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 30,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719306932413,
+              "worker_id": "production"
+            },
+            {
+              "actual_priority": -1,
+              "detail": "thread",
+              "event": "WORKER_CREATE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719306950772,
+              "worker_id": "quality_log"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "barrier",
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719308556148,
+              "worker_id": "quality_log"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "thread_start",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719308558123,
+              "worker_id": "quality_log"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "barrier",
+              "event": "WORKER_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719308577849,
+              "worker_id": "quality_log"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "bounded",
+              "event": "CPU_START",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719308578595,
+              "worker_id": "quality_log"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "bounded",
+              "event": "CPU_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719393300575,
+              "worker_id": "quality_log"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "ok",
+              "event": "WORKER_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719393302712,
+              "worker_id": "quality_log"
+            },
+            {
+              "actual_priority": 30,
+              "detail": "barrier",
+              "event": "WORKER_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 30,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719393430713,
+              "worker_id": "production"
+            },
+            {
+              "actual_priority": 30,
+              "detail": "bounded",
+              "event": "CPU_START",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 30,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719393431685,
+              "worker_id": "production"
+            },
+            {
+              "actual_priority": 30,
+              "detail": "bounded",
+              "event": "CPU_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 30,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719449494081,
+              "worker_id": "production"
+            },
+            {
+              "actual_priority": 30,
+              "detail": "ok",
+              "event": "WORKER_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 30,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719449495480,
+              "worker_id": "production"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "barrier",
+              "event": "WORKER_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719449751969,
+              "worker_id": "safety"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "bounded",
+              "event": "CPU_START",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719449752710,
+              "worker_id": "safety"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "bounded",
+              "event": "CPU_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719452615046,
+              "worker_id": "safety"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "ok",
+              "event": "WORKER_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719452617028,
+              "worker_id": "safety"
+            },
+            {
+              "actual_priority": 10,
+              "detail": "ok",
+              "event": "WORKLOAD_COMPLETE",
+              "policy": "SCHED_RR",
+              "requested_priority": -1,
+              "run_id": "r9baf86c5265d-001",
+              "schema_version": 1,
+              "t_ns": 232719452731709,
+              "worker_id": "engine"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cancelled": false,
+      "case_id": "line_surge",
+      "cleanup_verified": true,
+      "counts": {
+        "FAIL": 1,
+        "INCONCLUSIVE": 0,
+        "INFRASTRUCTURE_ERROR": 0,
+        "PASS": 0
+      },
+      "evidence_directories": [
+        "artifacts/workloads/r924c69e5e4b9/trial-001"
+      ],
+      "infrastructure_error": null,
+      "scenario": "Production and logging load increase further while the safety check remains fixed.",
+      "stage_timings_ms": {
+        "build_cache_reused": true,
+        "cancel_watchdog_ms": 0.0,
+        "cleanup_ms": 1679.857,
+        "deployment_ms": 2066.324,
+        "engine_evaluation_ms": 0.187,
+        "event_parse_ms": 0.585,
+        "game_evaluation_ms": 15.894,
+        "host_spec_validation_ms": 0.489,
+        "native_build_ms": 7.887,
+        "native_execution_event_span_ns": [
+          346521883
+        ],
+        "remote_process_startup_ms": 693.021,
+        "remote_process_wait_ms": 1600.957,
+        "target_identity_check_ms": 719.653,
+        "telemetry_retrieval_ms": 565.084,
+        "vm_start_ms": 0.0
+      },
+      "status": "FAIL",
+      "title": "Line surge",
+      "trials": [
+        {
+          "base_and_effective_priorities": [
+            {
+              "detail": "barrier",
+              "effective_priority": 20,
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "t_ns": 232725670334469,
+              "worker_id": "safety"
+            },
+            {
+              "detail": "thread_start",
+              "effective_priority": 20,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "t_ns": 232725670336916,
+              "worker_id": "safety"
+            },
+            {
+              "detail": "barrier",
+              "effective_priority": 30,
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 30,
+              "t_ns": 232725672454626,
+              "worker_id": "production"
+            },
+            {
+              "detail": "thread_start",
+              "effective_priority": 30,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 30,
+              "t_ns": 232725672456924,
+              "worker_id": "production"
+            },
+            {
+              "detail": "barrier",
+              "effective_priority": 40,
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "t_ns": 232725674815532,
+              "worker_id": "quality_log"
+            },
+            {
+              "detail": "thread_start",
+              "effective_priority": 40,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "t_ns": 232725674817467,
+              "worker_id": "quality_log"
+            }
+          ],
+          "cancelled": false,
+          "completion_order": [
+            "quality_log",
+            "production",
+            "safety"
+          ],
+          "diagnostics": [
+            "Observed order: production CPU_COMPLETE (+0.0 µs) → safety CPU_COMPLETE (+29.58 ms); required order: safety CPU_COMPLETE → production CPU_COMPLETE.",
+            "Observed order: quality_log CPU_COMPLETE (+0.0 µs) → safety CPU_COMPLETE (+154.08 ms); required order: safety CPU_COMPLETE → quality_log CPU_COMPLETE."
+          ],
+          "evidence_directory": "artifacts/workloads/r924c69e5e4b9/trial-001",
+          "execution_validity": "VALID",
+          "native_execution": true,
+          "native_output": "{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"engine\",\"event\":\"WORKLOAD_START\",\"t_ns\":232725667953078,\"requested_priority\":-1,\"actual_priority\":10,\"policy\":\"SCHED_RR\",\"detail\":\"scheduling\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"safety\",\"event\":\"WORKER_CREATE\",\"t_ns\":232725667961322,\"requested_priority\":20,\"actual_priority\":-1,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"safety\",\"event\":\"WORKER_READY\",\"t_ns\":232725670334469,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"safety\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232725670336916,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread_start\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"production\",\"event\":\"WORKER_CREATE\",\"t_ns\":232725670349795,\"requested_priority\":30,\"actual_priority\":-1,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"production\",\"event\":\"WORKER_READY\",\"t_ns\":232725672454626,\"requested_priority\":30,\"actual_priority\":30,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"production\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232725672456924,\"requested_priority\":30,\"actual_priority\":30,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread_start\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"quality_log\",\"event\":\"WORKER_CREATE\",\"t_ns\":232725672477733,\"requested_priority\":40,\"actual_priority\":-1,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"quality_log\",\"event\":\"WORKER_READY\",\"t_ns\":232725674815532,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"quality_log\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232725674817467,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread_start\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"quality_log\",\"event\":\"WORKER_RELEASED\",\"t_ns\":232725674840560,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"quality_log\",\"event\":\"CPU_START\",\"t_ns\":232725674841123,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"bounded\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"quality_log\",\"event\":\"CPU_COMPLETE\",\"t_ns\":232725860293302,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"bounded\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"quality_log\",\"event\":\"WORKER_COMPLETE\",\"t_ns\":232725860295192,\"requested_priority\":40,\"actual_priority\":40,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"production\",\"event\":\"WORKER_RELEASED\",\"t_ns\":232725860354312,\"requested_priority\":30,\"actual_priority\":30,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"production\",\"event\":\"CPU_START\",\"t_ns\":232725860354869,\"requested_priority\":30,\"actual_priority\":30,\"policy\":\"SCHED_FIFO\",\"detail\":\"bounded\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"production\",\"event\":\"CPU_COMPLETE\",\"t_ns\":232725984794829,\"requested_priority\":30,\"actual_priority\":30,\"policy\":\"SCHED_FIFO\",\"detail\":\"bounded\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"production\",\"event\":\"WORKER_COMPLETE\",\"t_ns\":232725984798033,\"requested_priority\":30,\"actual_priority\":30,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"safety\",\"event\":\"WORKER_RELEASED\",\"t_ns\":232726011413678,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"barrier\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"safety\",\"event\":\"CPU_START\",\"t_ns\":232726011415130,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"bounded\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"safety\",\"event\":\"CPU_COMPLETE\",\"t_ns\":232726014373210,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"bounded\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"safety\",\"event\":\"WORKER_COMPLETE\",\"t_ns\":232726014375234,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\n{\"schema_version\":1,\"run_id\":\"r924c69e5e4b9-001\",\"worker_id\":\"engine\",\"event\":\"WORKLOAD_COMPLETE\",\"t_ns\":232726014474961,\"requested_priority\":-1,\"actual_priority\":10,\"policy\":\"SCHED_RR\",\"detail\":\"ok\"}",
+          "objectives": [
+            {
+              "description": "The safety check completes before the production update.",
+              "diagnostic": "Observed order: production CPU_COMPLETE (+0.0 µs) → safety CPU_COMPLETE (+29.58 ms); required order: safety CPU_COMPLETE → production CPU_COMPLETE.",
+              "id": "safety_before_production",
+              "observed": [
+                232726014373210,
+                232725984794829
+              ],
+              "passed": false,
+              "type": "event_order"
+            },
+            {
+              "description": "The safety check completes before quality logging.",
+              "diagnostic": "Observed order: quality_log CPU_COMPLETE (+0.0 µs) → safety CPU_COMPLETE (+154.08 ms); required order: safety CPU_COMPLETE → quality_log CPU_COMPLETE.",
+              "id": "safety_before_quality",
+              "observed": [
+                232726014373210,
+                232725860293302
+              ],
+              "passed": false,
+              "type": "event_order"
+            },
+            {
+              "description": "All three native workers finish successfully.",
+              "diagnostic": "All three native workers finish successfully.",
+              "id": "all_workers_finish",
+              "observed": [
+                "production",
+                "quality_log",
+                "safety"
+              ],
+              "passed": true,
+              "type": "all_workers_completed"
+            },
+            {
+              "description": "The native run has no unexpected worker errors.",
+              "diagnostic": "The native run has no unexpected worker errors.",
+              "id": "no_worker_errors",
+              "observed": [],
+              "passed": true,
+              "type": "no_unexpected_errors"
+            }
+          ],
+          "performance_metrics": {
+            "cpu_work_median_ns": 124439960,
+            "cpu_work_ns": [
+              185452179,
+              124439960,
+              2958080
+            ],
+            "elapsed_ns": 346521883,
+            "ipc_response_latency_ns": null
+          },
+          "puzzle_satisfaction": "NOT_SATISFIED",
+          "run_id": "r924c69e5e4b9-001",
+          "status": "FAIL",
+          "synchronization_events": [],
+          "target_identity": {
+            "release": "8.0.0",
+            "sysname": "QNX",
+            "verified_qnx_8_0": true
+          },
+          "trial": 1,
+          "worker_events": [
+            {
+              "actual_priority": 10,
+              "detail": "scheduling",
+              "event": "WORKLOAD_START",
+              "policy": "SCHED_RR",
+              "requested_priority": -1,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232725667953078,
+              "worker_id": "engine"
+            },
+            {
+              "actual_priority": -1,
+              "detail": "thread",
+              "event": "WORKER_CREATE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232725667961322,
+              "worker_id": "safety"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "barrier",
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232725670334469,
+              "worker_id": "safety"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "thread_start",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232725670336916,
+              "worker_id": "safety"
+            },
+            {
+              "actual_priority": -1,
+              "detail": "thread",
+              "event": "WORKER_CREATE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 30,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232725670349795,
+              "worker_id": "production"
+            },
+            {
+              "actual_priority": 30,
+              "detail": "barrier",
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 30,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232725672454626,
+              "worker_id": "production"
+            },
+            {
+              "actual_priority": 30,
+              "detail": "thread_start",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 30,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232725672456924,
+              "worker_id": "production"
+            },
+            {
+              "actual_priority": -1,
+              "detail": "thread",
+              "event": "WORKER_CREATE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232725672477733,
+              "worker_id": "quality_log"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "barrier",
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232725674815532,
+              "worker_id": "quality_log"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "thread_start",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232725674817467,
+              "worker_id": "quality_log"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "barrier",
+              "event": "WORKER_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232725674840560,
+              "worker_id": "quality_log"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "bounded",
+              "event": "CPU_START",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232725674841123,
+              "worker_id": "quality_log"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "bounded",
+              "event": "CPU_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232725860293302,
+              "worker_id": "quality_log"
+            },
+            {
+              "actual_priority": 40,
+              "detail": "ok",
+              "event": "WORKER_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 40,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232725860295192,
+              "worker_id": "quality_log"
+            },
+            {
+              "actual_priority": 30,
+              "detail": "barrier",
+              "event": "WORKER_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 30,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232725860354312,
+              "worker_id": "production"
+            },
+            {
+              "actual_priority": 30,
+              "detail": "bounded",
+              "event": "CPU_START",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 30,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232725860354869,
+              "worker_id": "production"
+            },
+            {
+              "actual_priority": 30,
+              "detail": "bounded",
+              "event": "CPU_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 30,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232725984794829,
+              "worker_id": "production"
+            },
+            {
+              "actual_priority": 30,
+              "detail": "ok",
+              "event": "WORKER_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 30,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232725984798033,
+              "worker_id": "production"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "barrier",
+              "event": "WORKER_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232726011413678,
+              "worker_id": "safety"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "bounded",
+              "event": "CPU_START",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232726011415130,
+              "worker_id": "safety"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "bounded",
+              "event": "CPU_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232726014373210,
+              "worker_id": "safety"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "ok",
+              "event": "WORKER_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232726014375234,
+              "worker_id": "safety"
+            },
+            {
+              "actual_priority": 10,
+              "detail": "ok",
+              "event": "WORKLOAD_COMPLETE",
+              "policy": "SCHED_RR",
+              "requested_priority": -1,
+              "run_id": "r924c69e5e4b9-001",
+              "schema_version": 1,
+              "t_ns": 232726014474961,
+              "worker_id": "engine"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evaluation_scope": "ALL_CASES",
+  "execution_timing": {
+    "cases": [
+      {
+        "case_id": "steady_shift",
+        "stages_ms": {
+          "build_cache_reused": true,
+          "cancel_watchdog_ms": 0.0,
+          "cleanup_ms": 1195.692,
+          "deployment_ms": 1689.566,
+          "engine_evaluation_ms": 0.109,
+          "event_parse_ms": 0.656,
+          "game_evaluation_ms": 14.682,
+          "host_spec_validation_ms": 0.25,
+          "native_build_ms": 11.62,
+          "native_execution_event_span_ns": [
+            149096098
+          ],
+          "remote_process_startup_ms": 575.135,
+          "remote_process_wait_ms": 1153.067,
+          "target_identity_check_ms": 468.824,
+          "telemetry_retrieval_ms": 493.423,
+          "vm_start_ms": 0.0
+        }
+      },
+      {
+        "case_id": "line_surge",
+        "stages_ms": {
+          "build_cache_reused": true,
+          "cancel_watchdog_ms": 0.0,
+          "cleanup_ms": 1679.857,
+          "deployment_ms": 2066.324,
+          "engine_evaluation_ms": 0.187,
+          "event_parse_ms": 0.585,
+          "game_evaluation_ms": 15.894,
+          "host_spec_validation_ms": 0.489,
+          "native_build_ms": 7.887,
+          "native_execution_event_span_ns": [
+            346521883
+          ],
+          "remote_process_startup_ms": 693.021,
+          "remote_process_wait_ms": 1600.957,
+          "target_identity_check_ms": 719.653,
+          "telemetry_retrieval_ms": 565.084,
+          "vm_start_ms": 0.0
+        }
+      }
+    ],
+    "result_and_progress_persistence_ms": 5.631,
+    "total_wall_ms": 13168.157
+  },
+  "execution_validity": "VALID",
+  "game_run_id": "g20261212T160904Z-b3d791c6",
+  "infrastructure_error": null,
+  "native_execution": true,
+  "overall_result": "FAIL",
+  "performance_metrics": {
+    "architecture_change_count": 0,
+    "architecture_changes": [],
+    "completion_consistency": {
+      "completed_trials": 2,
+      "ratio": 0.0,
+      "successful_trials": 0
+    },
+    "event_span_ns": {
+      "max": 346521883,
+      "median": 247808990,
+      "min": 149096098
+    },
+    "ipc_response_latency_ns": {
+      "max": null,
+      "median": null,
+      "min": null
+    },
+    "optional_objectives": [
+      {
+        "description": "Review the number and magnitude of priority changes; lower priority is not automatically better.",
+        "id": "priority_change_report",
+        "metric": "priority_adjustments",
+        "value": {
+          "absolute_delta": 0,
+          "count": 0
+        }
+      },
+      {
+        "description": "Review whether the observed objective results repeat across trials.",
+        "id": "repeatability_report",
+        "metric": "completion_consistency",
+        "value": {
+          "completed_trials": 2,
+          "ratio": 0.0,
+          "successful_trials": 0
+        }
+      }
+    ],
+    "priority_adjustments": {
+      "absolute_delta": 0,
+      "count": 0
+    }
+  },
+  "puzzle_id": "assignment_01_first_shift",
+  "result_artifact": "artifacts/games/g20261212T160904Z-b3d791c6/result.json",
+  "result_schema_version": 1,
+  "solution": {
+    "changes": {},
+    "puzzle_id": "assignment_01_first_shift",
+    "schema_version": 1
+  },
+  "solution_id": "s44136fa355b3",
+  "target_identity": {
+    "release": "8.0.0",
+    "sysname": "QNX",
+    "verified_qnx_8_0": true
+  }
+}

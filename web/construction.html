@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181a1a">
+  <title>KERNEL PANIC // System Construction</title>
+  <link rel="stylesheet" href="/construction.css">
+  <link rel="stylesheet" href="/training.css">
+  <link rel="stylesheet" href="/playback.css">
+  <link rel="stylesheet" href="/workstation.css">
+  <link rel="stylesheet" href="/desktop.css">
+  <script src="/training.js" defer></script>
+  <script src="/work-orders.js" defer></script>
+  <script src="/execution-graph.js" defer></script>
+  <script src="/playback.js" defer></script>
+  <script src="/construction.js" defer></script>
+</head>
+<body class="construction">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Return to the v1 campaign">
+      <span class="brand-mark">KP</span>
+      <span><strong>KERNEL PANIC</strong><small>AXIOM SYSTEMS / SYSTEMS CONSTRUCTION</small></span>
+    </a>
+    <section class="header-order" aria-labelledby="assignment-title">
+      <div class="order-identification">
+        <span class="assignment-id" id="assignment-order">WORK ORDER 04</span>
+        <h1 id="assignment-title" tabindex="-1">Batch Ledger</h1>
+        <p id="customer-line" class="order-customer"></p>
+        <span id="completion-stamp" class="completion-stamp">NOT CERTIFIED</span>
+        <button id="briefing-button" class="button button-secondary" data-open-work-order>Work order</button>
+      </div>
+      <div class="order-summary">
+        <p class="customer-goal" id="customer-goal"></p>
+        <p id="practice-goal" class="practice-goal" hidden>Practice goal: Copy the end of one test range and publish that number.</p>
+        <details class="order-criteria" id="order-criteria" hidden><summary>Acceptance requirements</summary><ul></ul></details>
+      </div>
+      <div class="order-actions">
+        <select id="campaign-select" class="campaign-select" aria-label="Campaign work order"></select>
+        <button id="reference-button" class="button button-quiet">Operation reference</button>
+        <button id="handbook-button" class="button button-quiet">Field handbook</button>
+        <span id="target-pill" class="target-pill unknown"><i></i><span>CHECKING TARGET</span></span>
+      </div>
+    </section>
+    <div class="topbar-right"><button id="browse-orders" class="button button-secondary" aria-haspopup="dialog">Order register</button><a class="nav-link" href="/">CAMPAIGN ↗</a><span id="clock">--:--:--</span></div>
+  </header>
+  <div id="training-introduction"></div>
+
+  <main class="workspace">
+    <div id="training-slot"></div>
+    <section class="editor-row" aria-label="System construction workspace">
+      <aside class="panel palette-panel">
+        <div class="section-heading"><span>Component bay</span><span class="heading-rule"></span></div>
+        <div class="palette-buttons">
+          <button id="add-worker" class="palette-button"><b aria-hidden="true">＋</b><span><strong>Thread</strong><small>native worker</small></span></button>
+          <button id="add-endpoint" class="palette-button"><b aria-hidden="true">＋</b><span><strong>QNX channel</strong><small>synchronous IPC</small></span></button>
+          <button id="add-resource" class="palette-button"><b aria-hidden="true">＋</b><span><strong>Mutex</strong><small>shared resource</small></span></button>
+        </div>
+        <div class="budget-box">
+          <div class="section-heading"><span>Design budget</span><span class="heading-rule"></span></div>
+          <div id="budget-list" class="budget-list"></div>
+        </div>
+      </aside>
+
+      <section class="panel canvas-panel">
+        <div class="canvas-head">
+          <div>
+            <div class="section-heading"><span>System canvas</span><span class="heading-rule"></span></div>
+            <p id="canvas-contract" class="panel-note">Drag to arrange components. Connect them in the inspector.</p>
+          </div>
+          <div class="canvas-actions">
+            <div class="design-actions">
+              <button id="save-button" class="button button-secondary">Save draft</button>
+              <button id="load-button" class="button button-quiet">Load saved</button>
+              <button id="reset-button" class="button button-quiet">Reset design</button>
+            </div>
+            <button id="arrange-canvas" class="button button-quiet" title="Arrange the diagram without changing the design">Arrange</button>
+            <button id="undo-button" class="button button-quiet" title="Undo last edit" disabled>↶</button>
+            <button id="redo-button" class="button button-quiet" title="Redo last edit" disabled>↷</button>
+            <button id="delete-component" class="button button-danger" disabled>DELETE SELECTED</button>
+          </div>
+        </div>
+        <div id="canvas" class="system-canvas" aria-label="Editable native system topology">
+          <svg id="connections" class="connections" aria-hidden="true"></svg>
+          <div id="canvas-nodes" class="canvas-nodes"></div>
+          <div id="canvas-empty" class="canvas-empty hidden">ADD A THREAD TO BEGIN A SYSTEM DESIGN</div>
+        </div>
+        <div class="canvas-legend"><span><i class="legend-line dependency"></i>START DEPENDENCY</span><span><i class="legend-line ipc"></i>QNX MESSAGE CHANNEL</span><span><i class="legend-line resource"></i>MUTEX ACCESS</span><span class="layout-note">POSITION DOES NOT CHANGE EXECUTION · CTRL+Z/Y UNDO/REDO · CTRL+S SAVE</span></div>
+      </section>
+
+      <aside class="panel inspector-panel">
+        <div class="section-heading"><span>Component inspector</span><span class="heading-rule"></span></div>
+        <div id="inspector" class="inspector-content">
+          <div class="inspector-empty">SELECT A COMPONENT<br><small>or add one from the component bay</small></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel execution-dock" aria-label="Native execution">
+      <div class="dock-top">
+        <div class="dock-contract">
+          <div class="section-heading"><span>Native execution</span><span class="heading-rule"></span></div>
+          <div id="contract-status" class="contract-status invalid"><span class="status-square red"></span><span>PLAN NOT VALIDATED</span></div>
+          <div id="validation-message" class="validation-message">Starting design loaded. Validate before native execution.</div>
+        </div>
+        <div class="execution-controls">
+          <label for="case-select">Test case</label>
+          <select id="case-select"></select>
+          <details id="case-inputs" class="case-inputs" data-popover hidden>
+            <summary>Case inputs</summary>
+            <dl id="case-input-values" aria-label="Trusted inputs for the selected test case"></dl>
+          </details>
+          <button id="run-button" class="button button-run" disabled>▶ Run case</button>
+          <button id="open-evaluation" class="button button-secondary" aria-haspopup="dialog" disabled>View evaluation</button>
+          <button id="restore-capture" class="button button-quiet" hidden>Show graph</button>
+          <button id="open-event-recorder" class="button button-quiet" aria-haspopup="dialog" hidden>Event recorder</button>
+          <button id="cancel-button" class="button button-danger" disabled>Cancel</button>
+        </div>
+      </div>
+      <div class="execution-status">
+        <div id="job-stage" class="job-stage">IDLE / NO NATIVE JOB</div>
+        <details id="construction-records" class="construction-records">
+          <summary>Personal certified records</summary>
+          <div id="personal-records" class="personal-records">No native certification record.</div>
+        </details>
+      </div>
+    </section>
+
+    <section id="schematic-playback" class="schematic-playback" aria-label="Recorded execution" hidden></section>
+
+  </main>
+
+  <dialog id="campaign-register" class="modal panel" aria-labelledby="register-title">
+    <div class="modal-head"><h2 id="register-title" tabindex="-1">Axiom order register</h2><button class="button button-quiet close-modal">Close</button></div>
+    <div class="register-sections"></div>
+  </dialog>
+
+  <dialog id="recorder-dialog" class="modal panel" aria-labelledby="recorder-title">
+    <div class="modal-head"><h2 id="recorder-title" tabindex="-1">Event recorder</h2><button class="button button-quiet close-modal">Close</button></div>
+    <div id="event-recorder" class="recorder-body" hidden>
+      <div class="timeline-heading">
+        <div class="timeline-tools"><select id="result-case-select" aria-label="Recorded case" disabled></select><span id="event-counter" class="mono">NO EVIDENCE</span></div>
+      </div>
+      <div class="event-legend" aria-label="Native event marker legend"><span><i></i>WORK</span><span class="mutex"><i></i>RESOURCE</span><span class="ipc"><i></i>MESSAGE</span><span class="complete"><i></i>COMPLETE</span><span class="error"><i></i>ERROR</span></div>
+      <div class="timeline-axis"><span>FIRST CAPTURED</span><span>RELATIVE MONOTONIC TIME →</span><span>LAST CAPTURED</span></div>
+      <div id="event-lanes" class="event-lanes"><div class="timeline-placeholder">Native events appear here after Run or Certify. No scheduler residency is inferred.</div></div>
+      <input id="event-scrubber" type="range" min="0" max="0" value="0" disabled aria-label="Scrub recorded native events">
+      <div id="event-detail" class="event-detail">Measured markers only. CPU residency, preemption intervals and kernel states are unknown.</div>
+    </div>
+  </dialog>
+
+  <dialog id="evaluation-dialog" class="modal panel" aria-labelledby="evaluation-title">
+    <div class="modal-head">
+      <div><p class="training-kicker" id="evaluation-order"></p><h2 id="evaluation-title" tabindex="-1">Evaluation</h2></div>
+      <button class="button button-quiet close-modal">Close</button>
+    </div>
+    <div class="result-panel">
+      <div id="result-summary" class="result-summary"></div>
+      <div id="evaluation-cases" class="evaluation-cases" role="group" aria-label="Test case evaluations" hidden></div>
+      <div id="objective-results" class="objective-results"></div>
+      <button id="show-full-result" class="text-button" disabled>Open execution record</button>
+    </div>
+    <footer class="evaluation-actions">
+      <p id="certify-description">Certify runs your current design through every required test case.</p>
+      <button id="certify-button" class="button button-certify" aria-describedby="certify-description" disabled>Certify all cases</button>
+      <button id="evaluation-next-order" class="button button-secondary" hidden>Choose next order</button>
+      <button id="evaluation-lesson-action" class="training-primary" type="button" hidden></button>
+    </footer>
+  </dialog>
+
+  <dialog id="briefing-dialog" class="modal panel" data-work-order aria-labelledby="work-order-heading"></dialog>
+
+  <dialog id="reference-dialog" class="modal panel">
+    <div class="modal-head"><div><div class="section-heading"><span>FIELD MANUAL / SUPPORTED NATIVE OPERATIONS</span></div><h2>Operation reference</h2></div><button class="button button-quiet close-modal">CLOSE</button></div>
+    <div id="reference-content" class="modal-body reference-grid"></div>
+  </dialog>
+
+  <dialog id="results-dialog" class="modal panel">
+    <div class="modal-head"><div><div class="section-heading"><span>NATIVE EVIDENCE / READ-ONLY RESULT</span></div><h2>Execution record</h2></div><button class="button button-quiet close-modal">CLOSE</button></div>
+    <pre id="full-result" class="full-result"></pre>
+  </dialog>
+
+  <dialog id="handbook-dialog" class="modal panel">
+    <div class="modal-head"><div><div class="section-heading"><span>AXIOM SYSTEMS / FIELD HANDBOOK</span></div><h2>Engineering mechanics</h2></div><button class="button button-quiet close-modal">CLOSE</button></div>
+    <div id="handbook-content" class="modal-body reference-grid"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

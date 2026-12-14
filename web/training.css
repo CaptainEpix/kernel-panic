@@ -1,0 +1,105 @@
+/* The guide uses ordinary workstation controls. These rules only change emphasis. */
+[hidden], #training-introduction:empty { display: none !important; }
+body:not([data-guided]) #training-slot { display: none; }
+
+.training-welcome {
+  width: min(740px, calc(100% - 32px));
+  margin: clamp(30px, 10vh, 115px) auto;
+  padding: clamp(24px, 5vw, 58px);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--amber);
+  background: var(--panel);
+  box-shadow: 0 24px 70px #0006;
+}
+.training-welcome h1 { margin: 12px 0 22px; font-size: clamp(30px, 5vw, 50px); line-height: 1.06; }
+.training-welcome p:not(.training-kicker) { margin: 0 0 18px; font-size: 17px; line-height: 1.55; color: var(--text); }
+.training-kicker { margin: 0; color: var(--amber); font: 600 12px/1.35 var(--mono); }
+.training-actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 25px; }
+.training-primary {
+  padding: 10px 16px; border: 1px solid var(--amber); background: var(--amber);
+  color: #17110a; font: 700 14px/1.35 var(--sans); cursor: pointer;
+}
+.training-link { background: transparent; border: 0; color: var(--text); font: 14px var(--sans); text-decoration: underline; cursor: pointer; }
+.training-card {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  min-width: 0; padding: 12px 16px; border: 1px solid #85643c; border-left: 3px solid var(--amber);
+  background: #262218; color: var(--text);
+}
+.training-card h2 { margin: 4px 0; font: 700 20px/1.15 var(--sans); }
+.training-card h2:focus { outline: none; }
+.training-card p:not(.training-kicker) { margin: 4px 0 0; font: 14px/1.45 var(--sans); }
+.training-card .training-primary { flex: 0 1 auto; min-width: 145px; }
+#lesson-comparison { color: #f3ca88; }
+.customer-goal, .assignment-title-row .customer-goal { margin: 4px 0 0; color: var(--text); font: 600 13px/1.35 var(--sans); }
+.customer-goal:empty { display: none; }
+.training-menu { position: relative; z-index: 10; align-self: center; font: 12px var(--sans); white-space: nowrap; }
+.training-menu summary { cursor: pointer; color: var(--amber); }
+.training-menu > div {
+  position: absolute; right: 0; margin-top: 8px; padding: 6px; width: 208px;
+  border: 1px solid var(--line); background: var(--panel); box-shadow: 0 6px 18px #0007;
+}
+.training-menu button {
+  display: block; width: 100%; padding: 7px; color: var(--text); background: transparent;
+  border: 0; text-align: left; cursor: pointer;
+}
+.training-menu button:hover { background: var(--panel2); }
+.training-menu small { display: block; padding: 7px; white-space: normal; color: var(--muted); }
+.lesson-focus {
+  outline: 2px solid #ffc36e !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #ffc36e20;
+  scroll-margin-block: 12px;
+}
+.event-marker.lesson-focus { z-index: 4; width: 15px; height: 15px; }
+body[data-guided] #training-slot { position: sticky; top: 0; z-index: 8; }
+
+body[data-training-loading] .shell,
+body[data-training-intro] .shell,
+body[data-training-intro] .topbar-center,
+body[data-training-intro] .topbar-right { display: none; }
+body[data-guided]:not([data-lesson-show~="campaign"]) .shell { grid-template-columns: minmax(0, 1fr); }
+body[data-guided]:not([data-lesson-show~="campaign"]) .campaign-rail,
+body[data-guided]:not([data-lesson-show~="campaign"]) .v2-workbench-link,
+body[data-guided]:not([data-lesson-show~="campaign"]) #browse-orders,
+body[data-guided] .assignment-id,
+body[data-guided] .order-kicker,
+body[data-guided] #system-locked,
+body[data-guided] .locked-parameter,
+body[data-guided] .heading-code,
+body[data-guided] .worker-role,
+body[data-guided] .schema-note,
+body[data-guided] .inspector-actions,
+body[data-guided] .reference-details,
+body[data-guided]:not([data-lesson-show~="run"]) .target-strip,
+body[data-guided]:not([data-lesson-show~="run"]) .execution-panel,
+body[data-guided]:not([data-lesson-show~="run"]) .execution-dock,
+body[data-guided]:not([data-lesson-show~="inspector"]) .work-area-grid .inspector-panel,
+body[data-guided]:not([data-lesson-show~="inspector"]) #relationships,
+body[data-guided]:not([data-lesson-show~="editor"]) .editor-row .inspector-panel,
+body[data-guided]:not([data-lesson-show~="palette"]) .palette-panel,
+body[data-guided]:not([data-lesson-show~="timeline"]) .timeline-panel,
+body[data-guided]:not([data-lesson-show~="timeline"]) :is(#open-event-recorder, #capture-recorder),
+body[data-guided]:not([data-lesson-show~="certify"]) #certify-button,
+body[data-guided]:not([data-lesson-show~="campaign"]) #construction-records,
+body[data-guided]:not([data-lesson-show~="design"]) .design-actions { display: none !important; }
+body[data-guided]:not([data-lesson-show~="inspector"]) .work-area-grid { grid-template-columns: minmax(0, 1fr); }
+body[data-guided]:not([data-lesson-show~="inspector"]) .worker-priority { visibility: hidden; }
+body[data-guided] .worker-id { font-size: 13px; }
+body[data-guided] .workbench > .workbench-footer { display: none; }
+body[data-guided] .objective-row { font-size: 12px; }
+.workbench .assignment-strip { min-height: fit-content; }
+
+html:has(body[data-guided]), body[data-guided] { height: auto; min-height: 100%; overflow: auto; }
+body[data-guided] .workspace { display: flex; flex-direction: column; height: auto; min-height: 0; }
+body[data-guided] .editor-row { display: flex; min-height: 320px; height: min(52vh, 445px); }
+body[data-guided] .editor-row .canvas-panel { flex: 1; min-width: 0; }
+body[data-guided] .editor-row .palette-panel { flex: 0 0 150px; }
+body[data-guided] .editor-row .inspector-panel { flex: 0 0 min(38%, 355px); }
+body[data-guided][data-lesson-show~="run"] .editor-row { height: clamp(240px, 38vh, 345px); min-height: 240px; }
+body[data-guided] .order-strip { min-height: 70px; height: auto; }
+body[data-practice-draft] #inspector > .field-row { display: none; }
+
+@media (max-width: 720px) {
+  .training-card { align-items: flex-start; flex-direction: column; }
+  .training-welcome p:not(.training-kicker) { font-size: 15px; }
+}

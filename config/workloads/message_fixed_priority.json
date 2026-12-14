@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "workload_id": "message_fixed",
+  "experiment": "message_inheritance",
+  "duration_limit_ms": 25000,
+  "watchdog_ms": 30000,
+  "workers": [
+    {
+      "id": "server",
+      "type": "ipc_server",
+      "role": "server",
+      "priority": 20,
+      "scheduling_policy": "SCHED_FIFO",
+      "depends_on": [],
+      "operations": [
+        {"op": "ipc_receive", "channel": "requests"},
+        {"op": "cpu_work", "units": 8000000},
+        {"op": "ipc_reply", "channel": "requests"}
+      ]
+    },
+    {
+      "id": "client",
+      "type": "ipc_client",
+      "role": "client",
+      "priority": 45,
+      "scheduling_policy": "SCHED_FIFO",
+      "depends_on": ["server"],
+      "operations": [{"op": "ipc_send", "channel": "requests", "value": 35}]
+    },
+    {
+      "id": "medium_competitor",
+      "type": "cpu_thread",
+      "role": "competitor",
+      "priority": 35,
+      "scheduling_policy": "SCHED_FIFO",
+      "depends_on": ["server"],
+      "operations": [{"op": "cpu_work", "units": 80000000}]
+    }
+  ],
+  "options": {"channel_priority_inheritance": false, "request_value": 35},
+  "objectives": [
+    {"type": "observed_priority", "worker_id": "server", "event": "SCHED_OBSERVED", "priority": 45},
+    {"type": "observed_priority", "worker_id": "client", "event": "SCHED_OBSERVED", "priority": 45},
+    {"type": "observed_priority", "worker_id": "medium_competitor", "event": "WORKER_READY", "priority": 35},
+    {"type": "event_order", "events": [
+      {"worker_id": "server", "event": "CPU_COMPLETE"},
+      {"worker_id": "medium_competitor", "event": "CPU_COMPLETE"}
+    ]},
+    {"type": "required_event", "worker_id": "server", "event": "MESSAGE_REPLY"},
+    {"type": "all_workers_completed"},
+    {"type": "no_unexpected_errors"},
+    {"type": "maximum_worker_count", "maximum": 3}
+  ]
+}

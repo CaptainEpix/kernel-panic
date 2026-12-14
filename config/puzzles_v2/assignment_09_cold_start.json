@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "assignment_id": "cold_start",
+  "campaign_order": 9,
+  "customer": "Boreal Cableworks",
+  "initial_solution_id": "cold_start_initial",
+  "title": "Cold Start",
+  "briefing": "Plant staff need an orderly restart after overnight maintenance. The replacement controller already reports all four codes, but it declares the plant online before the two readiness reports arrive.",
+  "engineering_context": "The starter represents four small service routines. Each worker has space for three operations. The panel acknowledges readiness in either order after receiving the boot code.",
+  "objective_summary": "Report boot, both readiness probes, then online status to the restart panel.",
+  "requirements": [
+    "Publish boot_code from the start of boot_tag before either readiness report.",
+    "Publish coolant_ready and battery_ready from the ends of their respective input ranges. Either may arrive first.",
+    "Publish online_code from the start of online_tag after both readiness reports. Publish each code once."
+  ],
+  "input_cases": [
+    {
+      "id": "morning_start",
+      "inputs": [
+        {
+          "id": "boot_tag",
+          "start": 3,
+          "end": 4
+        },
+        {
+          "id": "coolant",
+          "start": 5,
+          "end": 13
+        },
+        {
+          "id": "battery",
+          "start": 14,
+          "end": 45
+        },
+        {
+          "id": "online_tag",
+          "start": 77,
+          "end": 79
+        }
+      ],
+      "expected_outputs": {
+        "boot_code": 3,
+        "coolant_ready": 13,
+        "battery_ready": 45,
+        "online_code": 77
+      }
+    },
+    {
+      "id": "overnight_freeze",
+      "inputs": [
+        {
+          "id": "boot_tag",
+          "start": 11,
+          "end": 11
+        },
+        {
+          "id": "coolant",
+          "start": 0,
+          "end": 0
+        },
+        {
+          "id": "battery",
+          "start": 2,
+          "end": 2
+        },
+        {
+          "id": "online_tag",
+          "start": 88,
+          "end": 90
+        }
+      ],
+      "expected_outputs": {
+        "boot_code": 11,
+        "coolant_ready": 0,
+        "battery_ready": 2,
+        "online_code": 88
+      }
+    },
+    {
+      "id": "spare_controller",
+      "inputs": [
+        {
+          "id": "boot_tag",
+          "start": 90,
+          "end": 99
+        },
+        {
+          "id": "coolant",
+          "start": 61,
+          "end": 94
+        },
+        {
+          "id": "battery",
+          "start": 700,
+          "end": 920
+        },
+        {
+          "id": "online_tag",
+          "start": 41,
+          "end": 47
+        }
+      ],
+      "expected_outputs": {
+        "boot_code": 90,
+        "coolant_ready": 94,
+        "battery_ready": 920,
+        "online_code": 41
+      }
+    }
+  ],
+  "budget": {
+    "max_components": 5,
+    "max_endpoints": 0,
+    "max_resources": 0,
+    "max_shared_slots": 0,
+    "max_operations_per_worker": 3,
+    "max_total_operations": 12,
+    "max_events": 1024,
+    "duration_limit_ms": 8000
+  },
+  "allowed_operations": [
+    "load_input",
+    "publish_output"
+  ],
+  "mandatory_objectives": [
+    {
+      "type": "functional_outputs",
+      "outputs": [
+        "boot_code",
+        "coolant_ready",
+        "battery_ready",
+        "online_code"
+      ]
+    },
+    {
+      "type": "output_order",
+      "groups": [
+        [
+          "boot_code"
+        ],
+        [
+          "coolant_ready",
+          "battery_ready"
+        ],
+        [
+          "online_code"
+        ]
+      ]
+    },
+    {
+      "type": "all_workers_complete"
+    },
+    {
+      "type": "no_unexpected_errors"
+    }
+  ],
+  "certification_trials": 2,
+  "prerequisites": [
+    "signal_marshalling"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "puzzle_id": "assignment_03_special_delivery",
+  "campaign_order": 3,
+  "title": "Special Delivery",
+  "briefing": "Morrow Medical's time-sensitive dispatch client sends a synchronous request to a separate service process. The service is shared with less urgent background activity and must keep a constrained base priority. Make sure a valid reply reaches the client before competing background work completes.",
+  "educational_context": "QNX synchronous message passing can lend the sender's priority to a server blocked in MsgReceive. ChannelCreate's fixed-priority behavior changes that interaction; message inheritance must be observed directly and is not interchangeable with mutex inheritance.",
+  "initial_system_configuration": {
+    "schema_version": 1,
+    "workload_id": "special-delivery",
+    "experiment": "message_inheritance",
+    "duration_limit_ms": 25000,
+    "watchdog_ms": 30000,
+    "workers": [
+      {"id": "service", "type": "ipc_server", "role": "server", "priority": 20, "scheduling_policy": "SCHED_FIFO", "depends_on": [], "operations": [{"op": "ipc_receive", "channel": "dispatch"}, {"op": "cpu_work", "units": 8000000}, {"op": "ipc_reply", "channel": "dispatch"}]},
+      {"id": "dispatch_client", "type": "ipc_client", "role": "client", "priority": 45, "scheduling_policy": "SCHED_FIFO", "depends_on": ["service"], "operations": [{"op": "ipc_send", "channel": "dispatch", "value": 35}]},
+      {"id": "background", "type": "cpu_thread", "role": "competitor", "priority": 35, "scheduling_policy": "SCHED_FIFO", "depends_on": ["service"], "operations": [{"op": "cpu_work", "units": 80000000}]}
+    ],
+    "options": {"channel_priority_inheritance": false, "request_value": 35}
+  },
+  "editable_parameters": [
+    {"id": "service_base_priority", "path": "workers.service.priority", "type": "integer", "initial": 20, "minimum": 10, "maximum": 30, "values": null, "description": "The service process base priority is constrained below the background and dispatch priorities."},
+    {"id": "background_priority", "path": "workers.background.priority", "type": "integer", "initial": 35, "minimum": 31, "maximum": 40, "values": null, "description": "Priority of less urgent competing CPU work."},
+    {"id": "client_priority", "path": "workers.dispatch_client.priority", "type": "integer", "initial": 45, "minimum": 41, "maximum": 50, "values": null, "description": "Priority of the time-sensitive synchronous request."},
+    {"id": "channel_priority_inheritance", "path": "options.channel_priority_inheritance", "type": "boolean", "initial": false, "minimum": null, "maximum": null, "values": [false, true], "description": "Select the documented normal or fixed-priority channel behavior; native observations decide success."}
+  ],
+  "locked_parameters": [
+    {"path": "workers.service.role", "value": "server", "reason": "The request must be handled by the separate native service process."},
+    {"path": "workers.dispatch_client.operations.0.value", "value": 35, "reason": "The medical dispatch request payload is fixed for this assignment."},
+    {"path": "options.request_value", "value": 35, "reason": "The server and client must exchange the assigned request value."},
+    {"path": "workers.service.operations.0.channel", "value": "dispatch", "reason": "The service channel identity is part of the native IPC boundary."}
+  ],
+  "engineering_constraints": [
+    {"id": "priority_relationship", "type": "ordered_values", "parameters": ["service_base_priority", "background_priority", "client_priority"], "description": "Keep the service base priority constrained below competing work and the time-sensitive client.", "when": null},
+    {"id": "service_base_envelope", "type": "parameter_range", "parameter": "service_base_priority", "minimum": 10, "maximum": 30, "description": "Do not solve the service delay by giving the server an unconstrained base priority.", "when": null}
+  ],
+  "mandatory_objectives": [
+    {"id": "inherited_server_priority", "type": "observed_priority_at_least", "worker_id": "service", "event": "SCHED_OBSERVED", "minimum": 41, "description": "After receiving the synchronous request, the server observes a priority at least as high as the minimum client priority."},
+    {"id": "service_before_background", "type": "event_order", "events": [{"worker_id": "service", "event": "CPU_COMPLETE"}, {"worker_id": "background", "event": "CPU_COMPLETE"}], "description": "The native service work completes before lower-importance background CPU work."},
+    {"id": "server_replies", "type": "required_event", "worker_id": "service", "event": "MESSAGE_REPLY", "description": "The separate QNX server sends its synchronous reply."},
+    {"id": "client_receives_reply", "type": "required_event", "worker_id": "dispatch_client", "event": "IPC_COMPLETE", "description": "The client completes MsgSend after receiving the reply."},
+    {"id": "reply_value_verified", "type": "ipc_reply_valid", "worker_id": "dispatch_client", "description": "Native client output confirms the deterministic request-plus-seven reply."},
+    {"id": "all_workers_finish", "type": "all_workers_completed", "description": "Server, client, and background worker complete successfully."},
+    {"id": "no_worker_errors", "type": "no_unexpected_errors", "description": "No native process or worker reports an execution error."}
+  ],
+  "optional_optimization_objectives": [
+    {"id": "response_latency_report", "type": "report_metric", "metric": "response_latency", "description": "Review observed client request-to-reply latency without a brittle virtual-machine timing threshold."},
+    {"id": "repeatability_report", "type": "report_metric", "metric": "completion_consistency", "description": "Compare consistency across nominal and peak background load."}
+  ],
+  "evaluation_cases": [
+    {"case_id": "standard_dispatch", "title": "Standard dispatch", "scenario": "The service answers one bounded synchronous dispatch request under nominal background load.", "workload_overrides": {}},
+    {"case_id": "peak_background", "title": "Peak background load", "scenario": "Background CPU work increases while the request payload and server service remain fixed.", "workload_overrides": {"workers.background.operations.0.units": 120000000}}
+  ],
+  "certification_trials": 1,
+  "tutorial_text": "The service's base priority cannot reach the client's range. Try the ordinary message-driven channel and compare the server's post-receive priority and CPU_COMPLETE event with the fixed-priority control. The client must also print and complete with the expected reply.",
+  "technical_explanation": "The QNX client and server are separate native processes, and MsgSend remains synchronous until MsgReply. The service base priority is deliberately lower than both the background worker and client, so its successful ordering requires the message interaction to affect execution. The evaluator checks the server's observed priority, service/background ordering, reply event, client completion, and the actual native IPC_RESULT output. A selected ChannelCreate mode by itself cannot complete the assignment."
+}

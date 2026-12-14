@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "workload_id": "checksum_noinherit",
+  "duration_limit_ms": 12000,
+  "locked_inputs": {
+    "sequence": {"id": "integer_sequence", "start": 1, "end": 2000000},
+    "expected_sum": {"id": "locked_total", "value": 2000001000000}
+  },
+  "components": [
+    {
+      "id": "loop_calc", "kind": "thread", "priority": 40,
+      "scheduling_policy": "SCHED_RR", "start_after": [],
+      "operations": [
+        {"op": "sum_range", "input_id": "integer_sequence", "output_id": "loop_value"},
+        {"op": "ipc_send", "endpoint_id": "loop_result", "value_id": "loop_value"}
+      ]
+    },
+    {
+      "id": "formula_calc", "kind": "thread", "priority": 35,
+      "scheduling_policy": "SCHED_RR", "start_after": [],
+      "operations": [
+        {"op": "arithmetic_series_sum", "input_id": "integer_sequence", "output_id": "formula_value"},
+        {"op": "ipc_send", "endpoint_id": "formula_result", "value_id": "formula_value"}
+      ]
+    },
+    {
+      "id": "loop_sink", "kind": "thread", "priority": 35,
+      "scheduling_policy": "SCHED_RR", "start_after": [],
+      "operations": [
+        {"op": "ipc_receive", "endpoint_id": "loop_result", "output_id": "loop_received"},
+        {"op": "mutex_lock", "resource_id": "checksum_slots"},
+        {"op": "store_result", "value_id": "loop_received", "slot_id": "loop"},
+        {"op": "mutex_unlock", "resource_id": "checksum_slots"},
+        {"op": "ipc_reply", "endpoint_id": "loop_result"}
+      ]
+    },
+    {
+      "id": "formula_sink", "kind": "thread", "priority": 35,
+      "scheduling_policy": "SCHED_RR", "start_after": [],
+      "operations": [
+        {"op": "ipc_receive", "endpoint_id": "formula_result", "output_id": "formula_received"},
+        {"op": "mutex_lock", "resource_id": "checksum_slots"},
+        {"op": "store_result", "value_id": "formula_received", "slot_id": "formula"},
+        {"op": "mutex_unlock", "resource_id": "checksum_slots"},
+        {"op": "ipc_reply", "endpoint_id": "formula_result"}
+      ]
+    },
+    {
+      "id": "verifier", "kind": "thread", "priority": 35,
+      "scheduling_policy": "SCHED_RR", "start_after": [],
+      "operations": [
+        {"op": "compare_outputs", "left_id": "loop_received", "right_id": "formula_received", "expected_id": "locked_total"}
+      ]
+    },
+    {
+      "id": "observer", "kind": "thread", "priority": 20,
+      "scheduling_policy": "SCHED_RR", "start_after": [],
+      "operations": [{"op": "bounded_work", "units": 50000}]
+    }
+  ],
+  "endpoints": [
+    {"id": "loop_result", "transport": "qnx_msg", "server": "loop_sink", "clients": ["loop_calc"]},
+    {"id": "formula_result", "transport": "qnx_msg", "server": "formula_sink", "clients": ["formula_calc"]}
+  ],
+  "resources": [
+    {"id": "checksum_slots", "kind": "mutex", "priority_protocol": "none"}
+  ],
+  "objectives": [
+    {"type": "functional_outputs", "outputs": ["loop_received", "formula_received"], "expected_input_id": "locked_total"},
+    {"type": "all_components_complete"},
+    {"type": "all_messages_replied"},
+    {"type": "no_unexpected_errors"}
+  ]
+}

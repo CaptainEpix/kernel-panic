@@ -1,0 +1,6 @@
+{
+  "fixture_kind": "synthetic_host_test_only",
+  "run_id": "fixture-fail",
+  "completion_order": ["worker_low", "worker_medium", "worker_high"],
+  "start_ns": 1000000000
+}

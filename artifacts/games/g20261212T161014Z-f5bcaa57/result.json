@@ -1,0 +1,1312 @@
+{
+  "behavioral_objectives": [
+    {
+      "case_id": "standard_dispatch",
+      "description": "After receiving the synchronous request, the server observes a priority at least as high as the minimum client priority.",
+      "diagnostic": "Observed priorities [20, 20] did not meet the requested priority condition.",
+      "evaluated_trials": 1,
+      "failed_trials": 1,
+      "id": "inherited_server_priority",
+      "passed_trials": 0,
+      "status": "FAIL",
+      "type": "observed_priority_at_least"
+    },
+    {
+      "case_id": "standard_dispatch",
+      "description": "The native service work completes before lower-importance background CPU work.",
+      "diagnostic": "Observed order: background CPU_COMPLETE (+0.0 µs) → service CPU_COMPLETE (+37.61 ms); required order: service CPU_COMPLETE → background CPU_COMPLETE.",
+      "evaluated_trials": 1,
+      "failed_trials": 1,
+      "id": "service_before_background",
+      "passed_trials": 0,
+      "status": "FAIL",
+      "type": "event_order"
+    },
+    {
+      "case_id": "standard_dispatch",
+      "description": "The separate QNX server sends its synchronous reply.",
+      "diagnostic": "The separate QNX server sends its synchronous reply.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "server_replies",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "required_event"
+    },
+    {
+      "case_id": "standard_dispatch",
+      "description": "The client completes MsgSend after receiving the reply.",
+      "diagnostic": "The client completes MsgSend after receiving the reply.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "client_receives_reply",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "required_event"
+    },
+    {
+      "case_id": "standard_dispatch",
+      "description": "Native client output confirms the deterministic request-plus-seven reply.",
+      "diagnostic": "Native client output confirms the deterministic request-plus-seven reply.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "reply_value_verified",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "ipc_reply_valid"
+    },
+    {
+      "case_id": "standard_dispatch",
+      "description": "Server, client, and background worker complete successfully.",
+      "diagnostic": "Server, client, and background worker complete successfully.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "all_workers_finish",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "all_workers_completed"
+    },
+    {
+      "case_id": "standard_dispatch",
+      "description": "No native process or worker reports an execution error.",
+      "diagnostic": "No native process or worker reports an execution error.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "no_worker_errors",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "no_unexpected_errors"
+    },
+    {
+      "case_id": "peak_background",
+      "description": "After receiving the synchronous request, the server observes a priority at least as high as the minimum client priority.",
+      "diagnostic": "Observed priorities [20, 20] did not meet the requested priority condition.",
+      "evaluated_trials": 1,
+      "failed_trials": 1,
+      "id": "inherited_server_priority",
+      "passed_trials": 0,
+      "status": "FAIL",
+      "type": "observed_priority_at_least"
+    },
+    {
+      "case_id": "peak_background",
+      "description": "The native service work completes before lower-importance background CPU work.",
+      "diagnostic": "Observed order: background CPU_COMPLETE (+0.0 µs) → service CPU_COMPLETE (+12.83 ms); required order: service CPU_COMPLETE → background CPU_COMPLETE.",
+      "evaluated_trials": 1,
+      "failed_trials": 1,
+      "id": "service_before_background",
+      "passed_trials": 0,
+      "status": "FAIL",
+      "type": "event_order"
+    },
+    {
+      "case_id": "peak_background",
+      "description": "The separate QNX server sends its synchronous reply.",
+      "diagnostic": "The separate QNX server sends its synchronous reply.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "server_replies",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "required_event"
+    },
+    {
+      "case_id": "peak_background",
+      "description": "The client completes MsgSend after receiving the reply.",
+      "diagnostic": "The client completes MsgSend after receiving the reply.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "client_receives_reply",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "required_event"
+    },
+    {
+      "case_id": "peak_background",
+      "description": "Native client output confirms the deterministic request-plus-seven reply.",
+      "diagnostic": "Native client output confirms the deterministic request-plus-seven reply.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "reply_value_verified",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "ipc_reply_valid"
+    },
+    {
+      "case_id": "peak_background",
+      "description": "Server, client, and background worker complete successfully.",
+      "diagnostic": "Server, client, and background worker complete successfully.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "all_workers_finish",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "all_workers_completed"
+    },
+    {
+      "case_id": "peak_background",
+      "description": "No native process or worker reports an execution error.",
+      "diagnostic": "No native process or worker reports an execution error.",
+      "evaluated_trials": 1,
+      "failed_trials": 0,
+      "id": "no_worker_errors",
+      "passed_trials": 1,
+      "status": "PASS",
+      "type": "no_unexpected_errors"
+    }
+  ],
+  "cancelled": false,
+  "certification_trials_required": 1,
+  "cleanup_verified": true,
+  "created_at_utc": "2026-12-12T16:10:14Z",
+  "diagnostics": [
+    "Observed priorities [20, 20] did not meet the requested priority condition.",
+    "Observed order: background CPU_COMPLETE (+0.0 µs) → service CPU_COMPLETE (+37.61 ms); required order: service CPU_COMPLETE → background CPU_COMPLETE.",
+    "Observed priorities [20, 20] did not meet the requested priority condition.",
+    "Observed order: background CPU_COMPLETE (+0.0 µs) → service CPU_COMPLETE (+12.83 ms); required order: service CPU_COMPLETE → background CPU_COMPLETE."
+  ],
+  "end_to_end_latency_ms": 18590.246,
+  "engineering_constraints": [
+    {
+      "applicable": true,
+      "description": "Keep the service base priority constrained below competing work and the time-sensitive client.",
+      "diagnostic": "Values satisfy the required strict ordering.",
+      "id": "priority_relationship",
+      "observed": [
+        20,
+        35,
+        45
+      ],
+      "passed": true
+    },
+    {
+      "applicable": true,
+      "description": "Do not solve the service delay by giving the server an unconstrained base priority.",
+      "diagnostic": "Value is within the engineering envelope.",
+      "id": "service_base_envelope",
+      "observed": 20,
+      "passed": true
+    }
+  ],
+  "evaluation_cases": [
+    {
+      "cancelled": false,
+      "case_id": "standard_dispatch",
+      "cleanup_verified": true,
+      "counts": {
+        "FAIL": 1,
+        "INCONCLUSIVE": 0,
+        "INFRASTRUCTURE_ERROR": 0,
+        "PASS": 0
+      },
+      "evidence_directories": [
+        "artifacts/workloads/r889698d1ffa3/trial-001"
+      ],
+      "infrastructure_error": null,
+      "scenario": "The service answers one bounded synchronous dispatch request under nominal background load.",
+      "stage_timings_ms": {
+        "build_cache_reused": true,
+        "cancel_watchdog_ms": 0.0,
+        "cleanup_ms": 1372.923,
+        "deployment_ms": 1862.501,
+        "engine_evaluation_ms": 0.102,
+        "event_parse_ms": 0.753,
+        "game_evaluation_ms": 23.912,
+        "host_spec_validation_ms": 0.249,
+        "native_build_ms": 8.878,
+        "native_execution_event_span_ns": [
+          1712517040
+        ],
+        "remote_process_startup_ms": 2085.69,
+        "remote_process_wait_ms": 3086.604,
+        "target_identity_check_ms": 1220.122,
+        "telemetry_retrieval_ms": 1580.592,
+        "vm_start_ms": 0.0
+      },
+      "status": "FAIL",
+      "title": "Standard dispatch",
+      "trials": [
+        {
+          "base_and_effective_priorities": [
+            {
+              "detail": "server_start",
+              "effective_priority": 20,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "t_ns": 232785544285142,
+              "worker_id": "service"
+            },
+            {
+              "detail": "ipc_competitor",
+              "effective_priority": 35,
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 35,
+              "t_ns": 232785544344614,
+              "worker_id": "background"
+            },
+            {
+              "detail": "after_MsgReceive",
+              "effective_priority": 20,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "t_ns": 232787054943243,
+              "worker_id": "service"
+            },
+            {
+              "detail": "client_start",
+              "effective_priority": 45,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 45,
+              "t_ns": 232787054922858,
+              "worker_id": "dispatch_client"
+            }
+          ],
+          "cancelled": false,
+          "completion_order": [
+            "background",
+            "dispatch_client",
+            "service"
+          ],
+          "diagnostics": [
+            "Observed priorities [20, 20] did not meet the requested priority condition.",
+            "Observed order: background CPU_COMPLETE (+0.0 µs) → service CPU_COMPLETE (+37.61 ms); required order: service CPU_COMPLETE → background CPU_COMPLETE."
+          ],
+          "evidence_directory": "artifacts/workloads/r889698d1ffa3/trial-001",
+          "execution_validity": "VALID",
+          "native_execution": true,
+          "native_output": "READY pid=1826779160 chid=1\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"engine\",\"event\":\"WORKLOAD_START\",\"t_ns\":232785544282591,\"requested_priority\":-1,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"message_inheritance\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"service\",\"event\":\"WORKER_CREATE\",\"t_ns\":232785544284403,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"ipc_server\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"service\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232785544285142,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"server_start\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"background\",\"event\":\"WORKER_CREATE\",\"t_ns\":232785544287619,\"requested_priority\":35,\"actual_priority\":-1,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"background\",\"event\":\"WORKER_READY\",\"t_ns\":232785544344614,\"requested_priority\":35,\"actual_priority\":35,\"policy\":\"SCHED_FIFO\",\"detail\":\"ipc_competitor\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"service\",\"event\":\"MESSAGE_RECEIVED\",\"t_ns\":232787054941870,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"sync_request\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"service\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232787054943243,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"after_MsgReceive\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"background\",\"event\":\"WORKER_RELEASED\",\"t_ns\":232787054952713,\"requested_priority\":35,\"actual_priority\":35,\"policy\":\"SCHED_FIFO\",\"detail\":\"ipc_competitor\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"background\",\"event\":\"CPU_START\",\"t_ns\":232787054953406,\"requested_priority\":35,\"actual_priority\":35,\"policy\":\"SCHED_FIFO\",\"detail\":\"competing\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"background\",\"event\":\"CPU_COMPLETE\",\"t_ns\":232787218569745,\"requested_priority\":35,\"actual_priority\":35,\"policy\":\"SCHED_FIFO\",\"detail\":\"competing\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"background\",\"event\":\"WORKER_COMPLETE\",\"t_ns\":232787218572351,\"requested_priority\":35,\"actual_priority\":35,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"service\",\"event\":\"CPU_START\",\"t_ns\":232787243628934,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"request_service\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"service\",\"event\":\"CPU_COMPLETE\",\"t_ns\":232787256179677,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"request_service\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"service\",\"event\":\"MESSAGE_REPLY\",\"t_ns\":232787256788953,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"sync_reply\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"service\",\"event\":\"WORKER_COMPLETE\",\"t_ns\":232787256798175,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"engine\",\"event\":\"WORKLOAD_COMPLETE\",\"t_ns\":232787256799631,\"requested_priority\":-1,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\nIPC_RESULT worker=dispatch_client input=35 result=42\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"engine\",\"event\":\"WORKLOAD_START\",\"t_ns\":232787054920204,\"requested_priority\":-1,\"actual_priority\":45,\"policy\":\"SCHED_FIFO\",\"detail\":\"message_client\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"dispatch_client\",\"event\":\"WORKER_CREATE\",\"t_ns\":232787054922173,\"requested_priority\":45,\"actual_priority\":45,\"policy\":\"SCHED_FIFO\",\"detail\":\"ipc_client\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"dispatch_client\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232787054922858,\"requested_priority\":45,\"actual_priority\":45,\"policy\":\"SCHED_FIFO\",\"detail\":\"client_start\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"dispatch_client\",\"event\":\"IPC_SEND_ATTEMPT\",\"t_ns\":232787054928935,\"requested_priority\":45,\"actual_priority\":45,\"policy\":\"SCHED_FIFO\",\"detail\":\"MsgSend\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"dispatch_client\",\"event\":\"IPC_COMPLETE\",\"t_ns\":232787256199667,\"requested_priority\":45,\"actual_priority\":45,\"policy\":\"SCHED_FIFO\",\"detail\":\"MsgSend_reply\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"dispatch_client\",\"event\":\"WORKER_COMPLETE\",\"t_ns\":232787256266386,\"requested_priority\":45,\"actual_priority\":45,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\n{\"schema_version\":1,\"run_id\":\"r889698d1ffa3-001\",\"worker_id\":\"engine\",\"event\":\"WORKLOAD_COMPLETE\",\"t_ns\":232787256267119,\"requested_priority\":-1,\"actual_priority\":45,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}",
+          "objectives": [
+            {
+              "description": "After receiving the synchronous request, the server observes a priority at least as high as the minimum client priority.",
+              "diagnostic": "Observed priorities [20, 20] did not meet the requested priority condition.",
+              "id": "inherited_server_priority",
+              "observed": [
+                20,
+                20
+              ],
+              "passed": false,
+              "type": "observed_priority_at_least"
+            },
+            {
+              "description": "The native service work completes before lower-importance background CPU work.",
+              "diagnostic": "Observed order: background CPU_COMPLETE (+0.0 µs) → service CPU_COMPLETE (+37.61 ms); required order: service CPU_COMPLETE → background CPU_COMPLETE.",
+              "id": "service_before_background",
+              "observed": [
+                232787256179677,
+                232787218569745
+              ],
+              "passed": false,
+              "type": "event_order"
+            },
+            {
+              "description": "The separate QNX server sends its synchronous reply.",
+              "diagnostic": "The separate QNX server sends its synchronous reply.",
+              "id": "server_replies",
+              "observed": {
+                "actual_priority": 20,
+                "detail": "sync_reply",
+                "event": "MESSAGE_REPLY",
+                "policy": "SCHED_FIFO",
+                "requested_priority": 20,
+                "run_id": "r889698d1ffa3-001",
+                "schema_version": 1,
+                "t_ns": 232787256788953,
+                "worker_id": "service"
+              },
+              "passed": true,
+              "type": "required_event"
+            },
+            {
+              "description": "The client completes MsgSend after receiving the reply.",
+              "diagnostic": "The client completes MsgSend after receiving the reply.",
+              "id": "client_receives_reply",
+              "observed": {
+                "actual_priority": 45,
+                "detail": "MsgSend_reply",
+                "event": "IPC_COMPLETE",
+                "policy": "SCHED_FIFO",
+                "requested_priority": 45,
+                "run_id": "r889698d1ffa3-001",
+                "schema_version": 1,
+                "t_ns": 232787256199667,
+                "worker_id": "dispatch_client"
+              },
+              "passed": true,
+              "type": "required_event"
+            },
+            {
+              "description": "Native client output confirms the deterministic request-plus-seven reply.",
+              "diagnostic": "Native client output confirms the deterministic request-plus-seven reply.",
+              "id": "reply_value_verified",
+              "observed": [
+                "IPC_RESULT worker=dispatch_client input=35 result=42"
+              ],
+              "passed": true,
+              "type": "ipc_reply_valid"
+            },
+            {
+              "description": "Server, client, and background worker complete successfully.",
+              "diagnostic": "Server, client, and background worker complete successfully.",
+              "id": "all_workers_finish",
+              "observed": [
+                "background",
+                "dispatch_client",
+                "service"
+              ],
+              "passed": true,
+              "type": "all_workers_completed"
+            },
+            {
+              "description": "No native process or worker reports an execution error.",
+              "diagnostic": "No native process or worker reports an execution error.",
+              "id": "no_worker_errors",
+              "observed": [],
+              "passed": true,
+              "type": "no_unexpected_errors"
+            }
+          ],
+          "performance_metrics": {
+            "cpu_work_median_ns": 88083541,
+            "cpu_work_ns": [
+              163616339,
+              12550743
+            ],
+            "elapsed_ns": 1712517040,
+            "ipc_response_latency_ns": 201270732
+          },
+          "puzzle_satisfaction": "NOT_SATISFIED",
+          "run_id": "r889698d1ffa3-001",
+          "status": "FAIL",
+          "synchronization_events": [
+            {
+              "actual_priority": 20,
+              "detail": "sync_request",
+              "event": "MESSAGE_RECEIVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787054941870,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "sync_reply",
+              "event": "MESSAGE_REPLY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787256788953,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": 45,
+              "detail": "MsgSend",
+              "event": "IPC_SEND_ATTEMPT",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 45,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787054928935,
+              "worker_id": "dispatch_client"
+            },
+            {
+              "actual_priority": 45,
+              "detail": "MsgSend_reply",
+              "event": "IPC_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 45,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787256199667,
+              "worker_id": "dispatch_client"
+            }
+          ],
+          "target_identity": {
+            "release": "8.0.0",
+            "sysname": "QNX",
+            "verified_qnx_8_0": true
+          },
+          "trial": 1,
+          "worker_events": [
+            {
+              "actual_priority": 20,
+              "detail": "message_inheritance",
+              "event": "WORKLOAD_START",
+              "policy": "SCHED_FIFO",
+              "requested_priority": -1,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232785544282591,
+              "worker_id": "engine"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "ipc_server",
+              "event": "WORKER_CREATE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232785544284403,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "server_start",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232785544285142,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": -1,
+              "detail": "thread",
+              "event": "WORKER_CREATE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 35,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232785544287619,
+              "worker_id": "background"
+            },
+            {
+              "actual_priority": 35,
+              "detail": "ipc_competitor",
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 35,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232785544344614,
+              "worker_id": "background"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "sync_request",
+              "event": "MESSAGE_RECEIVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787054941870,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "after_MsgReceive",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787054943243,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": 35,
+              "detail": "ipc_competitor",
+              "event": "WORKER_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 35,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787054952713,
+              "worker_id": "background"
+            },
+            {
+              "actual_priority": 35,
+              "detail": "competing",
+              "event": "CPU_START",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 35,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787054953406,
+              "worker_id": "background"
+            },
+            {
+              "actual_priority": 35,
+              "detail": "competing",
+              "event": "CPU_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 35,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787218569745,
+              "worker_id": "background"
+            },
+            {
+              "actual_priority": 35,
+              "detail": "ok",
+              "event": "WORKER_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 35,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787218572351,
+              "worker_id": "background"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "request_service",
+              "event": "CPU_START",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787243628934,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "request_service",
+              "event": "CPU_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787256179677,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "sync_reply",
+              "event": "MESSAGE_REPLY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787256788953,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "ok",
+              "event": "WORKER_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787256798175,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "ok",
+              "event": "WORKLOAD_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": -1,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787256799631,
+              "worker_id": "engine"
+            },
+            {
+              "actual_priority": 45,
+              "detail": "message_client",
+              "event": "WORKLOAD_START",
+              "policy": "SCHED_FIFO",
+              "requested_priority": -1,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787054920204,
+              "worker_id": "engine"
+            },
+            {
+              "actual_priority": 45,
+              "detail": "ipc_client",
+              "event": "WORKER_CREATE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 45,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787054922173,
+              "worker_id": "dispatch_client"
+            },
+            {
+              "actual_priority": 45,
+              "detail": "client_start",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 45,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787054922858,
+              "worker_id": "dispatch_client"
+            },
+            {
+              "actual_priority": 45,
+              "detail": "MsgSend",
+              "event": "IPC_SEND_ATTEMPT",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 45,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787054928935,
+              "worker_id": "dispatch_client"
+            },
+            {
+              "actual_priority": 45,
+              "detail": "MsgSend_reply",
+              "event": "IPC_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 45,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787256199667,
+              "worker_id": "dispatch_client"
+            },
+            {
+              "actual_priority": 45,
+              "detail": "ok",
+              "event": "WORKER_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 45,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787256266386,
+              "worker_id": "dispatch_client"
+            },
+            {
+              "actual_priority": 45,
+              "detail": "ok",
+              "event": "WORKLOAD_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": -1,
+              "run_id": "r889698d1ffa3-001",
+              "schema_version": 1,
+              "t_ns": 232787256267119,
+              "worker_id": "engine"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cancelled": false,
+      "case_id": "peak_background",
+      "cleanup_verified": true,
+      "counts": {
+        "FAIL": 1,
+        "INCONCLUSIVE": 0,
+        "INFRASTRUCTURE_ERROR": 0,
+        "PASS": 0
+      },
+      "evidence_directories": [
+        "artifacts/workloads/r69930b0d0541/trial-001"
+      ],
+      "infrastructure_error": null,
+      "scenario": "Background CPU work increases while the request payload and server service remain fixed.",
+      "stage_timings_ms": {
+        "build_cache_reused": true,
+        "cancel_watchdog_ms": 0.0,
+        "cleanup_ms": 1365.962,
+        "deployment_ms": 2114.909,
+        "engine_evaluation_ms": 0.095,
+        "event_parse_ms": 0.656,
+        "game_evaluation_ms": 18.026,
+        "host_spec_validation_ms": 0.278,
+        "native_build_ms": 8.112,
+        "native_execution_event_span_ns": [
+          1439664353
+        ],
+        "remote_process_startup_ms": 1817.194,
+        "remote_process_wait_ms": 2795.095,
+        "target_identity_check_ms": 690.972,
+        "telemetry_retrieval_ms": 1474.509,
+        "vm_start_ms": 0.0
+      },
+      "status": "FAIL",
+      "title": "Peak background load",
+      "trials": [
+        {
+          "base_and_effective_priorities": [
+            {
+              "detail": "server_start",
+              "effective_priority": 20,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "t_ns": 232794954778436,
+              "worker_id": "service"
+            },
+            {
+              "detail": "ipc_competitor",
+              "effective_priority": 35,
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 35,
+              "t_ns": 232794954819152,
+              "worker_id": "background"
+            },
+            {
+              "detail": "after_MsgReceive",
+              "effective_priority": 20,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "t_ns": 232796189992270,
+              "worker_id": "service"
+            },
+            {
+              "detail": "client_start",
+              "effective_priority": 45,
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 45,
+              "t_ns": 232796189974855,
+              "worker_id": "dispatch_client"
+            }
+          ],
+          "cancelled": false,
+          "completion_order": [
+            "background",
+            "dispatch_client",
+            "service"
+          ],
+          "diagnostics": [
+            "Observed priorities [20, 20] did not meet the requested priority condition.",
+            "Observed order: background CPU_COMPLETE (+0.0 µs) → service CPU_COMPLETE (+12.83 ms); required order: service CPU_COMPLETE → background CPU_COMPLETE."
+          ],
+          "evidence_directory": "artifacts/workloads/r69930b0d0541/trial-001",
+          "execution_validity": "VALID",
+          "native_execution": true,
+          "native_output": "READY pid=1827315736 chid=1\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"engine\",\"event\":\"WORKLOAD_START\",\"t_ns\":232794954776757,\"requested_priority\":-1,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"message_inheritance\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"service\",\"event\":\"WORKER_CREATE\",\"t_ns\":232794954777915,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"ipc_server\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"service\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232794954778436,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"server_start\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"background\",\"event\":\"WORKER_CREATE\",\"t_ns\":232794954779891,\"requested_priority\":35,\"actual_priority\":-1,\"policy\":\"SCHED_FIFO\",\"detail\":\"thread\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"background\",\"event\":\"WORKER_READY\",\"t_ns\":232794954819152,\"requested_priority\":35,\"actual_priority\":35,\"policy\":\"SCHED_FIFO\",\"detail\":\"ipc_competitor\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"service\",\"event\":\"MESSAGE_RECEIVED\",\"t_ns\":232796189991173,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"sync_request\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"service\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232796189992270,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"after_MsgReceive\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"background\",\"event\":\"WORKER_RELEASED\",\"t_ns\":232796190000716,\"requested_priority\":35,\"actual_priority\":35,\"policy\":\"SCHED_FIFO\",\"detail\":\"ipc_competitor\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"background\",\"event\":\"CPU_START\",\"t_ns\":232796190001494,\"requested_priority\":35,\"actual_priority\":35,\"policy\":\"SCHED_FIFO\",\"detail\":\"competing\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"background\",\"event\":\"CPU_COMPLETE\",\"t_ns\":232796378664009,\"requested_priority\":35,\"actual_priority\":35,\"policy\":\"SCHED_FIFO\",\"detail\":\"competing\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"background\",\"event\":\"WORKER_COMPLETE\",\"t_ns\":232796378665894,\"requested_priority\":35,\"actual_priority\":35,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"service\",\"event\":\"CPU_START\",\"t_ns\":232796378995995,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"request_service\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"service\",\"event\":\"CPU_COMPLETE\",\"t_ns\":232796391494784,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"request_service\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"service\",\"event\":\"MESSAGE_REPLY\",\"t_ns\":232796394431078,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"sync_reply\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"service\",\"event\":\"WORKER_COMPLETE\",\"t_ns\":232796394440240,\"requested_priority\":20,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"engine\",\"event\":\"WORKLOAD_COMPLETE\",\"t_ns\":232796394441110,\"requested_priority\":-1,\"actual_priority\":20,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\nIPC_RESULT worker=dispatch_client input=35 result=42\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"engine\",\"event\":\"WORKLOAD_START\",\"t_ns\":232796189971939,\"requested_priority\":-1,\"actual_priority\":45,\"policy\":\"SCHED_FIFO\",\"detail\":\"message_client\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"dispatch_client\",\"event\":\"WORKER_CREATE\",\"t_ns\":232796189973596,\"requested_priority\":45,\"actual_priority\":45,\"policy\":\"SCHED_FIFO\",\"detail\":\"ipc_client\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"dispatch_client\",\"event\":\"SCHED_OBSERVED\",\"t_ns\":232796189974855,\"requested_priority\":45,\"actual_priority\":45,\"policy\":\"SCHED_FIFO\",\"detail\":\"client_start\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"dispatch_client\",\"event\":\"IPC_SEND_ATTEMPT\",\"t_ns\":232796189980100,\"requested_priority\":45,\"actual_priority\":45,\"policy\":\"SCHED_FIFO\",\"detail\":\"MsgSend\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"dispatch_client\",\"event\":\"IPC_COMPLETE\",\"t_ns\":232796391506600,\"requested_priority\":45,\"actual_priority\":45,\"policy\":\"SCHED_FIFO\",\"detail\":\"MsgSend_reply\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"dispatch_client\",\"event\":\"WORKER_COMPLETE\",\"t_ns\":232796391563790,\"requested_priority\":45,\"actual_priority\":45,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}\n{\"schema_version\":1,\"run_id\":\"r69930b0d0541-001\",\"worker_id\":\"engine\",\"event\":\"WORKLOAD_COMPLETE\",\"t_ns\":232796391564310,\"requested_priority\":-1,\"actual_priority\":45,\"policy\":\"SCHED_FIFO\",\"detail\":\"ok\"}",
+          "objectives": [
+            {
+              "description": "After receiving the synchronous request, the server observes a priority at least as high as the minimum client priority.",
+              "diagnostic": "Observed priorities [20, 20] did not meet the requested priority condition.",
+              "id": "inherited_server_priority",
+              "observed": [
+                20,
+                20
+              ],
+              "passed": false,
+              "type": "observed_priority_at_least"
+            },
+            {
+              "description": "The native service work completes before lower-importance background CPU work.",
+              "diagnostic": "Observed order: background CPU_COMPLETE (+0.0 µs) → service CPU_COMPLETE (+12.83 ms); required order: service CPU_COMPLETE → background CPU_COMPLETE.",
+              "id": "service_before_background",
+              "observed": [
+                232796391494784,
+                232796378664009
+              ],
+              "passed": false,
+              "type": "event_order"
+            },
+            {
+              "description": "The separate QNX server sends its synchronous reply.",
+              "diagnostic": "The separate QNX server sends its synchronous reply.",
+              "id": "server_replies",
+              "observed": {
+                "actual_priority": 20,
+                "detail": "sync_reply",
+                "event": "MESSAGE_REPLY",
+                "policy": "SCHED_FIFO",
+                "requested_priority": 20,
+                "run_id": "r69930b0d0541-001",
+                "schema_version": 1,
+                "t_ns": 232796394431078,
+                "worker_id": "service"
+              },
+              "passed": true,
+              "type": "required_event"
+            },
+            {
+              "description": "The client completes MsgSend after receiving the reply.",
+              "diagnostic": "The client completes MsgSend after receiving the reply.",
+              "id": "client_receives_reply",
+              "observed": {
+                "actual_priority": 45,
+                "detail": "MsgSend_reply",
+                "event": "IPC_COMPLETE",
+                "policy": "SCHED_FIFO",
+                "requested_priority": 45,
+                "run_id": "r69930b0d0541-001",
+                "schema_version": 1,
+                "t_ns": 232796391506600,
+                "worker_id": "dispatch_client"
+              },
+              "passed": true,
+              "type": "required_event"
+            },
+            {
+              "description": "Native client output confirms the deterministic request-plus-seven reply.",
+              "diagnostic": "Native client output confirms the deterministic request-plus-seven reply.",
+              "id": "reply_value_verified",
+              "observed": [
+                "IPC_RESULT worker=dispatch_client input=35 result=42"
+              ],
+              "passed": true,
+              "type": "ipc_reply_valid"
+            },
+            {
+              "description": "Server, client, and background worker complete successfully.",
+              "diagnostic": "Server, client, and background worker complete successfully.",
+              "id": "all_workers_finish",
+              "observed": [
+                "background",
+                "dispatch_client",
+                "service"
+              ],
+              "passed": true,
+              "type": "all_workers_completed"
+            },
+            {
+              "description": "No native process or worker reports an execution error.",
+              "diagnostic": "No native process or worker reports an execution error.",
+              "id": "no_worker_errors",
+              "observed": [],
+              "passed": true,
+              "type": "no_unexpected_errors"
+            }
+          ],
+          "performance_metrics": {
+            "cpu_work_median_ns": 100580652,
+            "cpu_work_ns": [
+              188662515,
+              12498789
+            ],
+            "elapsed_ns": 1439664353,
+            "ipc_response_latency_ns": 201526500
+          },
+          "puzzle_satisfaction": "NOT_SATISFIED",
+          "run_id": "r69930b0d0541-001",
+          "status": "FAIL",
+          "synchronization_events": [
+            {
+              "actual_priority": 20,
+              "detail": "sync_request",
+              "event": "MESSAGE_RECEIVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796189991173,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "sync_reply",
+              "event": "MESSAGE_REPLY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796394431078,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": 45,
+              "detail": "MsgSend",
+              "event": "IPC_SEND_ATTEMPT",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 45,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796189980100,
+              "worker_id": "dispatch_client"
+            },
+            {
+              "actual_priority": 45,
+              "detail": "MsgSend_reply",
+              "event": "IPC_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 45,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796391506600,
+              "worker_id": "dispatch_client"
+            }
+          ],
+          "target_identity": {
+            "release": "8.0.0",
+            "sysname": "QNX",
+            "verified_qnx_8_0": true
+          },
+          "trial": 1,
+          "worker_events": [
+            {
+              "actual_priority": 20,
+              "detail": "message_inheritance",
+              "event": "WORKLOAD_START",
+              "policy": "SCHED_FIFO",
+              "requested_priority": -1,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232794954776757,
+              "worker_id": "engine"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "ipc_server",
+              "event": "WORKER_CREATE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232794954777915,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "server_start",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232794954778436,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": -1,
+              "detail": "thread",
+              "event": "WORKER_CREATE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 35,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232794954779891,
+              "worker_id": "background"
+            },
+            {
+              "actual_priority": 35,
+              "detail": "ipc_competitor",
+              "event": "WORKER_READY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 35,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232794954819152,
+              "worker_id": "background"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "sync_request",
+              "event": "MESSAGE_RECEIVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796189991173,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "after_MsgReceive",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796189992270,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": 35,
+              "detail": "ipc_competitor",
+              "event": "WORKER_RELEASED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 35,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796190000716,
+              "worker_id": "background"
+            },
+            {
+              "actual_priority": 35,
+              "detail": "competing",
+              "event": "CPU_START",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 35,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796190001494,
+              "worker_id": "background"
+            },
+            {
+              "actual_priority": 35,
+              "detail": "competing",
+              "event": "CPU_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 35,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796378664009,
+              "worker_id": "background"
+            },
+            {
+              "actual_priority": 35,
+              "detail": "ok",
+              "event": "WORKER_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 35,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796378665894,
+              "worker_id": "background"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "request_service",
+              "event": "CPU_START",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796378995995,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "request_service",
+              "event": "CPU_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796391494784,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "sync_reply",
+              "event": "MESSAGE_REPLY",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796394431078,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "ok",
+              "event": "WORKER_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 20,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796394440240,
+              "worker_id": "service"
+            },
+            {
+              "actual_priority": 20,
+              "detail": "ok",
+              "event": "WORKLOAD_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": -1,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796394441110,
+              "worker_id": "engine"
+            },
+            {
+              "actual_priority": 45,
+              "detail": "message_client",
+              "event": "WORKLOAD_START",
+              "policy": "SCHED_FIFO",
+              "requested_priority": -1,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796189971939,
+              "worker_id": "engine"
+            },
+            {
+              "actual_priority": 45,
+              "detail": "ipc_client",
+              "event": "WORKER_CREATE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 45,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796189973596,
+              "worker_id": "dispatch_client"
+            },
+            {
+              "actual_priority": 45,
+              "detail": "client_start",
+              "event": "SCHED_OBSERVED",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 45,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796189974855,
+              "worker_id": "dispatch_client"
+            },
+            {
+              "actual_priority": 45,
+              "detail": "MsgSend",
+              "event": "IPC_SEND_ATTEMPT",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 45,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796189980100,
+              "worker_id": "dispatch_client"
+            },
+            {
+              "actual_priority": 45,
+              "detail": "MsgSend_reply",
+              "event": "IPC_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 45,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796391506600,
+              "worker_id": "dispatch_client"
+            },
+            {
+              "actual_priority": 45,
+              "detail": "ok",
+              "event": "WORKER_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": 45,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796391563790,
+              "worker_id": "dispatch_client"
+            },
+            {
+              "actual_priority": 45,
+              "detail": "ok",
+              "event": "WORKLOAD_COMPLETE",
+              "policy": "SCHED_FIFO",
+              "requested_priority": -1,
+              "run_id": "r69930b0d0541-001",
+              "schema_version": 1,
+              "t_ns": 232796391564310,
+              "worker_id": "engine"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evaluation_scope": "ALL_CASES",
+  "execution_timing": {
+    "cases": [
+      {
+        "case_id": "standard_dispatch",
+        "stages_ms": {
+          "build_cache_reused": true,
+          "cancel_watchdog_ms": 0.0,
+          "cleanup_ms": 1372.923,
+          "deployment_ms": 1862.501,
+          "engine_evaluation_ms": 0.102,
+          "event_parse_ms": 0.753,
+          "game_evaluation_ms": 23.912,
+          "host_spec_validation_ms": 0.249,
+          "native_build_ms": 8.878,
+          "native_execution_event_span_ns": [
+            1712517040
+          ],
+          "remote_process_startup_ms": 2085.69,
+          "remote_process_wait_ms": 3086.604,
+          "target_identity_check_ms": 1220.122,
+          "telemetry_retrieval_ms": 1580.592,
+          "vm_start_ms": 0.0
+        }
+      },
+      {
+        "case_id": "peak_background",
+        "stages_ms": {
+          "build_cache_reused": true,
+          "cancel_watchdog_ms": 0.0,
+          "cleanup_ms": 1365.962,
+          "deployment_ms": 2114.909,
+          "engine_evaluation_ms": 0.095,
+          "event_parse_ms": 0.656,
+          "game_evaluation_ms": 18.026,
+          "host_spec_validation_ms": 0.278,
+          "native_build_ms": 8.112,
+          "native_execution_event_span_ns": [
+            1439664353
+          ],
+          "remote_process_startup_ms": 1817.194,
+          "remote_process_wait_ms": 2795.095,
+          "target_identity_check_ms": 690.972,
+          "telemetry_retrieval_ms": 1474.509,
+          "vm_start_ms": 0.0
+        }
+      }
+    ],
+    "result_and_progress_persistence_ms": 22.325,
+    "total_wall_ms": 18590.246
+  },
+  "execution_validity": "VALID",
+  "game_run_id": "g20261212T161014Z-f5bcaa57",
+  "infrastructure_error": null,
+  "native_execution": true,
+  "overall_result": "FAIL",
+  "performance_metrics": {
+    "architecture_change_count": 0,
+    "architecture_changes": [],
+    "completion_consistency": {
+      "completed_trials": 2,
+      "ratio": 0.0,
+      "successful_trials": 0
+    },
+    "event_span_ns": {
+      "max": 1712517040,
+      "median": 1576090696,
+      "min": 1439664353
+    },
+    "ipc_response_latency_ns": {
+      "max": 201526500,
+      "median": 201398616,
+      "min": 201270732
+    },
+    "optional_objectives": [
+      {
+        "description": "Review observed client request-to-reply latency without a brittle virtual-machine timing threshold.",
+        "id": "response_latency_report",
+        "metric": "response_latency",
+        "value": {
+          "max": 201526500,
+          "median": 201398616,
+          "min": 201270732
+        }
+      },
+      {
+        "description": "Compare consistency across nominal and peak background load.",
+        "id": "repeatability_report",
+        "metric": "completion_consistency",
+        "value": {
+          "completed_trials": 2,
+          "ratio": 0.0,
+          "successful_trials": 0
+        }
+      }
+    ],
+    "priority_adjustments": {
+      "absolute_delta": 0,
+      "count": 0
+    }
+  },
+  "puzzle_id": "assignment_03_special_delivery",
+  "result_artifact": "artifacts/games/g20261212T161014Z-f5bcaa57/result.json",
+  "result_schema_version": 1,
+  "solution": {
+    "changes": {},
+    "puzzle_id": "assignment_03_special_delivery",
+    "schema_version": 1
+  },
+  "solution_id": "s44136fa355b3",
+  "target_identity": {
+    "release": "8.0.0",
+    "sysname": "QNX",
+    "verified_qnx_8_0": true
+  }
+}

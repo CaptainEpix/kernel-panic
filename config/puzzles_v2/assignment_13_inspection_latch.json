@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "assignment_id": "inspection_latch",
+  "campaign_order": 13,
+  "customer": "Aster Materials Lab",
+  "initial_solution_id": "inspection_latch_initial",
+  "title": "Inspection Latch",
+  "briefing": "The cold and hot circuit teams sign separate books. Aster needs both signatures to refer to the buffer reading sealed by the inspector at the start of the audit. A private recalculation does not prove which reading the team signed.",
+  "engineering_context": "One thread can seal a value in protected storage and separate threads can read the completed snapshot. The recorder shows the deposit, the later read operations, and each published book. A stored zero is still a reading.",
+  "objective_summary": "Seal the inspector's buffer snapshot and use it in two independent circuit reports.",
+  "requirements": [
+    "The inspector must calculate the inclusive sum of buffer and deposit the snapshot in protected storage before reporting audit_code from the end of inspection.",
+    "Publish cold_book as the inclusive sum of intake plus the inspector's stored snapshot. Publish hot_book as the inclusive sum of return_line plus that snapshot.",
+    "Use separate reviewing threads for the two books, independent of the inspector. Sign each book once after the audit code. Either book can arrive first."
+  ],
+  "input_cases": [
+    {
+      "id": "live_plant",
+      "inputs": [
+        {
+          "id": "intake",
+          "start": 3,
+          "end": 8
+        },
+        {
+          "id": "buffer",
+          "start": 104,
+          "end": 111
+        },
+        {
+          "id": "return_line",
+          "start": 28,
+          "end": 35
+        },
+        {
+          "id": "inspection",
+          "start": 24,
+          "end": 28
+        }
+      ],
+      "expected_outputs": {
+        "audit_code": 28,
+        "cold_book": 893,
+        "hot_book": 1112
+      }
+    },
+    {
+      "id": "buffer_empty",
+      "inputs": [
+        {
+          "id": "intake",
+          "start": 11,
+          "end": 15
+        },
+        {
+          "id": "buffer",
+          "start": 0,
+          "end": 0
+        },
+        {
+          "id": "return_line",
+          "start": 70,
+          "end": 84
+        },
+        {
+          "id": "inspection",
+          "start": 13,
+          "end": 17
+        }
+      ],
+      "expected_outputs": {
+        "audit_code": 17,
+        "cold_book": 65,
+        "hot_book": 1155
+      }
+    },
+    {
+      "id": "use_reserve",
+      "inputs": [
+        {
+          "id": "intake",
+          "start": 0,
+          "end": 0
+        },
+        {
+          "id": "buffer",
+          "start": 1000,
+          "end": 1050
+        },
+        {
+          "id": "return_line",
+          "start": 0,
+          "end": 0
+        },
+        {
+          "id": "inspection",
+          "start": 100,
+          "end": 116
+        }
+      ],
+      "expected_outputs": {
+        "audit_code": 116,
+        "cold_book": 52275,
+        "hot_book": 52275
+      }
+    },
+    {
+      "id": "full_load",
+      "inputs": [
+        {
+          "id": "intake",
+          "start": 50566,
+          "end": 50762
+        },
+        {
+          "id": "buffer",
+          "start": 10,
+          "end": 410
+        },
+        {
+          "id": "return_line",
+          "start": 803,
+          "end": 979
+        },
+        {
+          "id": "inspection",
+          "start": 98,
+          "end": 111
+        }
+      ],
+      "expected_outputs": {
+        "audit_code": 111,
+        "cold_book": 10065018,
+        "hot_book": 241917
+      }
+    }
+  ],
+  "budget": {
+    "max_components": 6,
+    "max_endpoints": 0,
+    "max_resources": 2,
+    "max_shared_slots": 2,
+    "max_operations_per_worker": 13,
+    "max_total_operations": 22,
+    "max_events": 1024,
+    "duration_limit_ms": 8000
+  },
+  "allowed_operations": [
+    "load_input",
+    "sum_range",
+    "arithmetic_series_sum",
+    "add_values",
+    "publish_output",
+    "mutex_lock",
+    "mutex_unlock",
+    "shared_add",
+    "shared_load"
+  ],
+  "mandatory_objectives": [
+    {
+      "type": "functional_outputs",
+      "outputs": [
+        "audit_code",
+        "cold_book",
+        "hot_book"
+      ]
+    },
+    {
+      "type": "audit_snapshot",
+      "audit_output": "audit_code",
+      "snapshot_input": "buffer",
+      "reports": {
+        "cold_book": "intake",
+        "hot_book": "return_line"
+      }
+    },
+    {
+      "type": "output_order",
+      "groups": [
+        [
+          "audit_code"
+        ],
+        [
+          "cold_book",
+          "hot_book"
+        ]
+      ]
+    },
+    {
+      "type": "all_workers_complete"
+    },
+    {
+      "type": "no_unexpected_errors"
+    }
+  ],
+  "certification_trials": 1,
+  "prerequisites": [
+    "silo_snapshot"
+  ],
+  "contract_revision": 2
+}

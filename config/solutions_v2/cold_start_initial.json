@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "assignment_id": "cold_start",
+  "components": [
+    {
+      "id": "boot_io",
+      "kind": "thread",
+      "priority": 30,
+      "scheduling_policy": "SCHED_RR",
+      "start_after": [
+        "battery_probe",
+        "coolant_probe"
+      ],
+      "operations": [
+        {
+          "op": "load_input",
+          "input_id": "boot_tag",
+          "field": "start",
+          "output_id": "value"
+        },
+        {
+          "op": "publish_output",
+          "output_id": "boot_code",
+          "value_id": "value"
+        }
+      ]
+    },
+    {
+      "id": "coolant_probe",
+      "kind": "thread",
+      "priority": 30,
+      "scheduling_policy": "SCHED_RR",
+      "start_after": [
+        "online_io"
+      ],
+      "operations": [
+        {
+          "op": "load_input",
+          "input_id": "coolant",
+          "field": "end",
+          "output_id": "value"
+        },
+        {
+          "op": "publish_output",
+          "output_id": "coolant_ready",
+          "value_id": "value"
+        }
+      ]
+    },
+    {
+      "id": "battery_probe",
+      "kind": "thread",
+      "priority": 30,
+      "scheduling_policy": "SCHED_RR",
+      "start_after": [
+        "online_io"
+      ],
+      "operations": [
+        {
+          "op": "load_input",
+          "input_id": "battery",
+          "field": "end",
+          "output_id": "value"
+        },
+        {
+          "op": "publish_output",
+          "output_id": "battery_ready",
+          "value_id": "value"
+        }
+      ]
+    },
+    {
+      "id": "online_io",
+      "kind": "thread",
+      "priority": 30,
+      "scheduling_policy": "SCHED_RR",
+      "start_after": [],
+      "operations": [
+        {
+          "op": "load_input",
+          "input_id": "online_tag",
+          "field": "start",
+          "output_id": "value"
+        },
+        {
+          "op": "publish_output",
+          "output_id": "online_code",
+          "value_id": "value"
+        }
+      ]
+    }
+  ],
+  "endpoints": [],
+  "resources": []
+}

@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "assignment_id": "harbor_exchange",
+  "campaign_order": 14,
+  "customer": "Port Halcyon",
+  "initial_solution_id": "harbor_exchange_initial",
+  "title": "Harbor Exchange",
+  "briefing": "The harbor opens a shared accounting log after a storm closure. Both gate tallies must be acknowledged at berthing, and the tug reservations must be counted with the berth total before the published load clears the watch.",
+  "engineering_context": "Berthing and the port log check different evidence. Berthing acknowledges each gate over QNX IPC. The port log verifies separate protected deposits for the berth total and tug reservations, then checks the published harbor load.",
+  "objective_summary": "Acknowledge both gate tallies, reconcile the protected log, and publish the harbor load.",
+  "requirements": [
+    "Publish the start of shift as shift_key before any of the three source reports.",
+    "Publish inbound_tally, outbound_tally and tug_reserved from the inclusive sums of their respective inputs.",
+    "Deliver both gate tallies through acknowledged native IPC to berthing. Publish their sum as berth_total from a receiving service after both replies.",
+    "After publication, deposit the berth total and tug reservations in protected shared storage from their reporting threads. Publish harbor_load as their sum after both deposits. Publish every named result once. Build the published total from the committed storage values so the customer can reconcile the log."
+  ],
+  "input_cases": [
+    {
+      "id": "day_watch",
+      "inputs": [
+        {
+          "id": "shift",
+          "start": 156,
+          "end": 159
+        },
+        {
+          "id": "inbound_lots",
+          "start": 32,
+          "end": 43
+        },
+        {
+          "id": "outbound_lots",
+          "start": 704,
+          "end": 707
+        },
+        {
+          "id": "tug_slots",
+          "start": 117,
+          "end": 123
+        }
+      ],
+      "expected_outputs": {
+        "shift_key": 156,
+        "inbound_tally": 450,
+        "outbound_tally": 2822,
+        "tug_reserved": 840,
+        "berth_total": 3272,
+        "harbor_load": 4112
+      }
+    },
+    {
+      "id": "one_empty_gate",
+      "inputs": [
+        {
+          "id": "shift",
+          "start": 28,
+          "end": 32
+        },
+        {
+          "id": "inbound_lots",
+          "start": 0,
+          "end": 0
+        },
+        {
+          "id": "outbound_lots",
+          "start": 9,
+          "end": 9
+        },
+        {
+          "id": "tug_slots",
+          "start": 5,
+          "end": 5
+        }
+      ],
+      "expected_outputs": {
+        "shift_key": 28,
+        "inbound_tally": 0,
+        "outbound_tally": 9,
+        "tug_reserved": 5,
+        "berth_total": 9,
+        "harbor_load": 14
+      }
+    },
+    {
+      "id": "maintenance_window",
+      "inputs": [
+        {
+          "id": "shift",
+          "start": 5610,
+          "end": 5620
+        },
+        {
+          "id": "inbound_lots",
+          "start": 3900,
+          "end": 3902
+        },
+        {
+          "id": "outbound_lots",
+          "start": 3,
+          "end": 18
+        },
+        {
+          "id": "tug_slots",
+          "start": 0,
+          "end": 0
+        }
+      ],
+      "expected_outputs": {
+        "shift_key": 5610,
+        "inbound_tally": 11703,
+        "outbound_tally": 168,
+        "tug_reserved": 0,
+        "berth_total": 11871,
+        "harbor_load": 11871
+      }
+    },
+    {
+      "id": "reopening",
+      "inputs": [
+        {
+          "id": "shift",
+          "start": 330,
+          "end": 335
+        },
+        {
+          "id": "inbound_lots",
+          "start": 21000,
+          "end": 21175
+        },
+        {
+          "id": "outbound_lots",
+          "start": 107,
+          "end": 109
+        },
+        {
+          "id": "tug_slots",
+          "start": 35,
+          "end": 52
+        }
+      ],
+      "expected_outputs": {
+        "shift_key": 330,
+        "inbound_tally": 3711400,
+        "outbound_tally": 324,
+        "tug_reserved": 783,
+        "berth_total": 3711724,
+        "harbor_load": 3712507
+      }
+    }
+  ],
+  "budget": {
+    "max_components": 8,
+    "max_endpoints": 3,
+    "max_resources": 3,
+    "max_shared_slots": 4,
+    "max_operations_per_worker": 14,
+    "max_total_operations": 45,
+    "max_events": 1024,
+    "duration_limit_ms": 8000
+  },
+  "allowed_operations": [
+    "load_input",
+    "sum_range",
+    "arithmetic_series_sum",
+    "add_values",
+    "publish_output",
+    "ipc_send",
+    "ipc_receive",
+    "ipc_reply",
+    "mutex_lock",
+    "mutex_unlock",
+    "shared_add",
+    "shared_load"
+  ],
+  "mandatory_objectives": [
+    {
+      "type": "functional_outputs",
+      "outputs": [
+        "shift_key",
+        "inbound_tally",
+        "outbound_tally",
+        "tug_reserved",
+        "berth_total",
+        "harbor_load"
+      ]
+    },
+    {
+      "type": "message_routes",
+      "outputs": [
+        "inbound_tally",
+        "outbound_tally"
+      ],
+      "aggregate_output": "berth_total"
+    },
+    {
+      "type": "serialized_contributions",
+      "outputs": [
+        "berth_total",
+        "tug_reserved"
+      ],
+      "aggregate_output": "harbor_load",
+      "require_provenance": true
+    },
+    {
+      "type": "output_order",
+      "groups": [
+        [
+          "shift_key"
+        ],
+        [
+          "inbound_tally",
+          "outbound_tally",
+          "tug_reserved"
+        ],
+        [
+          "harbor_load"
+        ]
+      ]
+    },
+    {
+      "type": "all_workers_complete"
+    },
+    {
+      "type": "all_messages_replied"
+    },
+    {
+      "type": "no_unexpected_errors"
+    }
+  ],
+  "certification_trials": 2,
+  "prerequisites": [
+    "relay_station",
+    "inspection_latch"
+  ],
+  "contract_revision": 2
+}

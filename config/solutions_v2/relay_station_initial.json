@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "assignment_id": "relay_station",
+  "components": [
+    {
+      "id": "ridge_a",
+      "kind": "thread",
+      "priority": 30,
+      "scheduling_policy": "SCHED_RR",
+      "start_after": [],
+      "operations": [
+        {
+          "op": "arithmetic_series_sum",
+          "input_id": "ridge_north",
+          "output_id": "amount"
+        },
+        {
+          "op": "publish_output",
+          "output_id": "north_tally",
+          "value_id": "amount"
+        }
+      ]
+    },
+    {
+      "id": "ridge_b",
+      "kind": "thread",
+      "priority": 30,
+      "scheduling_policy": "SCHED_RR",
+      "start_after": [],
+      "operations": [
+        {
+          "op": "arithmetic_series_sum",
+          "input_id": "ridge_south",
+          "output_id": "amount"
+        },
+        {
+          "op": "publish_output",
+          "output_id": "south_tally",
+          "value_id": "amount"
+        }
+      ]
+    },
+    {
+      "id": "canal_a",
+      "kind": "thread",
+      "priority": 30,
+      "scheduling_policy": "SCHED_RR",
+      "start_after": [],
+      "operations": [
+        {
+          "op": "arithmetic_series_sum",
+          "input_id": "canal_station",
+          "output_id": "amount"
+        },
+        {
+          "op": "publish_output",
+          "output_id": "canal_tally",
+          "value_id": "amount"
+        }
+      ]
+    }
+  ],
+  "endpoints": [],
+  "resources": []
+}

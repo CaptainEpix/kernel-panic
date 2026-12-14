@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "assignment_id": "signal_marshalling",
+  "campaign_order": 7,
+  "customer": "North Quay Rail",
+  "initial_solution_id": "signal_marshalling_initial",
+  "title": "Signal Marshalling",
+  "briefing": "A freight gate reads one ticket header and two manifest fields, then waits for a release stamp. The existing controller sends the stamp early, so the gate rejects otherwise correct manifests.",
+  "engineering_context": "The gate reads publications in arrival order. A publication has a name and a number, and the recorder shows when it reached the customer.",
+  "objective_summary": "Deliver the ticket header, manifest fields, and release stamp in the order the gate accepts.",
+  "requirements": [
+    "Publish ticket_header from the start of ticket, then batch_total (sum of crate_ids) and crew_count (end of crew).",
+    "Publish release_stamp from the end of release_key after both manifest fields. Either manifest field may arrive first.",
+    "Publish each field once with the correct value and finish every thread."
+  ],
+  "input_cases": [
+    {
+      "id": "day_shift",
+      "inputs": [
+        {
+          "id": "ticket",
+          "start": 105,
+          "end": 106
+        },
+        {
+          "id": "crate_ids",
+          "start": 11,
+          "end": 17
+        },
+        {
+          "id": "crew",
+          "start": 3,
+          "end": 6
+        },
+        {
+          "id": "release_key",
+          "start": 22,
+          "end": 25
+        }
+      ],
+      "expected_outputs": {
+        "ticket_header": 105,
+        "batch_total": 98,
+        "crew_count": 6,
+        "release_stamp": 25
+      }
+    },
+    {
+      "id": "skeleton_crew",
+      "inputs": [
+        {
+          "id": "ticket",
+          "start": 204,
+          "end": 210
+        },
+        {
+          "id": "crate_ids",
+          "start": 0,
+          "end": 0
+        },
+        {
+          "id": "crew",
+          "start": 1,
+          "end": 1
+        },
+        {
+          "id": "release_key",
+          "start": 502,
+          "end": 505
+        }
+      ],
+      "expected_outputs": {
+        "ticket_header": 204,
+        "batch_total": 0,
+        "crew_count": 1,
+        "release_stamp": 505
+      }
+    },
+    {
+      "id": "yard_transfer",
+      "inputs": [
+        {
+          "id": "ticket",
+          "start": 741,
+          "end": 800
+        },
+        {
+          "id": "crate_ids",
+          "start": 992,
+          "end": 1013
+        },
+        {
+          "id": "crew",
+          "start": 2,
+          "end": 9
+        },
+        {
+          "id": "release_key",
+          "start": 34,
+          "end": 38
+        }
+      ],
+      "expected_outputs": {
+        "ticket_header": 741,
+        "batch_total": 22055,
+        "crew_count": 9,
+        "release_stamp": 38
+      }
+    }
+  ],
+  "budget": {
+    "max_components": 5,
+    "max_endpoints": 0,
+    "max_resources": 0,
+    "max_shared_slots": 0,
+    "max_operations_per_worker": 10,
+    "max_total_operations": 16,
+    "max_events": 1024,
+    "duration_limit_ms": 8000
+  },
+  "allowed_operations": [
+    "load_input",
+    "sum_range",
+    "arithmetic_series_sum",
+    "add_values",
+    "publish_output"
+  ],
+  "mandatory_objectives": [
+    {
+      "type": "functional_outputs",
+      "outputs": [
+        "ticket_header",
+        "batch_total",
+        "crew_count",
+        "release_stamp"
+      ]
+    },
+    {
+      "type": "output_order",
+      "groups": [
+        [
+          "ticket_header"
+        ],
+        [
+          "batch_total",
+          "crew_count"
+        ],
+        [
+          "release_stamp"
+        ]
+      ]
+    },
+    {
+      "type": "all_workers_complete"
+    },
+    {
+      "type": "no_unexpected_errors"
+    }
+  ],
+  "certification_trials": 1,
+  "prerequisites": []
+}

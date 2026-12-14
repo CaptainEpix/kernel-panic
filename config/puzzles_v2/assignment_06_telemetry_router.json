@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "assignment_id": "telemetry_router",
+  "campaign_order": 6,
+  "customer": "Redwood Waterworks",
+  "initial_solution_id": "telemetry_router_initial",
+  "title": "Telemetry Router",
+  "briefing": "Redwood Waterworks needs a reporting service to combine three independent sensor batches before issuing a plant status total. A previous controller repeated one source and omitted another during a shift change. The service must account for each named source and return an acknowledgement to its sender.",
+  "engineering_context": "Three source threads publish locked sensor ranges. Native synchronous QNX messages provide evidence of which reporting thread received and acknowledged each value. The design may use one service or an intermediate reporting tier; the customer specifies information flow and output, not a prescribed endpoint count or graph.",
+  "requirements": [
+    "Publish each of the three named sensor totals exactly once with its trusted value.",
+    "Deliver every source value through native QNX synchronous IPC to a reporting service that receives and replies to the request.",
+    "Publish one telemetry_total equal to all three trusted sensor totals after the corresponding service replies.",
+    "All configured threads must complete without runtime errors."
+  ],
+  "input_cases": [
+    {"id": "normal_flow", "inputs": [{"id": "sensor_a", "start": 8, "end": 8}, {"id": "sensor_b", "start": 20, "end": 21}, {"id": "sensor_c", "start": 200, "end": 202}], "expected_outputs": {"sensor_total_a": 8, "sensor_total_b": 41, "sensor_total_c": 603, "telemetry_total": 652}},
+    {"id": "alarm_burst", "inputs": [{"id": "sensor_a", "start": 7, "end": 9}, {"id": "sensor_b", "start": 100, "end": 103}, {"id": "sensor_c", "start": 1000, "end": 1001}], "expected_outputs": {"sensor_total_a": 24, "sensor_total_b": 406, "sensor_total_c": 2001, "telemetry_total": 2431}},
+    {"id": "zero_edge", "inputs": [{"id": "sensor_a", "start": 0, "end": 0}, {"id": "sensor_b", "start": 17, "end": 17}, {"id": "sensor_c", "start": 100, "end": 101}], "expected_outputs": {"sensor_total_a": 0, "sensor_total_b": 17, "sensor_total_c": 201, "telemetry_total": 218}},
+    {"id": "wide_shift", "inputs": [{"id": "sensor_a", "start": 900, "end": 999}, {"id": "sensor_b", "start": 10001, "end": 10111}, {"id": "sensor_c", "start": 50001, "end": 50011}], "expected_outputs": {"sensor_total_a": 94950, "sensor_total_b": 1116216, "sensor_total_c": 550066, "telemetry_total": 1761232}}
+  ],
+  "budget": {"max_components": 7, "max_endpoints": 3, "max_resources": 0, "max_shared_slots": 0, "max_operations_per_worker": 12, "max_total_operations": 48, "max_events": 1536, "duration_limit_ms": 15000},
+  "allowed_operations": ["sum_range", "arithmetic_series_sum", "add_values", "ipc_send", "ipc_receive", "ipc_reply", "publish_output"],
+  "mandatory_objectives": [
+    {"type": "functional_outputs", "outputs": ["sensor_total_a", "sensor_total_b", "sensor_total_c", "telemetry_total"]},
+    {"type": "message_routes", "outputs": ["sensor_total_a", "sensor_total_b", "sensor_total_c"], "aggregate_output": "telemetry_total"},
+    {"type": "all_workers_complete"},
+    {"type": "all_messages_replied"},
+    {"type": "no_unexpected_errors"}
+  ],
+  "certification_trials": 1
+}

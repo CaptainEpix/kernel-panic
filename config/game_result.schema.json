@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kernel-panic.invalid/schemas/game-result-v1.json",
+  "title": "KERNEL PANIC frontend gameplay result, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["result_schema_version", "puzzle_id", "solution_id", "solution", "game_run_id", "created_at_utc", "result_artifact", "overall_result", "engineering_constraints", "execution_validity", "native_execution", "target_identity", "behavioral_objectives", "evaluation_cases", "performance_metrics", "end_to_end_latency_ms", "diagnostics"],
+  "properties": {
+    "result_schema_version": {"const": 1},
+    "puzzle_id": {"type": "string"},
+    "solution_id": {"type": "string"},
+    "solution": {"type": "object", "required": ["schema_version", "puzzle_id", "changes"], "additionalProperties": false, "properties": {"schema_version": {"const": 1}, "puzzle_id": {"type": "string"}, "changes": {"type": "object"}}},
+    "game_run_id": {"type": "string"},
+    "created_at_utc": {"type": "string", "format": "date-time"},
+    "result_artifact": {"type": "string", "pattern": "^artifacts/games/"},
+    "overall_result": {"enum": ["PASS", "FAIL", "INCONCLUSIVE", "INFRASTRUCTURE_ERROR"]},
+    "engineering_constraints": {"type": "array", "items": {"type": "object", "required": ["id", "passed", "description", "observed", "diagnostic", "applicable"], "properties": {"id": {"type": "string"}, "passed": {"type": "boolean"}, "description": {"type": "string"}, "observed": {}, "diagnostic": {"type": "string"}, "applicable": {"type": "boolean"}}}},
+    "execution_validity": {"enum": ["VALID", "INVALID", "INCOMPLETE", "NOT_RUN"]},
+    "native_execution": {"type": "boolean"},
+    "target_identity": {"oneOf": [{"$ref": "https://kernel-panic.invalid/schemas/result-v1.json#/$defs/targetIdentity"}, {"type": "null"}]},
+    "behavioral_objectives": {"type": "array", "items": {"type": "object", "required": ["case_id", "id", "type", "description", "passed_trials", "evaluated_trials", "failed_trials", "status", "diagnostic"], "properties": {"case_id": {"type": "string"}, "id": {"type": "string"}, "type": {"type": "string"}, "description": {"type": "string"}, "passed_trials": {"type": "integer", "minimum": 0}, "evaluated_trials": {"type": "integer", "minimum": 0}, "failed_trials": {"type": "integer", "minimum": 0}, "status": {"enum": ["PASS", "FAIL", "INCONCLUSIVE", "INFRASTRUCTURE_ERROR"]}, "diagnostic": {"type": "string"}}}},
+    "evaluation_cases": {"type": "array", "items": {"type": "object", "required": ["case_id", "title", "scenario", "status", "counts", "trials", "evidence_directories", "infrastructure_error"], "properties": {"case_id": {"type": "string"}, "title": {"type": "string"}, "scenario": {"type": "string"}, "status": {"enum": ["PASS", "FAIL", "INCONCLUSIVE", "INFRASTRUCTURE_ERROR"]}, "counts": {"$ref": "https://kernel-panic.invalid/schemas/result-v1.json#/$defs/counts"}, "trials": {"type": "array", "items": {"type": "object"}}, "evidence_directories": {"type": "array", "items": {"type": "string"}}, "infrastructure_error": {"type": ["string", "null"]}, "cancelled": {"type": "boolean"}, "cleanup_verified": {"type": "boolean"}, "stage_timings_ms": {"type": "object"}}}},
+    "evaluation_scope": {"enum": ["ALL_CASES", "SELECTED_CASES"]},
+    "certification_trials_required": {"type": "integer", "minimum": 1, "maximum": 10},
+    "execution_timing": {"type": "object", "required": ["cases", "total_wall_ms"], "properties": {"cases": {"type": "array", "items": {"type": "object", "required": ["case_id", "stages_ms"], "properties": {"case_id": {"type": "string"}, "stages_ms": {"type": "object"}}}}, "total_wall_ms": {"type": "number", "minimum": 0}, "result_and_progress_persistence_ms": {"type": "number", "minimum": 0}}},
+    "performance_metrics": {"type": "object"},
+    "end_to_end_latency_ms": {"type": "number", "minimum": 0},
+    "infrastructure_error": {"type": ["string", "null"]},
+    "cancelled": {"type": "boolean"},
+    "cleanup_verified": {"type": "boolean"},
+    "diagnostics": {"type": "array", "items": {"type": "string"}}
+  }
+}

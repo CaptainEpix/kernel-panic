@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kernel-panic.invalid/schemas/composed-system-plan-v2.json",
+  "title": "Kernel Panic composed QNX system plan, version 2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "workload_id", "duration_limit_ms", "event_capacity", "budgets", "locked_inputs", "components", "endpoints", "resources"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "workload_id": {"$ref": "#/$defs/id"},
+    "duration_limit_ms": {"type": "integer", "minimum": 100, "maximum": 20000},
+    "event_capacity": {"type": "integer", "minimum": 32, "maximum": 2048},
+    "budgets": {"$ref": "#/$defs/budgets"},
+    "locked_inputs": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/$defs/input"}},
+    "components": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/$defs/component"}},
+    "endpoints": {"type": "array", "maxItems": 8, "items": {"$ref": "#/$defs/endpoint"}},
+    "resources": {"type": "array", "maxItems": 4, "items": {"$ref": "#/$defs/resource"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,31}$"},
+    "budgets": {
+      "type": "object", "additionalProperties": false,
+      "required": ["max_components", "max_endpoints", "max_resources", "max_shared_slots", "max_operations_per_worker", "max_total_operations", "max_events", "duration_limit_ms"],
+      "properties": {
+        "max_components": {"type": "integer", "minimum": 1, "maximum": 8},
+        "max_endpoints": {"type": "integer", "minimum": 0, "maximum": 8},
+        "max_resources": {"type": "integer", "minimum": 0, "maximum": 4},
+        "max_shared_slots": {"type": "integer", "minimum": 0, "maximum": 32},
+        "max_operations_per_worker": {"type": "integer", "minimum": 1, "maximum": 16},
+        "max_total_operations": {"type": "integer", "minimum": 1, "maximum": 64},
+        "max_events": {"type": "integer", "minimum": 32, "maximum": 2048},
+        "duration_limit_ms": {"type": "integer", "minimum": 100, "maximum": 20000}
+      }
+    },
+    "input": {
+      "type": "object", "additionalProperties": false, "required": ["id", "start", "end"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "start": {"type": "integer", "minimum": 0, "maximum": 1000000},
+        "end": {"type": "integer", "minimum": 0, "maximum": 1000000}
+      }
+    },
+    "component": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "priority", "scheduling_policy", "start_after", "operations"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "kind": {"const": "thread"},
+        "priority": {"type": "integer", "minimum": 10, "maximum": 50},
+        "scheduling_policy": {"enum": ["SCHED_FIFO", "SCHED_RR"]},
+        "start_after": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}, "maxItems": 8},
+        "operations": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"$ref": "#/$defs/operation"}}
+      }
+    },
+    "endpoint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "transport", "server", "clients", "channel_priority"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "transport": {"const": "qnx_msg"},
+        "server": {"$ref": "#/$defs/id"},
+        "clients": {"type": "array", "minItems": 1, "maxItems": 8, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "channel_priority": {"enum": ["inherit", "fixed_priority"]}
+      }
+    },
+    "resource": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "priority_protocol"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "kind": {"const": "mutex"}, "priority_protocol": {"enum": ["none", "inherit"]}}
+    },
+    "operation": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["op", "input_id", "field", "output_id"], "properties": {"op": {"const": "load_input"}, "input_id": {"$ref": "#/$defs/id"}, "field": {"enum": ["start", "end"]}, "output_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "input_id", "output_id"], "properties": {"op": {"enum": ["sum_range", "arithmetic_series_sum"]}, "input_id": {"$ref": "#/$defs/id"}, "output_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "left_id", "right_id", "output_id"], "properties": {"op": {"const": "add_values"}, "left_id": {"$ref": "#/$defs/id"}, "right_id": {"$ref": "#/$defs/id"}, "output_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "units"], "properties": {"op": {"const": "bounded_work"}, "units": {"type": "integer", "minimum": 1, "maximum": 200000}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "endpoint_id", "value_id"], "properties": {"op": {"const": "ipc_send"}, "endpoint_id": {"$ref": "#/$defs/id"}, "value_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "endpoint_id", "output_id"], "properties": {"op": {"const": "ipc_receive"}, "endpoint_id": {"$ref": "#/$defs/id"}, "output_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "endpoint_id"], "properties": {"op": {"const": "ipc_reply"}, "endpoint_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "resource_id"], "properties": {"op": {"enum": ["mutex_lock", "mutex_unlock"]}, "resource_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "resource_id", "slot_id", "value_id"], "properties": {"op": {"const": "shared_add"}, "resource_id": {"$ref": "#/$defs/id"}, "slot_id": {"$ref": "#/$defs/id"}, "value_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "resource_id", "slot_id", "output_id"], "properties": {"op": {"const": "shared_load"}, "resource_id": {"$ref": "#/$defs/id"}, "slot_id": {"$ref": "#/$defs/id"}, "output_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "output_id", "value_id"], "properties": {"op": {"const": "publish_output"}, "output_id": {"$ref": "#/$defs/id"}, "value_id": {"$ref": "#/$defs/id"}}}
+      ]
+    }
+  }
+}

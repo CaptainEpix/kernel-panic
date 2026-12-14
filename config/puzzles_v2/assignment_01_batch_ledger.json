@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "assignment_id": "batch_ledger",
+  "campaign_order": 4,
+  "customer": "North Quay",
+  "initial_solution_id": "batch_ledger_initial",
+  "title": "Batch Ledger",
+  "briefing": "North Quay's packaging line closes its production ledger only after every identifier in two separately delivered lots has been reconciled. The current controller sometimes posts a partial total before both lots are accounted for.",
+  "engineering_context": "The target is a single-vCPU QNX controller. The customer requires the exact total for two locked, nonadjacent input ranges; a mutex or IPC channel is optional unless the chosen architecture needs it. Certification uses varied range lengths and edge values, not a preferred graph or a claimed timing advantage.",
+  "requirements": [
+    "Publish exactly one ledger_total for both trusted, nonadjacent lot ranges.",
+    "All configured threads must complete without runtime errors."
+  ],
+  "input_cases": [
+    {
+      "id": "short_lots",
+      "inputs": [
+        {"id": "range_low", "start": 11, "end": 17},
+        {"id": "range_high", "start": 101, "end": 103}
+      ],
+      "expected_outputs": {"ledger_total": 404}
+    },
+    {
+      "id": "medium_lots",
+      "inputs": [
+        {"id": "range_low", "start": 0, "end": 0},
+        {"id": "range_high", "start": 5, "end": 6}
+      ],
+      "expected_outputs": {"ledger_total": 11}
+    },
+    {
+      "id": "long_lots",
+      "inputs": [
+        {"id": "range_low", "start": 101, "end": 1000},
+        {"id": "range_high", "start": 10001, "end": 10111}
+      ],
+      "expected_outputs": {"ledger_total": 1611666}
+    },
+    {
+      "id": "edge_ranges",
+      "inputs": [
+        {"id": "range_low", "start": 999999, "end": 1000000},
+        {"id": "range_high", "start": 23, "end": 29}
+      ],
+      "expected_outputs": {"ledger_total": 2000181}
+    }
+  ],
+  "budget": {
+    "max_components": 8,
+    "max_endpoints": 4,
+    "max_resources": 2,
+    "max_shared_slots": 32,
+    "max_operations_per_worker": 16,
+    "max_total_operations": 64,
+    "max_events": 2048,
+    "duration_limit_ms": 15000
+  },
+  "allowed_operations": [
+    "load_input", "sum_range", "arithmetic_series_sum", "add_values", "bounded_work",
+    "ipc_send", "ipc_receive", "ipc_reply", "mutex_lock", "mutex_unlock",
+    "shared_add", "shared_load", "publish_output"
+  ],
+  "mandatory_objectives": [
+    {"type": "functional_outputs", "outputs": ["ledger_total"]},
+    {"type": "input_calculations_before_output", "inputs": ["range_low", "range_high"], "output": "ledger_total"},
+    {"type": "all_workers_complete"},
+    {"type": "all_messages_replied"},
+    {"type": "no_unexpected_errors"}
+  ],
+  "certification_trials": 1
+}

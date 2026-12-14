@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kernel-panic.invalid/schemas/puzzle-definition-v2.json",
+  "title": "Kernel Panic trusted assignment definition, version 1",
+  "description": "Campaign-owned requirements, inputs, output answers, allowed operations, budgets, and objectives. Never load this as player solution data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "assignment_id", "campaign_order", "customer", "initial_solution_id", "title", "briefing", "engineering_context", "requirements", "input_cases", "budget", "allowed_operations", "mandatory_objectives", "certification_trials"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "assignment_id": {"$ref": "#/definitions/id"},
+    "campaign_order": {"type": "integer", "minimum": 4, "maximum": 99},
+    "customer": {"type": "string", "minLength": 1, "maxLength": 80},
+    "initial_solution_id": {"$ref": "#/definitions/id"},
+    "title": {"type": "string", "minLength": 1},
+    "briefing": {"type": "string", "minLength": 1},
+    "engineering_context": {"type": "string", "minLength": 1},
+    "contract_revision": {"type": "integer", "minimum": 2, "maximum": 99},
+    "draft_operation_limit": {"type": "integer", "minimum": 1, "maximum": 64},
+    "objective_summary": {"type": "string", "minLength": 1, "maxLength": 160},
+    "prerequisites": {"type": "array", "uniqueItems": true, "maxItems": 8, "items": {"$ref": "#/definitions/id"}},
+    "requirements": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string", "minLength": 1}},
+    "input_cases": {"type": "array", "minItems": 2, "maxItems": 8, "items": {"$ref": "#/definitions/case"}},
+    "budget": {"$ref": "#/definitions/budget"},
+    "allowed_operations": {"type": "array", "uniqueItems": true, "minItems": 1, "items": {"enum": ["load_input", "sum_range", "arithmetic_series_sum", "add_values", "bounded_work", "ipc_send", "ipc_receive", "ipc_reply", "mutex_lock", "mutex_unlock", "shared_add", "shared_load", "publish_output"]}},
+    "mandatory_objectives": {"type": "array", "minItems": 1, "maxItems": 12, "items": {"oneOf": [
+      {"type": "object", "additionalProperties": false, "required": ["type", "outputs"], "properties": {"type": {"const": "functional_outputs"}, "outputs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/definitions/id"}}}},
+      {"type": "object", "additionalProperties": false, "required": ["type"], "properties": {"type": {"enum": ["all_workers_complete", "all_messages_replied", "no_unexpected_errors"]}}},
+      {"type": "object", "additionalProperties": false, "required": ["type", "components"], "properties": {"type": {"const": "completion_order"}, "components": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/definitions/id"}}}},
+      {"type": "object", "additionalProperties": false, "required": ["type", "groups"], "properties": {"type": {"const": "output_order"}, "groups": {"type": "array", "minItems": 2, "maxItems": 16, "items": {"type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true, "items": {"$ref": "#/definitions/id"}}}}},
+      {"type": "object", "additionalProperties": false, "required": ["type", "outputs", "aggregate_output"], "properties": {"type": {"const": "serialized_contributions"}, "outputs": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/definitions/id"}}, "aggregate_output": {"$ref": "#/definitions/id"}, "require_provenance": {"const": true}}},
+      {"type": "object", "additionalProperties": false, "required": ["type", "outputs", "aggregate_output"], "properties": {"type": {"const": "message_routes"}, "outputs": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/definitions/id"}}, "aggregate_output": {"$ref": "#/definitions/id"}, "require_provenance": {"const": true}}},
+      {"type": "object", "additionalProperties": false, "required": ["type", "audit_output", "snapshot_input", "reports"], "properties": {"type": {"const": "audit_snapshot"}, "audit_output": {"$ref": "#/definitions/id"}, "snapshot_input": {"$ref": "#/definitions/id"}, "reports": {"type": "object", "minProperties": 2, "maxProperties": 7, "propertyNames": {"$ref": "#/definitions/id"}, "additionalProperties": {"$ref": "#/definitions/id"}}}},
+      {"type": "object", "additionalProperties": false, "required": ["type", "inputs", "output"], "properties": {"type": {"const": "input_calculations_before_output"}, "inputs": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/definitions/id"}}, "output": {"$ref": "#/definitions/id"}}}
+    ]}},
+    "certification_trials": {"type": "integer", "minimum": 1, "maximum": 20}
+  },
+  "definitions": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,31}$"},
+    "case": {
+      "type": "object", "additionalProperties": false, "required": ["id", "inputs", "expected_outputs"],
+      "properties": {
+        "id": {"$ref": "#/definitions/id"},
+        "inputs": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/definitions/input"}},
+        "expected_outputs": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 9223372036854775807}}
+      }
+    },
+    "input": {
+      "type": "object", "additionalProperties": false, "required": ["id", "start", "end"],
+      "properties": {"id": {"$ref": "#/definitions/id"}, "start": {"type": "integer", "minimum": 0, "maximum": 1000000}, "end": {"type": "integer", "minimum": 0, "maximum": 1000000}}
+    },
+    "budget": {
+      "type": "object", "additionalProperties": false,
+      "required": ["max_components", "max_endpoints", "max_resources", "max_shared_slots", "max_operations_per_worker", "max_total_operations", "max_events", "duration_limit_ms"],
+      "properties": {
+        "max_components": {"type": "integer", "minimum": 1, "maximum": 8},
+        "max_endpoints": {"type": "integer", "minimum": 0, "maximum": 8},
+        "max_resources": {"type": "integer", "minimum": 0, "maximum": 4},
+        "max_shared_slots": {"type": "integer", "minimum": 0, "maximum": 32},
+        "max_operations_per_worker": {"type": "integer", "minimum": 1, "maximum": 16},
+        "max_total_operations": {"type": "integer", "minimum": 1, "maximum": 64},
+        "max_events": {"type": "integer", "minimum": 32, "maximum": 2048},
+        "duration_limit_ms": {"type": "integer", "minimum": 100, "maximum": 20000}
+      }
+    }
+  }
+}

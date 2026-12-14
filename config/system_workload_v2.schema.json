@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kernel-panic.invalid/schemas/system-workload-v2.json",
+  "title": "Phase 4A feasibility-only workload sketch (superseded by composed_system_plan_v2.schema.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "workload_id", "duration_limit_ms", "locked_inputs", "components", "endpoints", "resources", "objectives"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "workload_id": {"$ref": "#/$defs/id"},
+    "duration_limit_ms": {"type": "integer", "minimum": 100, "maximum": 20000},
+    "locked_inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sequence", "expected_sum"],
+      "properties": {
+        "sequence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "start", "end"],
+          "properties": {
+            "id": {"$ref": "#/$defs/id"},
+            "start": {"type": "integer", "minimum": 0, "maximum": 1000000},
+            "end": {"type": "integer", "minimum": 1, "maximum": 5000000}
+          }
+        },
+        "expected_sum": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "value"],
+          "properties": {
+            "id": {"$ref": "#/$defs/id"},
+            "value": {"type": "integer", "minimum": 0, "maximum": 9223372036854775807}
+          }
+        }
+      }
+    },
+    "components": {"type": "array", "minItems": 2, "maxItems": 8, "items": {"$ref": "#/$defs/component"}},
+    "endpoints": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/$defs/endpoint"}},
+    "resources": {"type": "array", "maxItems": 4, "items": {"$ref": "#/$defs/resource"}},
+    "objectives": {"type": "array", "minItems": 1, "maxItems": 12, "items": {"$ref": "#/$defs/objective"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,31}$"},
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "priority", "scheduling_policy", "start_after", "operations"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["thread", "process"]},
+        "priority": {"type": "integer", "minimum": 10, "maximum": 50},
+        "scheduling_policy": {"enum": ["SCHED_FIFO", "SCHED_RR"]},
+        "start_after": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "operations": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/$defs/operation"}}
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "transport", "server", "clients"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "transport": {"const": "qnx_msg"},
+        "server": {"$ref": "#/$defs/id"},
+        "clients": {"type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}
+      }
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "priority_protocol"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"const": "mutex"},
+        "priority_protocol": {"enum": ["none", "inherit"]}
+      }
+    },
+    "operation": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["op", "input_id", "output_id"], "properties": {"op": {"const": "sum_range"}, "input_id": {"$ref": "#/$defs/id"}, "output_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "input_id", "output_id"], "properties": {"op": {"const": "arithmetic_series_sum"}, "input_id": {"$ref": "#/$defs/id"}, "output_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "endpoint_id", "value_id"], "properties": {"op": {"const": "ipc_send"}, "endpoint_id": {"$ref": "#/$defs/id"}, "value_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "endpoint_id", "output_id"], "properties": {"op": {"const": "ipc_receive"}, "endpoint_id": {"$ref": "#/$defs/id"}, "output_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "endpoint_id"], "properties": {"op": {"const": "ipc_reply"}, "endpoint_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "resource_id"], "properties": {"op": {"enum": ["mutex_lock", "mutex_unlock"]}, "resource_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "value_id", "slot_id"], "properties": {"op": {"const": "store_result"}, "value_id": {"$ref": "#/$defs/id"}, "slot_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "left_id", "right_id", "expected_id"], "properties": {"op": {"const": "compare_outputs"}, "left_id": {"$ref": "#/$defs/id"}, "right_id": {"$ref": "#/$defs/id"}, "expected_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "units"], "properties": {"op": {"const": "bounded_work"}, "units": {"type": "integer", "minimum": 1, "maximum": 2000000}}}
+      ]
+    },
+    "objective": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["type", "outputs", "expected_input_id"], "properties": {"type": {"const": "functional_outputs"}, "outputs": {"type": "array", "minItems": 2, "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}, "expected_input_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["type"], "properties": {"type": {"enum": ["all_components_complete", "all_messages_replied", "no_unexpected_errors"]}}},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "components"],
+          "properties": {
+            "type": {"const": "completion_order"},
+            "components": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 8,
+              "items": {"$ref": "#/$defs/id"}
+            }
+          }
+        }
+      ]
+    }
+  }
+}

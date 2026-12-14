@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "assignment_id": "twin_dispatch",
+  "campaign_order": 11,
+  "customer": "Wick Junction Transit",
+  "initial_solution_id": "twin_dispatch_initial",
+  "title": "Twin Dispatch",
+  "briefing": "Two dispatch desks now share a controller. During a busy shift, a headcount can be identical at both desks. Each desk still needs an acknowledged report from its own two deskside sensors.",
+  "engineering_context": "A channel may be shared. The controller must still be able to tell which desk sent each request, even when two packets contain the same number. The reports must use their own received values. The recorder shows each request, receipt, reply and completion.",
+  "objective_summary": "Keep both dispatch desks' acknowledged sensor reports separate on one controller.",
+  "requirements": [
+    "Publish east_first and east_second as the sums of east_a and east_b. Send and acknowledge both east reports through QNX IPC, then publish their sum as east_report from a receiving service.",
+    "Do the same for west_a and west_b as west_first, west_second and west_report. Each pair needs two distinct sources. Build each final report from the acknowledged messages belonging to that desk.",
+    "Publish each value once and complete every request, reply and thread. The two final reports may arrive in either order."
+  ],
+  "input_cases": [
+    {
+      "id": "weekdays",
+      "inputs": [
+        {
+          "id": "east_a",
+          "start": 8,
+          "end": 9
+        },
+        {
+          "id": "east_b",
+          "start": 31,
+          "end": 35
+        },
+        {
+          "id": "west_a",
+          "start": 24,
+          "end": 26
+        },
+        {
+          "id": "west_b",
+          "start": 1,
+          "end": 1
+        }
+      ],
+      "expected_outputs": {
+        "east_first": 17,
+        "east_second": 165,
+        "west_first": 75,
+        "west_second": 1,
+        "east_report": 182,
+        "west_report": 76
+      }
+    },
+    {
+      "id": "quiet_side",
+      "inputs": [
+        {
+          "id": "east_a",
+          "start": 0,
+          "end": 0
+        },
+        {
+          "id": "east_b",
+          "start": 90,
+          "end": 94
+        },
+        {
+          "id": "west_a",
+          "start": 100,
+          "end": 101
+        },
+        {
+          "id": "west_b",
+          "start": 4,
+          "end": 5
+        }
+      ],
+      "expected_outputs": {
+        "east_first": 0,
+        "east_second": 460,
+        "west_first": 201,
+        "west_second": 9,
+        "east_report": 460,
+        "west_report": 210
+      }
+    },
+    {
+      "id": "overlapping_numbers",
+      "inputs": [
+        {
+          "id": "east_a",
+          "start": 17,
+          "end": 17
+        },
+        {
+          "id": "east_b",
+          "start": 40,
+          "end": 40
+        },
+        {
+          "id": "west_a",
+          "start": 17,
+          "end": 17
+        },
+        {
+          "id": "west_b",
+          "start": 9,
+          "end": 14
+        }
+      ],
+      "expected_outputs": {
+        "east_first": 17,
+        "east_second": 40,
+        "west_first": 17,
+        "west_second": 69,
+        "east_report": 57,
+        "west_report": 86
+      }
+    }
+  ],
+  "budget": {
+    "max_components": 7,
+    "max_endpoints": 3,
+    "max_resources": 0,
+    "max_shared_slots": 0,
+    "max_operations_per_worker": 13,
+    "max_total_operations": 30,
+    "max_events": 1024,
+    "duration_limit_ms": 8000
+  },
+  "allowed_operations": [
+    "load_input",
+    "sum_range",
+    "arithmetic_series_sum",
+    "add_values",
+    "publish_output",
+    "ipc_send",
+    "ipc_receive",
+    "ipc_reply"
+  ],
+  "mandatory_objectives": [
+    {
+      "type": "functional_outputs",
+      "outputs": [
+        "east_first",
+        "east_second",
+        "west_first",
+        "west_second",
+        "east_report",
+        "west_report"
+      ]
+    },
+    {
+      "type": "message_routes",
+      "outputs": [
+        "east_first",
+        "east_second"
+      ],
+      "aggregate_output": "east_report",
+      "require_provenance": true
+    },
+    {
+      "type": "message_routes",
+      "outputs": [
+        "west_first",
+        "west_second"
+      ],
+      "aggregate_output": "west_report",
+      "require_provenance": true
+    },
+    {
+      "type": "all_workers_complete"
+    },
+    {
+      "type": "all_messages_replied"
+    },
+    {
+      "type": "no_unexpected_errors"
+    }
+  ],
+  "certification_trials": 1,
+  "prerequisites": [
+    "meter_exchange"
+  ],
+  "contract_revision": 2
+}
