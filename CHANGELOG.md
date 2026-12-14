@@ -2,6 +2,9 @@
 
 ## Judge deployment candidate
 
+- Corrected Windows paths in the setup guide and evaluator quick start. Documented the approved ElevenLabs asset provenance.
+- Added a reproducible static preview of all six historical cases and a manual GitHub Pages workflow.
+
 - Added standalone read-only recorded playback, guided Windows setup, existing-target verification and sanitized diagnostics.
 - Documented complete vendor installation, SSH host-key pinning, exact-ID recovery, and QEMU and hosted deployment feasibility.
 - Corrected codelab UTF-8 presentation and added optional SSH ports for compatible existing targets.

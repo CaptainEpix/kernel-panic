@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
   <title>KERNEL PANIC | Recorded demonstration</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="workstation.css">
   <link rel="stylesheet" href="playback.css">
@@ -18,7 +20,7 @@
     <header class="panel" style="padding: 1rem">
       <h1>KERNEL PANIC</h1>
       <h2>Recorded demonstration</h2>
-      <p>Inspect historical QNX 8.0 executions. Playback is read-only and cannot run new workloads or award campaign certification.</p>
+      <p>Interactive playback of historical QNX 8.0 executions. Playback is read-only and cannot run new workloads or award campaign certification.</p>
       <label for="demo-recording">Work Order recording</label>
       <select id="demo-recording" disabled></select>
       <p id="demo-status" role="status">Loading recorded evidence…</p>

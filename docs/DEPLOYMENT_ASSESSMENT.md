@@ -2,7 +2,7 @@
 
 ## Recommendation
 
-Submit the local application and the read-only recorded demo. The existing licensed Windows and VMware path provides genuine native gameplay and repeatable verification. A static recording viewer is a feasible optional preview. Public native execution requires a separate service design, review, and licensing decision. Neither hosted option is part of this candidate.
+Submit the local application and the read-only recorded demo. The existing licensed Windows and VMware path provides genuine native gameplay and repeatable verification. A static recording preview is ready to export. Public native execution requires a separate service design, review, and licensing decision and is deferred.
 
 ## QEMU and the competition target requirement
 
@@ -12,9 +12,16 @@ QNX publishes an x86-64 Quick Start Target Image for QEMU on Ubuntu 22.04 and 24
 
 ## Hosted recorded preview
 
-Use a static GitHub Pages build if the owner approves a preview. The new viewer already uses relative paths and reads a single JSON document. A future build step can copy only the allowlisted files in `scripts/recorded_demo.py`, write `demo.html` as `index.html`, and export `recordings.json` from `curated_recordings()`. Verify the export contains only the three approved historical recordings and review their provenance and sanitization. The workstation cannot be published by pointing Pages at `web/`; its saved state, target readiness, execution and certification depend on local Python endpoints.
+Build the static preview from the checkout root. The export contains the same viewer as **Launch-Demo.cmd**, with six recorded cases. It includes the recorded events and their verified provenance. It excludes designs, profiles, private configuration, generated game audio and gameplay API routes.
 
-Use a dedicated Pages artifact with no state, API routes, approved generated audio binaries, account access or licensed QNX target. The reused graph scripts animate genuine markers and support play, speed, step, scrub and timestamp inspection. The viewer does not reproduce the workstation, campaign progression, engineering editor, or native gameplay. Confirm same-path deployment in two desktop browsers at the repository subpath, verify MIME types and cache behavior, and pin the site artifact to a reviewed commit. An UnRAID static container would add household operational exposure without helping this use case. No Pages site was enabled. [GitHub Pages static site documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) · [Separate audio terms](../ASSET_LICENSES.md)
+```powershell
+python scripts/export_recorded_demo.py .local/preview/kernel-panic
+python -m http.server --bind 127.0.0.1 --directory .local/preview 8000
+```
+
+Open [the local repository-subpath preview](http://127.0.0.1:8000/kernel-panic/). The viewer loads scripts, styles and recordings relative to that directory. The same export is suitable for the proposed [GitHub Pages preview](https://captainepix.github.io/kernel-panic/) after owner approval.
+
+After publication approval, fast-forward the reviewed candidate to `main` without a release tag. In GitHub open **Settings → Pages**, and under **Build and deployment** select **GitHub Actions**. Then open **Actions → Deploy recorded judge preview → Run workflow**, select **main**, and confirm **Run workflow**. The [workflow](../.github/workflows/recorded-preview.yml) runs only by manual dispatch and publishes only the allowlisted export. Compare the deployment's commit to the approved SHA and test the URL without signing in before adding it to the submission. Pages is not enabled by preparing the workflow. [GitHub Pages publishing setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Native workstation exposure review
 

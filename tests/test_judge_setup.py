@@ -11,12 +11,40 @@ from threading import Thread
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import frontend
+import export_recorded_demo
 import judge_setup
 import phase0
 import recorded_demo
 
 
 class JudgeSetupTests(unittest.TestCase):
+    def test_static_export_is_repeatable_and_omits_workstation_state(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "kernel-panic"
+            self.assertEqual(export_recorded_demo.export_viewer(output), 3)
+            first = {path.name: path.read_bytes() for path in output.iterdir()}
+            export_recorded_demo.export_viewer(output)
+            self.assertEqual(first, {path.name: path.read_bytes() for path in output.iterdir()})
+            expected = {name for route, (name, _) in recorded_demo.ASSETS.items() if route != "/"}
+            self.assertEqual(set(first), expected | {"index.html", "recordings.json"})
+            captures = json.loads(first["recordings.json"])["recordings"]
+            originals = recorded_demo.curated_recordings()
+            for row, original in zip(captures, originals):
+                capture = row["capture"]
+                self.assertEqual(capture["provenance"], "VERIFIED_NATIVE_QNX")
+                self.assertIs(capture["campaign_credit"], False)
+                self.assertNotIn("solution", capture["result"])
+                cases = capture["result"]["evaluation_cases"]
+                self.assertEqual(len(cases), 2)
+                for case, source in zip(cases, original["capture"]["result"]["evaluation_cases"]):
+                    trial = case["trials"][0]
+                    self.assertEqual(trial["worker_events"], source["trials"][0]["worker_events"])
+                    self.assertEqual(trial["native_output"], source["trials"][0]["native_output"])
+                    self.assertNotIn("uname_a", trial["target_identity"])
+            (output / "private-file").touch()
+            with self.assertRaisesRegex(ValueError, "export directory"):
+                export_recorded_demo.export_viewer(output)
+
     def test_config_with_spaces_and_custom_port_is_private_and_non_overwriting(self):
         with tempfile.TemporaryDirectory(prefix="kernel panic setup ") as directory:
             folder = Path(directory)
