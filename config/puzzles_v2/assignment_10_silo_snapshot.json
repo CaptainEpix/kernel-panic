@@ -5,8 +5,8 @@
   "customer": "Dovetail Grain",
   "initial_solution_id": "silo_snapshot_initial",
   "title": "Silo Snapshot",
-  "briefing": "Two conveyors weigh grain before storage. The silo log must identify the manifest, record both amounts, and produce a reconciled total the warehouse can audit during changeover.",
-  "engineering_context": "The old controller only logged the individual amounts. The replacement must preserve evidence of both protected deposits before it gives the inventory snapshot. This controller has no message channels.",
+  "briefing": "Dovetail’s warehouse crew needs a silo count it can reconcile at changeover. Keep the manifest and both conveyor amounts on the record, then report what was committed to storage.",
+  "engineering_context": "The audit follows both protected deposits to the published total. The controller has shared storage and no message channels.",
   "objective_summary": "Report the manifest, commit both conveyor amounts, and reconcile the silo inventory.",
   "requirements": [
     "Publish manifest_tag from the start of manifest before either intake report.",

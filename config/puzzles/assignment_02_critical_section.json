@@ -3,8 +3,8 @@
   "puzzle_id": "assignment_02_critical_section",
   "campaign_order": 2,
   "title": "Critical Section",
-  "briefing": "Aster Robotics reports intermittent delays in its arm controller. The low-priority maintenance task owns a shared calibration resource; a high-priority controller waits for it while a diagnostic task consumes CPU. Preserve maintenance's low base priority, but ensure its critical section is not needlessly delayed by diagnostics.",
-  "educational_context": "Priority inversion occurs when a high-priority waiter depends on a low-priority lock holder and a medium-priority competitor preempts that holder. Native pthread mutex priority inheritance can temporarily raise the owner's effective priority while contention exists.",
+  "briefing": "Aster’s arm controller needs a calibration value that Maintenance is updating. While the controller waits for the mutex, Diagnostics competes with Maintenance for processor time. Get the calibration handoff done without raising Maintenance’s base priority.",
+  "educational_context": "Priority inversion occurs when a high-priority thread waits for a resource held by a lower-priority thread. Diagnostics can extend the wait by keeping the owner from running. An inheriting mutex can temporarily raise the owner’s effective priority.",
   "initial_system_configuration": {
     "schema_version": 1,
     "workload_id": "critical-section",
@@ -50,5 +50,5 @@
   ],
   "certification_trials": 1,
   "tutorial_text": "Maintenance must keep its low base priority. Run the same resource-contention workload with either supported mutex protocol and compare the holder's observed effective priority, the controller's acquisition event, and completion order. Certification judges the required hand-off behavior; a protocol setting alone cannot pass.",
-  "technical_explanation": "The initial system creates a native low-holder/high-waiter/medium-competitor interaction. Success is based on observed lock acquisition and the holder finishing critical work before diagnostics, not on checking a mutex option or one exact effective-priority number. Priority inheritance may raise a holder temporarily under contention; the recorded base and effective priorities help explain that behavior, but the event markers are application instrumentation rather than a complete scheduler trace. The diagnostic work changes across cases to test the behavioral contract."
+  "technical_explanation": "The cases change the amount of diagnostic work. Check when Maintenance finishes its protected work and when the Controller acquires the lock. The priority markers show samples taken during the run."
 }

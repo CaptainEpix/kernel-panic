@@ -5,8 +5,8 @@
   "customer": "North Quay",
   "initial_solution_id": "batch_ledger_initial",
   "title": "Batch Ledger",
-  "briefing": "North Quay's packaging line closes its production ledger only after every identifier in two separately delivered lots has been reconciled. The current controller sometimes posts a partial total before both lots are accounted for.",
-  "engineering_context": "The target is a single-vCPU QNX controller. The customer requires the exact total for two locked, nonadjacent input ranges; a mutex or IPC channel is optional unless the chosen architecture needs it. Certification uses varied range lengths and edge values, not a preferred graph or a claimed timing advantage.",
+  "briefing": "North Quay can’t close its shift ledger on a partial total. Two lots arrive separately. The packhouse needs one tally that accounts for every identifier in both lots.",
+  "engineering_context": "The controller has one virtual CPU. Each case provides two nonadjacent input ranges. The design may use one thread or several. Add shared state or messages if they serve a purpose.",
   "requirements": [
     "Publish exactly one ledger_total for both trusted, nonadjacent lot ranges.",
     "All configured threads must complete without runtime errors."

@@ -3,8 +3,8 @@
   "puzzle_id": "assignment_01_first_shift",
   "campaign_order": 1,
   "title": "First Shift",
-  "briefing": "Northline Foods has one processor for its new packaging controller. A safety interlock, line-control update, and quality log all wake together at shift start. The safety interlock must finish its bounded check before either lower-importance job finishes. The submitted initial priority map is the plant's current unsatisfactory configuration.",
-  "educational_context": "QNX schedules the highest-priority ready FIFO thread first. This assignment isolates priority ordering; the workload and scheduling policy are fixed so an observed native completion order—not a declared strategy—determines success.",
+  "briefing": "The packaging line can wait. The safety check can’t. At shift start, Safety Check, Production Update, and Quality Log all become ready on one processor. Northline needs the safety check to finish first.",
+  "educational_context": "QNX runs the highest-priority ready thread under this FIFO policy. The work stays the same in each comparison, so you can see what changing priorities does to the finish order.",
   "initial_system_configuration": {
     "schema_version": 1,
     "workload_id": "first-shift",
@@ -52,5 +52,5 @@
   ],
   "certification_trials": 1,
   "tutorial_text": "Inspect the three fixed FIFO workers and change only their priorities. Predict the order in which the safety check and other work may complete, then Run against QNX and compare the recorded completion events. Certification tests a second workload case without changing your priority configuration.",
-  "technical_explanation": "This is a constrained scheduling exercise, not a functional optimization puzzle: its CPU operations are fixed and there is no claim that reducing work preserves customer behavior. QNX's highest-priority ready FIFO thread runs first, but the result is accepted only when all required native worker events show safety completion before both competing responsibilities; application events do not constitute a complete scheduler trace. Different priority values that cause the same observed order are equivalent for this assignment."
+  "technical_explanation": "Each case records when the three workers finish. Certification checks that Safety Check finishes ahead of both other workers. The graph shows application events and the spans between them, not a full scheduler trace."
 }

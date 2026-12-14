@@ -5,8 +5,8 @@
   "customer": "North Quay Rail",
   "initial_solution_id": "signal_marshalling_initial",
   "title": "Signal Marshalling",
-  "briefing": "A freight gate reads one ticket header and two manifest fields, then waits for a release stamp. The existing controller sends the stamp early, so the gate rejects otherwise correct manifests.",
-  "engineering_context": "The gate reads publications in arrival order. A publication has a name and a number, and the recorder shows when it reached the customer.",
+  "briefing": "North Quay Rail’s gate rejected a correct manifest because the release stamp arrived first. Send the header and both manifest fields before giving the gate its release stamp.",
+  "engineering_context": "The gate reads outputs in arrival order. Use the Event recorder to see the order in which the controller published them.",
   "objective_summary": "Deliver the ticket header, manifest fields, and release stamp in the order the gate accepts.",
   "requirements": [
     "Publish ticket_header from the start of ticket, then batch_total (sum of crate_ids) and crew_count (end of crew).",

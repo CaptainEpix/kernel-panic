@@ -31,11 +31,11 @@
         <h1 id="assignment-title" tabindex="-1">Systems workbench</h1>
         <p id="customer-line" class="order-customer"></p>
         <div class="stamp" id="assignment-stamp">Awaiting assignment</div>
-        <button id="open-work-order" class="button button-secondary" data-open-work-order>Work order</button>
+        <button id="open-work-order" class="button button-secondary" data-open-work-order>Work Order</button>
       </div>
       <div class="order-summary">
         <p class="customer-goal" id="customer-goal"></p>
-        <details class="order-criteria" id="order-criteria" hidden><summary>Acceptance requirements</summary><ul></ul></details>
+        <details class="order-criteria" id="order-criteria" hidden><summary>Requirements</summary><ul></ul></details>
       </div>
     </section>
     <div class="topbar-right"><span class="audio-control" hidden></span><a id="browse-orders" class="button button-secondary" href="/campaign" data-leave-workspace>Campaign</a><span id="clock">--:--:--</span></div>
@@ -44,7 +44,7 @@
   <div id="training-introduction"></div>
   <div class="shell">
     <aside class="campaign-rail" aria-label="Campaign assignments">
-      <div class="rail-heading">Work orders</div>
+      <div class="rail-heading">Work Orders</div>
       <div id="campaign-list" class="campaign-list" aria-live="polite"></div>
       <div class="rail-footer">
         <div class="rail-label">LOCAL RECORDINGS</div>
@@ -80,8 +80,8 @@
           <div id="inspector-heading" class="inspector-heading">SELECT A WORKER</div>
           <div id="parameters" class="parameter-list"></div>
           <div id="validation" class="validation-box" aria-live="polite">Select an assignment to validate the current configuration.</div>
-          <div class="inspector-actions"><button id="load-button" class="button button-quiet">LOAD SAVED</button><button id="reset-button" class="button button-quiet">RESET ASSIGNMENT</button><button id="save-button" class="button button-secondary">SAVE SOLUTION</button></div>
-          <details class="reference-details"><summary>REFERENCE DESK / OPERATOR NOTES</summary><p id="technical-explanation"></p><p>All settings are translated through the versioned workload contract. No shell commands, source files, or arbitrary scripts are accepted.</p></details>
+          <div class="inspector-actions"><button id="load-button" class="button button-quiet">Load draft</button><button id="reset-button" class="button button-quiet">Reset assignment</button><button id="save-button" class="button button-secondary">Save draft</button></div>
+          <details class="reference-details"><summary>Engineering notes</summary><p id="technical-explanation"></p></details>
           <details class="reference-details"><summary>Customer-locked settings</summary><div id="system-locked" class="system-locked"></div></details>
         </article>
       </section>
@@ -98,8 +98,8 @@
             <button id="cancel-button" class="button button-danger" disabled>Cancel</button>
           </div>
         </div>
-        <div class="run-options"><span id="job-state" class="job-state">IDLE / NO NATIVE JOB</span><span id="result-provenance" class="provenance">NO RESULT LOADED</span></div>
-        <div id="setup-message" class="setup-message hidden"><strong>NATIVE TARGET UNAVAILABLE</strong><span>Recorded-event replay is available, but it is not native gameplay and cannot certify a solution. Configure the private target in <code>.local/phase0.json</code>, then follow <code>docs/INSTALLATION.md</code> or <code>docs/EVALUATOR_QUICK_START.md</code>.</span></div>
+        <div class="run-options"><span id="job-state" class="job-state">Ready to run</span><span id="result-provenance" class="provenance">No evaluation yet</span></div>
+        <div id="setup-message" class="setup-message hidden"><strong>NATIVE TARGET UNAVAILABLE</strong><span>Run <code>Setup-KernelPanic.cmd</code> to connect a QNX target. You can still open a local recording.</span></div>
       </section>
 
       <section id="schematic-playback" class="schematic-playback" aria-label="Recorded execution" hidden></section>
@@ -112,10 +112,10 @@
     <div id="event-recorder" class="recorder-body" hidden>
       <div class="timeline-toolbar"><select id="trial-select" aria-label="Select case and trial" disabled></select><div id="timeline-position" class="mono">NO EVENT DATA</div></div>
       <div class="timeline-legend" aria-label="Event marker legend"><span><i class="legend-cpu"></i>CPU</span><span><i class="legend-mutex"></i>RESOURCE</span><span><i class="legend-ipc"></i>IPC</span><span><i class="legend-complete"></i>COMPLETE</span><span><i class="legend-error"></i>ERROR</span></div>
-      <p class="timeline-caveat">Exact timestamps for observed application events. Gaps do not imply CPU residency or kernel state.</p>
+      <p class="timeline-caveat">Timestamps come from recorded application events. Time between markers can include waiting.</p>
       <div id="timeline" class="timeline-empty"></div>
       <input id="timeline-scrubber" class="timeline-scrubber" type="range" min="0" max="0" value="0" disabled aria-label="Scrub recorded events">
-      <div id="event-detail" class="event-detail">Select an event marker for its recorded worker, priority, timestamp, and detail.</div>
+      <div id="event-detail" class="event-detail">Select a marker to inspect the recorded event.</div>
     </div>
   </dialog>
 
@@ -133,7 +133,7 @@
       <div id="comparison" class="comparison-box hidden"></div>
     </div>
     <footer class="evaluation-actions">
-      <p id="certify-description">Certify runs your current design through every required test case.</p>
+      <p id="certify-description">Certify this design by passing every required case.</p>
       <button id="certify-button" class="button button-certify" aria-describedby="certify-description" disabled>Certify all cases</button>
       <a id="evaluation-next-order" class="button button-secondary" href="/campaign" data-leave-workspace hidden>Return to Campaign</a>
       <button id="evaluation-lesson-action" class="training-primary" type="button" hidden></button>
@@ -143,8 +143,8 @@
   <dialog id="work-order-dialog" class="work-order-dialog panel" data-work-order aria-labelledby="work-order-heading"></dialog>
 
   <dialog id="qualification-dialog" class="work-order-dialog panel">
-    <div class="modal-head"><div><div class="section-heading"><span>AXIOM SYSTEMS / PERSONNEL RECORD</span></div><h2>Engineering qualification</h2></div><button class="button button-quiet close-modal">CLOSE</button></div>
-    <div class="qualification-copy"><p>Six commissioning and qualification orders accepted on verified native QNX evidence.</p><p>You’re cleared to take on Axiom Systems field contracts.</p></div>
+    <div class="modal-head"><div><div class="section-heading"><span>AXIOM SYSTEMS / PERSONNEL RECORD</span></div><h2>Engineering qualification</h2></div><button class="button button-quiet close-modal">Close</button></div>
+    <div class="qualification-copy"><p>All six commissioning and qualification Work Orders are certified on native QNX runs.</p><p>You’re cleared for field work. Open the campaign to choose a contract.</p></div>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

@@ -8,12 +8,10 @@ const WorkOrders = (() => {
     assignment_03_special_delivery: "Morrow Medical",
   };
   const assignmentNotes = {
-    assignment_01_first_shift: "A late safety check leaves the plant without confirmation when the line starts. Adjust how QNX prioritizes the existing workers and watch which finishes first.",
-    assignment_02_critical_section: "Delayed calibration holds up the arm controller. Investigate what happens when one worker holds a resource that another needs while diagnostics also wants processor time.",
-    assignment_03_special_delivery: "A dispatch request loses time while it waits for the service process. Configure the existing system and follow the request and reply on the graph.",
-    batch_ledger: "Commissioning gave you existing systems to tune. Here you decide what work the controller does, which threads do it, and when to publish the ledger. Use as many threads as your design needs. A mutex or message channel is optional.",
-    shared_actuator: "Design how the controller keeps track of two contributions. The order checks both the final value and how the contributions were coordinated.",
-    telemetry_router: "Design how the controller carries source values and acknowledgements through the system. The order checks message delivery as well as the reported plant total.",
+    assignment_01_first_shift: "Tune the worker priorities and check the finish order.",
+    assignment_02_critical_section: "Use the recorded lock handoff to see where Controller waits.",
+    assignment_03_special_delivery: "Follow the request and reply to check where the dispatch waits.",
+    batch_ledger: "Build the design yourself. Decide which operations the controller needs and how to divide them among threads.",
   };
   const accepted = new Set();
   try {
@@ -56,8 +54,8 @@ const WorkOrders = (() => {
       id: assignment.assignment_id, number: assignment.campaign_order, title: assignment.title,
       revision: assignment.contract_revision,
       customer: assignment.customer, briefing: assignment.briefing, requirements, constraints,
-      role: assignmentNotes[assignment.assignment_id] || assignment.engineering_context,
-      notes: assignmentNotes[assignment.assignment_id] ? [assignment.engineering_context] : [],
+      role: assignmentNotes[assignment.assignment_id],
+      notes: [assignment.engineering_context],
       cases: assignment.input_cases.map(item => ({ title: item.id.replaceAll("_", " "),
         details: item.inputs.map(input => `${input.id}: ${input.start} to ${input.end} inclusive`) })),
     };
@@ -93,26 +91,24 @@ const WorkOrders = (() => {
     dialog.innerHTML = `
       <header class="order-brief-head">
         <p class="training-kicker" data-brief-register></p>
-        <h2 id="work-order-heading">Work order</h2>
+        <h2 id="work-order-heading">Work Order</h2>
         <p class="order-brief-client" data-brief-client></p>
       </header>
       <div class="order-brief-body">
         <section aria-label="Customer briefing">
           <h3>Customer request</h3>
           <p data-brief-copy></p>
-          <h3>Your assignment</h3>
           <p data-brief-role></p>
           <details data-brief-notes><summary>Engineering notes</summary><div></div></details>
         </section>
-        <section aria-label="Acceptance requirements">
-          <h3>Acceptance requirements</h3>
+        <section aria-label="Requirements">
+          <h3>Requirements</h3>
           <ul data-brief-requirements></ul>
-          <details data-brief-constraints><summary>Engineering constraints</summary><ul></ul></details>
+          <details data-brief-constraints><summary>Design limits</summary><ul></ul></details>
           <details data-brief-cases><summary>Test cases</summary><div class="order-case-list"></div></details>
         </section>
       </div>
       <footer class="order-brief-footer">
-        <p>Run checks one workload or set of inputs. Certify checks the same design against every required test case on QNX.</p>
         <button type="button" class="button button-secondary" data-close-work-order>Close briefing</button>
         <button type="button" class="training-primary" data-accept-work-order>Accept Work Order <span aria-hidden="true">→</span></button>
       </footer>`;
@@ -143,10 +139,12 @@ const WorkOrders = (() => {
     const [requirements, constraints, notes] = [order.requirements, order.constraints, order.notes];
     within("#work-order-heading").textContent = order.title;
     const revision = order.revision ? ` · Revision ${order.revision}` : "";
-    within("[data-brief-register]").textContent = `Axiom Systems · Work order ${String(order.number).padStart(2, "0")}${revision}`;
+    within("[data-brief-register]").textContent = `Axiom Systems · Work Order ${String(order.number).padStart(2, "0")}${revision}`;
     document.getElementById("customer-line").textContent = within("[data-brief-client]").textContent = order.customer;
     within("[data-brief-copy]").textContent = order.briefing;
-    within("[data-brief-role]").textContent = order.role || assignmentNotes[order.id];
+    const role = order.role || assignmentNotes[order.id];
+    within("[data-brief-role]").textContent = role || "";
+    within("[data-brief-role]").hidden = !role;
     within("[data-brief-notes] div").replaceChildren(...notes.map(note => textElement("p", note)));
     within("[data-brief-notes]").hidden = !notes.length;
     within("[data-brief-requirements]").replaceChildren(...requirements.map(item => textElement("li", item)));

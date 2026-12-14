@@ -159,7 +159,7 @@ function renderAssignment() {
   $("assignment-order").textContent = `ORDER ${String(puzzle.campaign_order).padStart(2, "0")}`;
   $("assignment-title").textContent = puzzle.title;
   $("evaluation-order").textContent = puzzle.title;
-  $("certify-description").textContent = `Certify runs your current design through all ${puzzle.evaluation_cases.length} required test cases.`;
+  $("certify-description").textContent = `Certification tests this design against all ${puzzle.evaluation_cases.length} cases.`;
   $("technical-explanation").textContent = puzzle.technical_explanation;
   updateAssignmentStamp();
 
@@ -405,7 +405,7 @@ async function validateDraft() {
 async function saveSolution() {
   try {
     await persistSolution(state.puzzle, state.solution);
-    showToast("Solution saved to the local campaign workspace.");
+    showToast("Draft saved.");
     await refreshCampaign();
   } catch (error) { showToast(error.message); }
 }
@@ -421,7 +421,7 @@ async function persistSolution(puzzle, solution) {
 
 async function leaveWorkspace(url) {
   if (state.leaving) return;
-  if (state.busy) { showToast("Wait for the native job to finish or cancel it before leaving."); return; }
+  if (state.busy) { showToast("Wait for the QNX run to finish, or cancel it, before leaving."); return; }
   const { puzzle, solution, available } = state.recordingOrigin || state;
   state.leaving = true;
   try {
@@ -447,12 +447,12 @@ async function loadSolution() {
     renderSchematic();
     renderInspector();
     await validateDraft();
-    showToast(data.saved ? "Saved solution loaded." : "No saved solution; initial design restored.");
+    showToast(data.saved ? "Draft loaded." : "No saved draft. Restored the starter design.");
   } catch (error) { showToast(error.message); }
 }
 
 async function resetAssignment() {
-  if (!confirm("Reset this work order and clear its completion plus later campaign progress?")) return;
+  if (!confirm("Reset this Work Order? This clears its completion and any later campaign progress.")) return;
   try {
     await request("/api/solutions/reset", {
       method: "POST", body: JSON.stringify({ puzzle_id: state.puzzle.puzzle_id })
@@ -460,7 +460,7 @@ async function resetAssignment() {
     state.currentResult = null;
     state.liveResult = null;
     state.previousResult = null;
-    showToast("Assignment and dependent campaign progress reset.");
+    showToast("Work Order reset. Later campaign progress was cleared.");
     await refreshCampaign();
     await selectAssignment(state.puzzle.puzzle_id);
   } catch (error) { showToast(error.message); }
@@ -483,7 +483,7 @@ async function updateTarget() {
     state.target = { state: "UNAVAILABLE" };
     $("target-light").className = "status-light status-down";
     $("target-title").textContent = "TARGET STATUS / UNAVAILABLE";
-    $("target-message").textContent = "Local target status could not be collected.";
+    $("target-message").textContent = "Couldn’t check the QNX target. Try refreshing target status.";
     $("target-identity").textContent = "NO VERIFIED TARGET";
     $("setup-message").classList.remove("hidden");
   }
@@ -498,7 +498,7 @@ async function startNative(mode) {
   renderResult(null);
   setBusy(true);
   state.playback.setProcessing("Preparing the native workload");
-  $("job-state").textContent = mode === "run" ? "RUN / ONE NATIVE CASE" : "CERTIFY / FULL CASE SET";
+  $("job-state").textContent = mode === "run" ? "Running one case" : "Testing all required cases";
   try {
     const body = {
       puzzle_id: state.puzzle.puzzle_id,
@@ -517,8 +517,8 @@ async function startNative(mode) {
     clearTimeline();
     const started = Boolean(state.activeJob);
     if (started) GameAudio.effect("infrastructure_warning");
-    $("job-state").textContent = started ? "NATIVE STATUS UNAVAILABLE" : "START REJECTED / NO NATIVE PROCESS";
-    $("result-provenance").textContent = "NO COMPLETE NATIVE RESULT";
+    $("job-state").textContent = started ? "Run status unavailable" : "Run could not start";
+    $("result-provenance").textContent = "No engineering verdict";
     unavailableEvaluation(started ? "Native status unavailable" : "Native job could not start", error.message);
     setBusy(false);
     showEvaluation();
@@ -579,12 +579,12 @@ async function pollJob(jobId, mode) {
         clearTimeline();
         renderResult(null);
         unavailableEvaluation("No engineering verdict", job.message || "The native job did not return a result.");
-        $("result-provenance").textContent = "NO COMPLETE NATIVE RESULT";
+        $("result-provenance").textContent = "No engineering verdict";
       }
       setBusy(false);
       if (playResult) playResult();
       else { announce(); showEvaluation(); }
-      showToast(job.message || "Native operation finished.");
+      showToast(job.message || "QNX run finished.");
       return;
     }
     state.playback.setProcessing(job.phase || "Running on QNX");
@@ -635,41 +635,47 @@ function renderResult(result, mode = state.resultMode) {
     ? `${identity.sysname} ${identity.release} · ${result.recording ? "Original target verified" : Playback.complete(result) ? "Verified native execution" : "Target verified · Execution incomplete"}`
     : "No verified QNX target";
   const heading = trueCertification ? "Certified" : result.recording ? "Saved recording" : Playback.outcome(result);
-  const credit = trueCertification ? "Campaign credit recorded" : result.recording ? "Read-only · No campaign credit"
-    : mode === "RUN" && result.overall_result === "PASS" ? "Provisional · Certify to complete this order" : "";
+  const credit = trueCertification ? "Work Order complete" : result.recording ? "Read-only · No campaign credit"
+    : mode === "RUN" && result.overall_result === "PASS" ? "Provisional result · Certify all cases to complete this order" : "";
   Playback.presentOutcome(summary, heading, [credit, identityLabel].filter(Boolean).join(" · "));
   for (const objective of result.behavioral_objectives || []) {
     const row = make("div", "objective-row");
     const status = Playback.complete(result) ? objective.status || "INCONCLUSIVE" : "INCONCLUSIVE";
     row.append(make("span", `objective-status ${status}`, status === "INCONCLUSIVE" ? "No evidence" : status));
     const requirement = state.puzzle?.mandatory_objectives.find(item => item.id === objective.id)?.description;
-    const explanation = describeObjective(objective);
-    row.append(make("span", "", requirement && requirement !== explanation
-      ? `${requirement} ${explanation}` : explanation));
+    const statement = make("div", "objective-copy", requirement || objective.description);
+    if (status === "FAIL") {
+      const explanation = describeObjective(objective);
+      if (explanation !== statement.textContent) statement.append(make("p", "objective-evidence", explanation));
+    }
+    row.append(statement);
     const testCase = state.puzzle?.evaluation_cases.find(item => item.case_id === objective.case_id);
     if (testCase) row.append(make("span", "objective-case", testCase.title));
     objectiveRoot.append(row);
   }
   const constraints = result.engineering_constraints || [];
-  if (constraints.length || result.diagnostics?.length) {
+  const repeatedDiagnostics = new Set((result.behavioral_objectives || []).filter(item => item.status === "FAIL")
+    .map(item => item.diagnostic));
+  const additionalDiagnostics = (result.diagnostics || []).filter(line => !repeatedDiagnostics.has(line));
+  if (constraints.length || additionalDiagnostics.length) {
     const checks = make("details", "technical-checks");
     checks.open = constraints.some(constraint => !constraint.passed);
-    checks.append(make("summary", "", "Configuration checks and diagnostics"));
+    checks.append(make("summary", "", "Design checks and diagnostics"));
     for (const constraint of constraints) {
       const row = make("div", "objective-row");
       const status = constraint.passed ? "PASS" : "FAIL";
       row.append(make("span", `objective-status ${status}`, status), make("span", "", constraint.description));
       checks.append(row);
     }
-    for (const line of result.diagnostics || []) checks.append(make("p", "", line));
+    for (const line of additionalDiagnostics) checks.append(make("p", "", line));
     diagnostics.append(checks);
   }
   if (result.infrastructure_error) {
     diagnostics.append(make("p", "", result.infrastructure_error));
   }
   if (result.cancelled) diagnostics.append(make("p", "", result.cleanup_verified
-    ? "Cancellation was observed and the run-scoped target cleanup was verified."
-    : "Cancellation was requested, but cleanup could not be verified; do not retry until target review."));
+    ? "Run cancelled. Target cleanup verified."
+    : "Target cleanup is unverified. Recover this run before retrying."));
   renderMetrics(result);
   setupResultTrials(result);
   $("compare-button").disabled = !state.previousResult;
@@ -698,10 +704,14 @@ function showEvaluation() {
 
 function describeObjective(objective) {
   let details = objective.diagnostic || objective.description || "The native evidence did not confirm this check.";
+  if (details === `Required native evidence was not observed for ${objective.id}.`) {
+    return "Check the Event recorder for the expected event.";
+  }
   for (const worker of state.puzzle?.initial_system_configuration.workers || []) {
     details = details.replaceAll(new RegExp(`\\b${worker.id}\\b`, "g"), Training.workerName(worker.id));
   }
-  return details.replaceAll("CPU_COMPLETE", "finished").replaceAll("MUTEX_ACQUIRED", "took the key")
+  return details.replaceAll("CPU_COMPLETE", "finished the work").replaceAll("MUTEX_ACQUIRED", "acquired the mutex")
+    .replaceAll("MUTEX_ATTEMPT", "tried to lock the mutex").replaceAll("MUTEX_RELEASED", "released the mutex")
     .replaceAll("MESSAGE_REPLY", "sent the reply").replaceAll("IPC_COMPLETE", "received the reply");
 }
 
@@ -985,7 +995,7 @@ async function refreshRecordings() {
   const select = $("recording-select");
   select.replaceChildren(make("option", "", "No recording selected"));
   for (const recording of result.recordings || []) {
-    const title = campaignFor(recording.puzzle_id)?.title || "Work order";
+    const title = campaignFor(recording.puzzle_id)?.title || "Work Order";
     const source = recording.curated_demo ? "Demo" : "Your run";
     const verdict = { PASS: "Pass", FAIL: "Fail" }[recording.overall_result] || "No verdict";
     const date = recording.created_at || "";

@@ -30,16 +30,16 @@
         <span class="assignment-id" id="assignment-order">WORK ORDER 04</span>
         <h1 id="assignment-title" tabindex="-1">Batch Ledger</h1>
         <p id="customer-line" class="order-customer"></p>
-        <span id="completion-stamp" class="completion-stamp">NOT CERTIFIED</span>
-        <button id="briefing-button" class="button button-secondary" data-open-work-order>Work order</button>
+        <span id="completion-stamp" class="completion-stamp">Not certified</span>
+        <button id="briefing-button" class="button button-secondary" data-open-work-order>Work Order</button>
       </div>
       <div class="order-summary">
         <p class="customer-goal" id="customer-goal"></p>
-        <p id="practice-goal" class="practice-goal" hidden>Practice goal: Copy the end of one test range and publish that number.</p>
-        <details class="order-criteria" id="order-criteria" hidden><summary>Acceptance requirements</summary><ul></ul></details>
+        <p id="practice-goal" class="practice-goal" hidden>Practice goal · Read the end of one test range and publish it.</p>
+        <details class="order-criteria" id="order-criteria" hidden><summary>Requirements</summary><ul></ul></details>
       </div>
       <div class="order-actions">
-        <select id="campaign-select" class="campaign-select" aria-label="Campaign work order"></select>
+        <select id="campaign-select" class="campaign-select" aria-label="Campaign Work Order"></select>
         <button id="reference-button" class="button button-quiet">Operation reference</button>
         <button id="handbook-button" class="button button-quiet">Field handbook</button>
         <span id="target-pill" class="target-pill unknown"><i></i><span>CHECKING TARGET</span></span>
@@ -69,18 +69,18 @@
         <div class="canvas-head">
           <div>
             <div class="section-heading"><span>System canvas</span><span class="heading-rule"></span></div>
-            <p id="canvas-contract" class="panel-note">Drag to arrange components. Connect them in the inspector.</p>
+            <p id="canvas-contract" class="panel-note">Set responsibilities and connections in the inspector.</p>
           </div>
           <div class="canvas-actions">
             <div class="design-actions">
               <button id="save-button" class="button button-secondary">Save draft</button>
-              <button id="load-button" class="button button-quiet">Load saved</button>
+              <button id="load-button" class="button button-quiet">Load draft</button>
               <button id="reset-button" class="button button-quiet">Reset design</button>
             </div>
             <button id="arrange-canvas" class="button button-quiet" title="Arrange the diagram without changing the design">Arrange</button>
             <button id="undo-button" class="button button-quiet" title="Undo last edit" disabled>↶</button>
             <button id="redo-button" class="button button-quiet" title="Redo last edit" disabled>↷</button>
-            <button id="delete-component" class="button button-danger" disabled>DELETE SELECTED</button>
+            <button id="delete-component" class="button button-danger" disabled>Delete component</button>
           </div>
         </div>
         <div id="canvas" class="system-canvas" aria-label="Editable native system topology">
@@ -88,13 +88,13 @@
           <div id="canvas-nodes" class="canvas-nodes"></div>
           <div id="canvas-empty" class="canvas-empty hidden">ADD A THREAD TO BEGIN A SYSTEM DESIGN</div>
         </div>
-        <div class="canvas-legend"><span><i class="legend-line dependency"></i>START DEPENDENCY</span><span><i class="legend-line ipc"></i>QNX MESSAGE CHANNEL</span><span><i class="legend-line resource"></i>MUTEX ACCESS</span><span class="layout-note">POSITION DOES NOT CHANGE EXECUTION · CTRL+Z/Y UNDO/REDO · CTRL+S SAVE</span></div>
+        <div class="canvas-legend"><span><i class="legend-line dependency"></i>START DEPENDENCY</span><span><i class="legend-line ipc"></i>QNX MESSAGE CHANNEL</span><span><i class="legend-line resource"></i>MUTEX ACCESS</span><span class="layout-note">Ctrl+Z Undo · Ctrl+Y Redo · Ctrl+S Save draft</span></div>
       </section>
 
       <aside class="panel inspector-panel">
         <div class="section-heading"><span>Component inspector</span><span class="heading-rule"></span></div>
         <div id="inspector" class="inspector-content">
-          <div class="inspector-empty">SELECT A COMPONENT<br><small>or add one from the component bay</small></div>
+          <div class="inspector-empty">Select a component to edit it.<br><small>Or add one from the Component bay.</small></div>
         </div>
       </aside>
     </section>
@@ -104,7 +104,7 @@
         <div class="dock-contract">
           <div class="section-heading"><span>Native execution</span><span class="heading-rule"></span></div>
           <div id="contract-status" class="contract-status invalid"><span class="status-square red"></span><span>PLAN NOT VALIDATED</span></div>
-          <div id="validation-message" class="validation-message">Starting design loaded. Validate before native execution.</div>
+          <div id="validation-message" class="validation-message">Checking the starter design.</div>
         </div>
         <div class="execution-controls">
           <label for="case-select">Test case</label>
@@ -120,10 +120,10 @@
         </div>
       </div>
       <div class="execution-status">
-        <div id="job-stage" class="job-stage">IDLE / NO NATIVE JOB</div>
+        <div id="job-stage" class="job-stage">Ready to run</div>
         <details id="construction-records" class="construction-records">
-          <summary>Personal certified records</summary>
-          <div id="personal-records" class="personal-records">No native certification record.</div>
+          <summary>Personal records</summary>
+          <div id="personal-records" class="personal-records">Certify a design to start tracking records.</div>
         </details>
       </div>
     </section>
@@ -140,9 +140,9 @@
       </div>
       <div class="event-legend" aria-label="Native event marker legend"><span><i></i>WORK</span><span class="mutex"><i></i>RESOURCE</span><span class="ipc"><i></i>MESSAGE</span><span class="complete"><i></i>COMPLETE</span><span class="error"><i></i>ERROR</span></div>
       <div class="timeline-axis"><span>FIRST CAPTURED</span><span>RELATIVE MONOTONIC TIME →</span><span>LAST CAPTURED</span></div>
-      <div id="event-lanes" class="event-lanes"><div class="timeline-placeholder">Native events appear here after Run or Certify. No scheduler residency is inferred.</div></div>
+      <div id="event-lanes" class="event-lanes"><div class="timeline-placeholder">Run a case to record events.</div></div>
       <input id="event-scrubber" type="range" min="0" max="0" value="0" disabled aria-label="Scrub recorded native events">
-      <div id="event-detail" class="event-detail">Measured markers only. CPU residency, preemption intervals and kernel states are unknown.</div>
+      <div id="event-detail" class="event-detail">Select a marker to inspect its recorded time and operation.</div>
     </div>
   </dialog>
 
@@ -158,7 +158,7 @@
       <button id="show-full-result" class="text-button" disabled>Open execution record</button>
     </div>
     <footer class="evaluation-actions">
-      <p id="certify-description">Certify runs your current design through every required test case.</p>
+      <p id="certify-description">Certify this design by passing every required case.</p>
       <button id="certify-button" class="button button-certify" aria-describedby="certify-description" disabled>Certify all cases</button>
       <a id="evaluation-next-order" class="button button-secondary" href="/campaign" data-leave-workspace hidden>Return to Campaign</a>
       <a id="evaluation-ending" class="button button-certify" href="/completion" data-leave-workspace hidden>View campaign ending →</a>
@@ -169,17 +169,17 @@
   <dialog id="briefing-dialog" class="modal panel" data-work-order aria-labelledby="work-order-heading"></dialog>
 
   <dialog id="reference-dialog" class="modal panel">
-    <div class="modal-head"><div><div class="section-heading"><span>FIELD MANUAL / SUPPORTED NATIVE OPERATIONS</span></div><h2>Operation reference</h2></div><button class="button button-quiet close-modal">CLOSE</button></div>
+    <div class="modal-head"><div><div class="section-heading"><span>FIELD MANUAL / SUPPORTED NATIVE OPERATIONS</span></div><h2>Operation reference</h2></div><button class="button button-quiet close-modal">Close</button></div>
     <div id="reference-content" class="modal-body reference-grid"></div>
   </dialog>
 
   <dialog id="results-dialog" class="modal panel">
-    <div class="modal-head"><div><div class="section-heading"><span>NATIVE EVIDENCE / READ-ONLY RESULT</span></div><h2>Execution record</h2></div><button class="button button-quiet close-modal">CLOSE</button></div>
+    <div class="modal-head"><div><div class="section-heading"><span>NATIVE EVIDENCE / READ-ONLY RESULT</span></div><h2>Execution record</h2></div><button class="button button-quiet close-modal">Close</button></div>
     <pre id="full-result" class="full-result"></pre>
   </dialog>
 
   <dialog id="handbook-dialog" class="modal panel">
-    <div class="modal-head"><div><div class="section-heading"><span>AXIOM SYSTEMS / FIELD HANDBOOK</span></div><h2>Engineering mechanics</h2></div><button class="button button-quiet close-modal">CLOSE</button></div>
+    <div class="modal-head"><div><div class="section-heading"><span>AXIOM SYSTEMS / FIELD HANDBOOK</span></div><h2>Field handbook</h2></div><button class="button button-quiet close-modal">Close</button></div>
     <div id="handbook-content" class="modal-body reference-grid"></div>
   </dialog>
 

@@ -5,8 +5,8 @@
   "customer": "Wick Junction Transit",
   "initial_solution_id": "twin_dispatch_initial",
   "title": "Twin Dispatch",
-  "briefing": "Two dispatch desks now share a controller. During a busy shift, a headcount can be identical at both desks. Each desk still needs an acknowledged report from its own two deskside sensors.",
-  "engineering_context": "A channel may be shared. The controller must still be able to tell which desk sent each request, even when two packets contain the same number. The reports must use their own received values. The recorder shows each request, receipt, reply and completion.",
+  "briefing": "Both Wick Junction desks sometimes report the same headcount. Each dispatcher still has to know that their own two sensors were heard.",
+  "engineering_context": "A channel can carry both desks’ requests. Keep their identities separate when values match, and build each report from the messages acknowledged for that desk.",
   "objective_summary": "Keep both dispatch desks' acknowledged sensor reports separate on one controller.",
   "requirements": [
     "Publish east_first and east_second as the sums of east_a and east_b. Send and acknowledge both east reports through QNX IPC, then publish their sum as east_report from a receiving service.",

@@ -28,4 +28,4 @@ host. The source bundle contains original project files, schemas, a small allowl
 The MIT license covers the original software and documentation. The integrated music and effects are documented in [Asset licenses](../ASSET_LICENSES.md). QNX and VMware components
 are separately acquired under their applicable terms. Keep target configuration
 and keys in a private location, such as ignored `.local/` or an external path.
-[MIT License](../LICENSE) Â· [Third-party notices](../THIRD_PARTY_NOTICES.md)
+[MIT License](../LICENSE) · [Third-party notices](../THIRD_PARTY_NOTICES.md)

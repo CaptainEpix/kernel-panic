@@ -5,8 +5,8 @@
   "customer": "Port Halcyon",
   "initial_solution_id": "harbor_exchange_initial",
   "title": "Harbor Exchange",
-  "briefing": "The harbor opens a shared accounting log after a storm closure. Both gate tallies must be acknowledged at berthing, and the tug reservations must be counted with the berth total before the published load clears the watch.",
-  "engineering_context": "Berthing and the port log check different evidence. Berthing acknowledges each gate over QNX IPC. The port log verifies separate protected deposits for the berth total and tug reservations, then checks the published harbor load.",
+  "briefing": "Port Halcyon is reopening after a storm. The watch needs both gate tallies acknowledged and the tug reservations entered in the protected log before it will accept the harbor load.",
+  "engineering_context": "Berthing checks the QNX receipts and replies for the two gates. The port log checks that the berth total and tug reservations were deposited and used to calculate the final load.",
   "objective_summary": "Acknowledge both gate tallies, reconcile the protected log, and publish the harbor load.",
   "requirements": [
     "Publish the start of shift as shift_key before any of the three source reports.",

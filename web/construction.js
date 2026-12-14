@@ -19,19 +19,19 @@ const state = {
 const isActiveJob = job => !!job && ["queued", "running", "cancelling"].includes(job.state);
 
 const OPERATION_INFO = {
-  load_input: "Load one locked integer field from the selected customer input into a typed local value.",
-  sum_range: "Iteratively add every integer in the locked inclusive range. Cost grows with range length.",
-  arithmetic_series_sum: "Compute the same inclusive range total using the arithmetic-series formula.",
-  add_values: "Add two previously defined local integer values with signed 64-bit overflow checks.",
-  bounded_work: "Perform bounded CPU work. This consumes execution but does not produce a functional answer.",
-  ipc_send: "Send a local integer synchronously to a declared QNX channel client/server relationship.",
-  ipc_receive: "Receive the next synchronous request at the endpoint's declared server thread.",
-  ipc_reply: "Reply to the request most recently received by this server operation sequence.",
-  mutex_lock: "Acquire the named native pthread mutex. A missing or contended resource can block the worker.",
-  mutex_unlock: "Release the named native pthread mutex previously acquired by this thread.",
-  shared_add: "Add a defined local value to a protected shared integer slot while holding its mutex.",
-  shared_load: "Copy a protected shared integer slot into a new local value while holding its mutex.",
-  publish_output: "Publish one required customer output. The evaluator checks the observed value and count.",
+  load_input: "Read a field from the current test case and store it as a local value.",
+  sum_range: "Add the integers from start through end, including both. Bigger ranges take more work.",
+  arithmetic_series_sum: "Add the same range using the arithmetic-series formula.",
+  add_values: "Add two local values. The executor checks for signed 64-bit overflow.",
+  bounded_work: "Spend a bounded amount of processor time without producing an output value.",
+  ipc_send: "Send a local value to the selected QNX channel and wait for the reply.",
+  ipc_receive: "Receive the next request on this thread’s channel.",
+  ipc_reply: "Reply to the most recent request this thread received.",
+  mutex_lock: "Acquire the selected mutex. If another thread holds it, this thread waits.",
+  mutex_unlock: "Release the mutex this thread acquired.",
+  shared_add: "Add a local value to a shared slot while holding its mutex.",
+  shared_load: "Copy a shared slot into a local value while holding its mutex.",
+  publish_output: "Publish a named output. Evaluation checks its value and how often it was published.",
 };
 
 function node(tag, className, text) {
@@ -845,8 +845,8 @@ function renderInspector() {
   root.replaceChildren();
   $("delete-component").disabled = !object;
   if (!object) {
-    root.append(node("div", "inspector-empty", "SELECT A COMPONENT"));
-    root.lastChild.append(node("small", "", "or add one from the component bay"));
+    root.append(node("div", "inspector-empty", "Select a component to edit it."));
+    root.lastChild.append(node("small", "", "Or add one from the Component bay."));
     return;
   }
   if (state.selected.type === "worker") renderWorkerInspector(root, object, settingsOpen);
@@ -959,8 +959,8 @@ function renderBriefing() {
 
 function renderCertificationStatus() {
   const stamp = $("completion-stamp");
-  stamp.textContent = state.requiresRevalidation ? `RECERTIFY REV. ${state.assignment.contract_revision}`
-    : state.completed ? "NATIVE CERTIFIED" : "NOT CERTIFIED";
+  stamp.textContent = state.requiresRevalidation ? `Recertify · rev. ${state.assignment.contract_revision}`
+    : state.completed ? "Certified" : "Not certified";
   stamp.classList.toggle("complete", state.completed && !state.requiresRevalidation);
   stamp.title = state.requiresRevalidation
     ? "Your earlier certification keeps your campaign access. Certify again to meet the current Work Order." : "";
@@ -1034,19 +1034,18 @@ function renderCampaignNavigation() {
 function renderReference() {
   const roots = [$("reference-content"), $("handbook-content")].filter(Boolean);
   const entries = [
-    ["Threads and processes", "A process is a running program with its own address space. A thread is one sequence of work the operating system can schedule. The construction editor puts all your worker threads inside one QNX process. Special Delivery shows a client and server in separate processes."],
-    ["Scheduling priorities", "QNX schedules runnable threads according to their policy and priority. A base priority is configured; an observed effective priority can temporarily change through native inheritance. Priority numbers and measured event ordering are not a complete scheduler trace."],
-    ["Thread", "A pthread worker inside the single native executor process. Its priority and FIFO/RR policy are configured on QNX. It is not a separate process."],
-    ["Start dependency", "A native completion dependency. The dependent thread is released only after every named prerequisite has completed."],
-    ["QNX message channel", "A ChannelCreate endpoint with declared server/client thread roles. ipc_send is synchronous and must be matched by receive/reply operations."],
-    ["Mutex resource", "A pthread mutex. Shared-slot operations require the worker to hold the matching resource; priority inheritance is an actual mutex protocol setting."],
-    ["Synchronous IPC", "A QNX client blocks in MsgSend until the server receives and replies. The recorder shows send, receive, reply and completion markers; latency is measured on the native monotonic clock."],
+    ["Threads and processes", "A process has its own address space. A thread is a sequence of work QNX can schedule. Construction workers run in one process. Special Delivery uses separate client and server processes."],
+    ["Scheduling priorities", "QNX schedules runnable threads by policy and priority. Base priority is the configured value. Effective priority can differ temporarily: a mutex owner can inherit a waiter’s priority, and a server can take on a client’s priority while handling its message. A blocked thread waits whatever its priority. The recorder shows priority samples."],
+    ["Start dependency", "The dependent thread’s operations wait until every listed prerequisite thread finishes."],
+    ["QNX message channel", "A server thread receives requests on a channel. A client connects to it, sends a request, and waits for the reply."],
+    ["Mutex resource", "A thread must hold a shared slot’s mutex before reading or updating the slot. Priority inheritance can raise the current owner’s effective priority when another thread waits."],
+    ["Synchronous IPC", "A client calling MsgSend waits for the server’s reply. The recorder shows send, receive, reply, and client completion using the target’s monotonic clock."],
     ["Operations and local values", "An operation tells a worker what to do. Its operands name the information it reads or writes. A local value is a named number later operations in that same worker can use. The editor uses signed 64-bit integers."],
-    ["Trusted input", "Assignment-owned ranges are read-only to the player. The same saved system is composed against every trusted case during certification."],
+    ["Trusted input", "Each test case provides read-only input ranges. Certification runs the same design against every required case."],
     ["Functional and behavioral checks", "Publishing sends a named result to the evaluator. Functional checks compare the number and how often it was published. Behavioral checks use events to verify what happened before or around publication. A correct number can still miss a required behavior."],
     ["Complete input calculation", "Batch Ledger requires a native CPU_COMPLETE marker for each locked range before its ledger output is published. A correct total that skips even a zero-valued range is incomplete; the requirement does not mandate a worker count, mutex, or IPC channel."],
-    ["Event timeline", "Markers represent recorded application instrumentation with monotonic timestamps and worker/operation IDs. Marker gaps do not imply CPU idle time or preemption."],
-    ["Validate, run and certify", "Validation checks whether your design satisfies the rules for sending it to QNX. Run tests one case. Certify tests all the required cases and records a passing design. You can improve a certified design and certify it again to update a personal record."],
+    ["Event timeline", "Markers show when the application recorded an event. Gaps can include waiting, and do not identify CPU residency or exact preemption."],
+    ["Validate, run and certify", "Validation checks the design before it runs. Run case tests one set of inputs. Certify all cases tests the full Work Order. Personal records track eligible certified results."],
   ];
   if (state.assignment.assignment_id === "inspection_latch") {
     entries.unshift(["Protected snapshots", "A snapshot is a value saved for later readers. An operation that loads a locked slot can reuse the released reading. Start dependencies let readers wait until the writer is finished. Follow the deposit, the shared-load operation and the published book in the recorder."]);
@@ -1061,11 +1060,11 @@ function renderReference() {
     root.replaceChildren();
     for (const [title, description] of entries) {
       const card = node("article", "reference-card");
-      card.append(node("h3", "", title.toUpperCase()), node("p", "", description)); root.append(card);
+      card.append(node("h3", "", title), node("p", "", description)); root.append(card);
     }
     for (const op of state.assignment.allowed_operations) {
       const card = node("article", "reference-card");
-      card.append(node("h3", "", op.replaceAll("_", " ").toUpperCase()),
+      card.append(node("h3", "", op.replaceAll("_", " ")),
         node("p", "", OPERATION_INFO[op])); root.append(card);
     }
   }
@@ -1183,14 +1182,14 @@ async function loadWorkspace() {
       startPractice(savedPractice);
     }
     setTargetStatus(target);
-    if (!state.activeJob) $("job-stage").textContent = "IDLE / NO NATIVE JOB";
+    if (!state.activeJob) $("job-stage").textContent = "Ready to run";
     renderAll();
     WorkOrders.open({ automatic: true });
     await validateDesign();
     if (isActiveJob(state.activeJob) || sameOrder) pollJob(state.activeJob.job_id, isActiveJob(state.activeJob));
   } catch (error) {
-    $("validation-message").textContent = `WORKSTATION ERROR / ${error.message}`;
-    $("contract-status").lastElementChild.textContent = "ASSIGNMENT LOAD FAILED";
+    $("validation-message").textContent = `Workstation unavailable. ${error.message}`;
+    $("contract-status").lastElementChild.textContent = "WORK ORDER UNAVAILABLE";
   }
 }
 
@@ -1256,7 +1255,7 @@ async function saveDraft() {
     await persistDraft();
     showToast("Draft saved locally. Certification progress was not changed.");
     renderAll();
-  } catch (error) { showToast(`SAVE REJECTED / ${error.message}`); }
+  } catch (error) { showToast(`Draft not saved. ${error.message}`); }
 }
 
 async function persistDraft() {
@@ -1274,13 +1273,13 @@ async function persistDraft() {
 async function loadSaved() {
   try {
     const data = await request(`/api/v2/assignments/${encodeURIComponent(state.assignmentId)}`);
-    if (!data.saved) { showToast("No saved player draft exists yet."); return; }
+    if (!data.saved) { showToast("No saved draft yet."); return; }
     pushUndo();
     state.solution = data.solution; state.layout = data.layout; state.saved = true;
     state.designHash = data.design_hash; state.selected = null; state.validation = null;
     state.latestResult && (state.resultStale = true);
     markEdited("Saved design loaded into the editor; native results from other revisions are stale.");
-  } catch (error) { showToast(`LOAD FAILED / ${error.message}`); }
+  } catch (error) { showToast(`Draft not loaded. ${error.message}`); }
 }
 
 async function resetDesign() {
@@ -1292,13 +1291,13 @@ async function resetDesign() {
     state.saved = false; state.selected = null; state.validation = null;
     if (state.latestResult) state.resultStale = true;
     markEdited("Reset to the trusted starter design. Local campaign progress remains intact.");
-  } catch (error) { showToast(`RESET FAILED / ${error.message}`); }
+  } catch (error) { showToast(`Reset failed. ${error.message}`); }
 }
 
 async function startNative(mode) {
   if (state.practice && mode !== "run") return;
-  if (!state.available) { showToast("This work order is locked until prior assignments are certified."); return; }
-  if (!state.validation?.executable) { showToast("Design is incomplete or invalid; native execution is blocked."); return; }
+  if (!state.available) { showToast("Certify the preceding Work Orders to open this one."); return; }
+  if (!state.validation?.executable) { showToast("Fix the design checks before running on QNX."); return; }
   if (state.jobStarting || isActiveJob(state.activeJob)) return;
   state.jobStarting = true;
   updateControls();
@@ -1329,7 +1328,7 @@ async function startNative(mode) {
     state.jobStarting = false;
     updateControls();
     $("job-stage").textContent = `Run did not start · ${error.message}`;
-    showToast(`${mode.toUpperCase()} NOT STARTED / ${error.message}`);
+    showToast(`${mode === "certify" ? "Certification" : "Run"} did not start. ${error.message}`);
     return;
   }
   state.jobStarting = false;
@@ -1343,7 +1342,7 @@ async function cancelNative() {
     $("job-stage").textContent = "CANCELLING / WAITING FOR RUN-SCOPED CLEANUP";
     state.playback.setProcessing("Cancelling and verifying cleanup");
     updateControls();
-  } catch (error) { showToast(`CANCEL REQUEST / ${error.message}`); }
+  } catch (error) { showToast(`Cancel request failed. ${error.message}`); }
 }
 
 async function pollJob(jobId, present = true) {
@@ -1503,9 +1502,9 @@ function renderResult(result, stale = false) {
   const mode = result.practice && overall === "PASS" ? "Practice passed · Published the trusted input value"
     : result.practice && overall === "FAIL" ? "Practice needs another try · Match the published value to the trusted input"
     : Playback.outcome(result);
-  const heading = result.certified === true ? "Certified design" : mode;
+  const heading = result.certified === true ? "Certified" : mode;
   const detail = stale ? "Earlier design revision" : result.practice ? "Training exercise · No campaign credit"
-    : result.certified === true ? "Customer contract accepted" : overall === "PASS" ? "Provisional · Certify to complete this order" : "";
+    : result.certified === true ? "Work Order complete" : overall === "PASS" ? "Provisional result · Certify all cases to complete this order" : "";
   Playback.presentOutcome(summary, heading, detail);
   const results = flattenCaseResults(result);
   const caseSelect = $("result-case-select"); caseSelect.replaceChildren();
@@ -1561,7 +1560,7 @@ function selectReviewCase(result) {
   const nativeReady = Playback.ready(trial);
   const meta = node("div", "case-meta", nativeReady
     ? `QNX ${trial.target_identity.release} · ${trial.native_events.length} events in this capture`
-    : "Complete native evidence unavailable");
+    : "No complete QNX recording");
   if (trials.length > 1) meta.append(node("span", "",
     `Showing trial ${trial.trial} · ${result.counts.PASS} of ${trials.length} trials passed`));
   root.append(meta);
@@ -1570,12 +1569,12 @@ function selectReviewCase(result) {
     const row = node("div", "objective-row");
     const status = observed ? objective.passed ? "Pass" : "Fail" : "No evidence";
     const message = observed ? objectiveText(objective) : "No complete capture for this check.";
-    row.append(node("span", observed ? status.toLowerCase() : "inconclusive", status), node("span", "", message));
+    row.append(node("span", observed ? status.toLowerCase() : "inconclusive", status), node("span", "objective-message", message));
     root.append(row);
   }
   for (const reason of trial.incomplete_reasons || []) root.append(node("p", "evaluation-diagnostic", reason));
   if (trial.cleanup_verified === false) {
-    root.append(node("p", "evaluation-diagnostic", "Cleanup was not verified. Further native jobs remain locked."));
+    root.append(node("p", "evaluation-diagnostic", "Target cleanup is unverified. Recover this run before retrying."));
   }
   const diagnostics = node("details", "technical-checks");
   diagnostics.append(node("summary", "", "Plan limits and measurements"));
@@ -1596,12 +1595,15 @@ function objectiveText(objective) {
   if (objective.type === "functional_outputs") {
     const observed = objective.observed_text || Object.fromEntries(
       Object.entries(objective.observed || {}).map(([id, values]) => [id, values.map(String)]));
-    const incorrect = Object.entries(observed)
-      .filter(([id, values]) => values.length !== 1 || values[0] !==
-        (objective.expected_text?.[id] ?? String(objective.expected?.[id])))
-      .map(([id, values]) => `${id.replaceAll("_", " ")} ${values.length ? "(published " + values.join(", ") + ")" : "(missing)"}`);
-    return objective.passed ? "Each required customer output was published once with the correct value."
-      : `Publish one correct value for each required output. Check ${incorrect.join(", ") || "the published values"}.`;
+    if (objective.passed) return "Every required output was published once with the correct value.";
+    const expected = objective.expected_text || Object.fromEntries(
+      Object.entries(objective.expected || {}).map(([id, value]) => [id, String(value)]));
+    return Object.entries(expected).flatMap(([id, value]) => {
+      const values = observed[id] || [];
+      if (values.length === 1 && values[0] === value) return [];
+      return [`${id}: Expected one value of ${value}. ${values.length
+        ? `Published ${values.join(", ")}.` : "Nothing was published."}`];
+    }).join("\n") || "Compare the required outputs with the values in the Event recorder.";
   }
   if (objective.type === "completion_order") return `Completion order ${objective.observed?.join(" → ") || "not captured"} / required ${objective.required?.join(" → ")}`;
   if (objective.type === "output_order") {
@@ -1834,7 +1836,7 @@ function updateCampaignActions(result, stale = false) {
 async function leaveWorkspace(url) {
   if (state.leaving) return false;
   if (state.jobStarting || isActiveJob(state.activeJob)) {
-    showToast("Wait for the native job to finish or cancel it before leaving.");
+    showToast("Wait for the QNX run to finish, or cancel it, before leaving.");
     return false;
   }
   state.leaving = true;
@@ -1896,7 +1898,7 @@ function bindEvents() {
       await validateDesign();
       renderAll();
       showToast(`Restored certified record for ${RECORD_LABELS[record.metric] || record.metric}. Save it as a new draft to keep it.`);
-    } catch (error) { showToast(`RECORD RESTORE FAILED / ${error.message}`); }
+    } catch (error) { showToast(`Record not restored. ${error.message}`); }
   });
   document.addEventListener("keydown", event => {
     if (!event.ctrlKey || event.altKey || event.target.closest("input, select, textarea, [contenteditable='true']")) return;

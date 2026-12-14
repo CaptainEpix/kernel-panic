@@ -11,108 +11,108 @@ const Training = (() => {
     ({ title, instruction, expect, show: show.split(" "), focus, button, explanation });
   const exercise = (instruction, focus = "#run-button") =>
     step("Your turn", instruction, "passed", "inspector run result timeline", focus);
-  const certify = step("Make it official", "A test case gives your design a different workload or set of inputs. Choose Certify to test this same design against every required case on QNX.",
+  const certify = step("Certify your design", "Run case tests one workload. Certify all cases tests this design against the full Work Order on QNX.",
     "certified", "inspector run result timeline certify", "#certify-button", null,
-    "Validation checks whether QNX can run this design under the work order’s limits. The native case results check what the design actually did. After certification you can improve the design and certify a new revision.");
+    "Validation checks the configuration and limits before a run. Evaluation checks the recorded behavior. You can revise and certify a design again.");
   const next = (title, destination, label) =>
-    { return { ...step(title, "The customer accepted this order. Open the next work order when you are ready.",
+    { return { ...step(title, "This Work Order is certified. The next one is open.",
       "next", "inspector run result timeline certify campaign"), destination, button: label }; };
 
   const lessons = {
     [first]: [
-      step("Meet a worker", "Each box is a worker with one responsibility. These workers are threads, separate sequences of instructions that QNX can schedule. Select Safety Check in the schematic.",
+      step("Meet a worker", "Select Safety Check. Each worker here is a thread, a sequence of instructions QNX can schedule.",
         "worker:safety", "", '[data-worker="safety"]'),
-      step("Try the starter", "The inspector shows the selected worker’s settings. Leave them as they are for now. Press Run Case to send one test to the QNX machine.",
+      step("Run the starter", "Choose Run case with the current settings. You’ll see what the original design does on QNX.",
         "native", "inspector run", "#run-button"),
-      step("Watch who finishes first", "The workers become ready together and share one processor. Watch who finishes first, then continue playback to compare that order with the customer’s requirement.",
+      step("Watch who finishes first", "The workers become ready together on one processor. Watch who finishes first, then check the result.",
         "continue", "inspector run result", "#result-summary", "I’ve read the result",
-        "Concurrent work can overlap in time even on one processor. QNX chooses which ready thread gets processor time. The graph joins recorded application events, so a bar can include time spent waiting for the processor."),
-      step("Find where a worker finished", "Select the highlighted end marker on the Quality Log lane to revisit that point in the capture.",
+        "On one processor, QNX chooses among ready threads. A graph bar spans recorded application events and can include time spent waiting."),
+      step("Find the finish marker", "Select the highlighted finish marker on Quality Log’s lane.",
         "event:CPU_COMPLETE:quality_log", "run result timeline", ".timeline-panel"),
-      step("Try a priority change", "Scheduling is how QNX decides which ready thread runs. In this fixed scheduling policy, higher priority takes precedence. Select Production Update and change its priority from 30 to 45. Leave Safety Check as it is for this experiment.",
+      step("Change one priority", "Select Production Update and set its priority to 45. Leave Safety Check as it is.",
         "parameter:production_priority:45", "inspector run result", '[data-worker="production"], [data-parameter="production_priority"]'),
-      step("Run the experiment", "Run the same case again with Production Update at priority 45. Compare which worker finishes first with the earlier run.",
+      step("Run the same case", "Run the case again. Watch for a different finish order.",
         "changed-run", "inspector run result", "#run-button"),
-      step("Compare the two runs", "Compare the finish order below the graph with the previous capture. Look for the worker whose bar now ends first.",
+      step("Compare the two runs", "Which worker finished first this time? Compare the order with the earlier run.",
         "continue", "inspector run result timeline", "#result-summary", "Try the customer exercise"),
-      exercise("Try your own settings so Safety Check finishes before both other workers. Run a case and use the customer checks to see what still needs work."),
+      exercise("Get Safety Check to finish before both other workers. Run a case to check your design."),
       certify,
       next("First Shift accepted", critical, "Open Critical Section"),
     ],
     [critical]: [
-      step("Meet a shared resource", "Both the controller and maintenance need the same calibration resource. A mutex gives one worker ownership at a time, like a single key. Select Maintenance, which takes the key first.",
+      step("Meet the mutex", "Select Maintenance. It locks the calibration resource before Controller can use it. A mutex gives only one thread ownership at a time.",
         "worker:maintenance", "", '[data-worker="maintenance"]'),
-      step("Watch the handoff", "Run the starter. When two workers need the same mutex, the second makes an attempt and waits for its turn. The striped bar connects the recorded attempt and acquisition.",
+      step("Watch the handoff", "Run the starter. The striped bar spans the recorded lock attempt and acquisition.",
         "native", "inspector run", "#run-button"),
-      step("Find the key changing hands", "Select the highlighted lock marker on the Maintenance lane. That is when Maintenance recorded taking the key.",
+      step("Find who took the lock", "Select the highlighted lock marker to see when Maintenance acquired the mutex.",
         "event:MUTEX_ACQUIRED:maintenance", "inspector run result timeline", ".timeline-panel"),
-      step("Why urgent work can wait", "The urgent controller depends on a less urgent lock owner. That is priority inversion. Compare Maintenance’s sampled priority with its configured base as playback continues.",
+      step("Why urgent work can wait", "Controller depends on a thread with lower base priority. That’s priority inversion. Compare Maintenance’s priority sample with its base priority.",
         "continue", "inspector run result timeline", "#result-summary", "Try the customer exercise",
-        "With mutex priority inheritance enabled, QNX can temporarily raise the owner’s effective priority while the urgent worker waits. It helps the owner finish and release the lock. The graph shows individual samples."),
-      exercise("Adjust the setup so the Controller gets the key before Diagnostics finishes. Keep the required base-priority order and use Run to test your choices."),
+        "An inheriting mutex lets QNX temporarily raise the lock owner’s effective priority. Controller still waits for the lock to be released."),
+      exercise("Get Controller through the mutex before Diagnostics finishes. Keep the required base-priority order."),
       certify,
       next("Critical Section accepted", delivery, "Open Special Delivery"),
     ],
     [delivery]: [
-      step("Meet the message sender", "The dispatch client asks a service in another process to do work. The client waits for the reply before proceeding. Select Dispatch Client.",
+      step("Meet the client", "Select Dispatch Client. It sends a request to Service in another process and waits for a reply.",
         "worker:dispatch_client", "", '[data-worker="dispatch_client"]', null,
-        "A process is a running program with its own address space. A process can contain more than one thread. QNX messages let threads exchange information across a process boundary."),
-      step("Follow a live request", "Run the starter to capture the message and reply between the two processes.",
+        "A process has its own address space and can contain several threads. QNX messages can cross that address-space boundary."),
+      step("Run the starter", "Run the case to see the request and reply.",
         "native", "inspector run", "#run-button"),
-      step("Find the request", "A request carries information to the service. Follow the blue arrow and select the receipt marker to see where the service took the request.",
+      step("Find the request", "Follow the blue arrow to Service and select the receive marker.",
         "event:MESSAGE_RECEIVED:service", "inspector run result timeline", ".timeline-panel"),
-      step("Find the reply", "A synchronous exchange holds up the sending thread until the service replies. Follow the reply arrow and select the highlighted marker on Service’s lane.",
+      step("Find the reply", "Select Service’s reply marker. The client can proceed once it receives the reply.",
         "event:MESSAGE_REPLY:service", "inspector run result timeline", ".timeline-panel"),
-      step("Urgency can travel with a request", "Select the highlighted priority sample on Service’s lane. QNX can let a service handle a synchronous request at the client’s urgency. The base priority stays within the customer’s limit.",
+      step("A request can carry priority", "Inspect the priority sample on Service’s lane. QNX can raise the receiving thread’s effective priority to the client’s priority.",
         "continue", "inspector run result timeline", "#result-summary", "Try the customer exercise"),
-      exercise("Make the Service deliver a valid reply before Background finishes. Test your choice without exceeding the Service’s base-priority limit."),
+      exercise("Get a valid reply back before Background finishes. Keep Service within its base-priority limit."),
       certify,
       next("Commissioning complete", ledger, "Open construction training"),
     ],
     [ledger]: [
-      step("Build your first worker", "You tuned existing systems in commissioning. In Batch Ledger you design what the controller does and how to divide the work. Start with a small practice draft to follow one number from input to output.",
+      step("Build your first worker", "In commissioning you tuned existing systems. Here you decide what each thread does. Start with a draft that reads and reports one number.",
         "practice", "canvas", "#canvas", "Start practice draft",
-        "Your customer design stays separate. A thread gives you a place to assign a responsibility. One thread can do several operations. Add threads when their ability to do independently scheduled work helps your design."),
-      step("Add a thread", "A thread is a sequence of work QNX can schedule independently. Create one in the Component Bay. Its job in this practice is to read a number and report it.",
+        "The practice draft is separate from your customer design. A single thread can do several operations. Add a thread when you need another independently scheduled sequence."),
+      step("Add a thread", "Create a worker thread in the Component bay. This thread will read and report a number.",
         "add-worker", "canvas palette", "#add-worker", null,
-        "All workers in this construction editor are native QNX threads in one process. The editor gives each thread an ordered list of supported operations."),
-      step("Select the new worker", "Select your new worker to see its responsibilities. The inspector is where you assign the steps it will perform.",
+        "Construction workers are QNX threads in one process. Each thread runs its operations in the order you specify."),
+      step("Select your worker", "Select the new thread. You’ll give it work in the inspector.",
         "select-practice-worker", "canvas palette editor", "[data-practice-worker]"),
-      step("Give the worker one operation", "An operation is one action the worker performs. Choose Load Input and click Add so the thread can get information from the test case.",
+      step("Add an operation", "Choose Load Input and click Add. An operation is one action the thread performs.",
         "add-load", "canvas editor", ".add-operation"),
-      step("Read a trusted input", "The test case supplies Range Low. Open Load Input’s operands and switch from Start to End. The operation stores that number in a named local value for this worker to use later.",
+      step("Read an input", "Open Load Input’s operands. Switch Range Low from Start to End. The thread keeps that number as a local value.",
         "configure-input", "canvas editor", ".operation-list", null,
-        "Operands specify what an operation reads or writes. A local value belongs to this worker. Another worker can receive information through an explicit message or shared resource when the design calls for it."),
-      step("Publish the value", "A number kept inside a worker is still private to its operation list. Add Publish Output and open its operands. Publishing delivers that local value under the output name ledger_total so the test can check it.",
+        "Operands tell an operation what to read or write. Other threads can receive a local value through a message or an explicit shared-storage operation."),
+      step("Publish the value", "Add Publish Output and open its operands. This operation sends the number out as ledger_total, where the test can check it.",
         "inspect-publish", "canvas editor", ".operation-list"),
-      step("Find the shared resource", "Select Practice Lock on the canvas. It is a mutex, like the key in Critical Section. Workers reference a mutex by selecting it in a lock operation’s operands.",
+      step("Find the mutex", "Select Practice Lock. A lock operation uses this mutex when you select it as an operand.",
         "select-resource", "canvas editor", '[data-id="practice_lock"]'),
-      step("Reference the mutex", "Select your worker again. Add Mutex Lock and then Mutex Unlock. Both operations should reference Practice Lock. The two operations take and return the same key.",
+      step("Take and release the lock", "Select your thread. Add Mutex Lock, then Mutex Unlock. Choose Practice Lock in both operations.",
         "use-resource", "canvas editor", "[data-practice-worker], .add-operation"),
-      step("Put the workers in order", "Your worker starts after Setup Worker finishes. Under ‘Wait for these threads to finish’, select Setup Worker. QNX enforces that order when the plan runs.",
+      step("Wait for setup", "Under “Wait for these threads to finish”, select Setup Worker. Your thread’s operations will wait for it to finish.",
         "dependency", "canvas editor", ".dependency-list", null,
-        "A start dependency holds a worker’s operations until a prerequisite finishes. Repositioning a box only changes the drawing. When you run, look for Setup Worker finishing and the next worker’s dependency check on the graph."),
-      step("Run the practice draft", "The validated plan can be sent to QNX. Press Run Case to see whether the worker reads and publishes the correct number for this practice case.",
+        "The dependency changes when work can start. Moving a box on the diagram changes its position. Compare the finish and dependency markers after the run."),
+      step("Run the practice draft", "Choose Run case. Check that the thread reads and publishes the expected number.",
         "native", "canvas editor run", "#run-button"),
-      step("Find the published value", "Select the highlighted output marker on your worker’s lane. The graph shows the number QNX recorded at publication. Matching the expected number is the functional check for this practice case.",
+      step("Find the output", "Select the highlighted output marker. Compare the published number with what the case expected.",
         "event:FUNCTIONAL_OUTPUT", "canvas editor run result timeline", ".timeline-side", null,
-        "The inspector identifies the operation that published the number. Playback displays recorded values and events. A private intermediate value appears only if the native executor recorded it."),
-      step("Return to the customer design", "The customer order checks both what you publish and what happens before publication. Return to your design, then open Work Order for the full contract.",
+        "The inspector highlights the publish operation. Intermediate values appear in playback when the executor records them."),
+      step("Return to the customer design", "Return to your design and open the Work Order. The customer checks the total and what happened before you published it.",
         "leave-practice", "canvas editor run result timeline", "#briefing-button", "Return to my design",
-        "Functional requirements check the delivered numbers. Behavioral requirements check how the observed work happened, such as completing both calculations before reporting the total."),
-      { ...exercise("Choose how to calculate both customer ranges and publish the required total. Run a case, then use its customer checks to see what still needs work."),
+        "Functional checks look at what you deliver. Behavioral checks look at how the system gets there, such as finishing both calculations before it reports the total."),
+      { ...exercise("Calculate both lot ranges and publish one total. Run a case to check it."),
         show: ["canvas", "palette", "editor", "run", "result", "timeline", "design"] },
       { ...certify, show: ["canvas", "palette", "editor", "run", "result", "timeline", "certify", "design"] },
       { ...next("Batch Ledger accepted", "shared_actuator", "Open Shared Actuator"),
         show: ["canvas", "palette", "editor", "run", "result", "timeline", "certify", "campaign", "design"],
-        instruction: "Certification stores measurements for designs that pass. Personal Records lets you revisit a certified design. The next order asks you to coordinate access to shared state." },
+        instruction: "Open Personal records to revisit a certified design and its measurements. Shared Actuator is your first job coordinating two contributions." },
     ],
     shared_actuator: [
-      step("Shared state in the construction editor", "Two contributions can reach the controller close together. A shared value needs clear ownership when it is read or updated. Use the Work Order to see what evidence the customer accepts, and the Field Handbook for mutexes and shared slots.", "continue",
+      step("Coordinate shared work", "Two contributions can arrive close together. Check the Work Order for what the customer accepts. The Field handbook explains mutexes and shared slots.", "continue",
         "canvas palette editor run result timeline certify campaign design", "#handbook-button", "Open the workbench"),
     ],
     telemetry_router: [
-      step("Follow a route through the system", "A channel is where QNX delivers client requests to a service. After a run, follow send, receipt, reply and client completion. Those events let you check how each source reached the reported total.", "continue",
+      step("Follow a message", "A QNX channel receives client requests. After a run, follow each send, receipt, reply, and client completion.", "continue",
         "canvas palette editor run result timeline certify campaign design", "#handbook-button", "Open the workbench"),
     ],
   };
@@ -271,7 +271,7 @@ const Training = (() => {
       const target = findTarget();
       if (!card.hidden) {
         const prepare = stage.expect.startsWith("event:") && {
-          "run-button": "Press Run Case to make a new capture.",
+          "run-button": "Choose Run case to record a new run.",
         }[target?.id];
         const copy = prepare
           ? prepare + " Then " + stage.instruction.charAt(0).toLowerCase() + stage.instruction.slice(1)
@@ -369,10 +369,10 @@ const Training = (() => {
       <section id="training-welcome" class="training-welcome" aria-labelledby="welcome-title" hidden>
         <div class="welcome-copy">
         <p class="training-kicker">Axiom Systems · Field Engineering</p>
-        <h1 id="welcome-title">Welcome to commissioning</h1>
-        <p>You’re a new field engineer at Axiom Systems. We build controllers for factories, medical dispatch and other systems where the order of events matters.</p>
-        <p>Your job is to adjust and test designs on a real QNX machine. Commissioning gives you a safe place to learn the workstation before you build systems for customers.</p>
-        <p><strong>Start with First Shift.</strong> You’ll meet one worker, run one test and read what happened.</p>
+        <h1 id="welcome-title">Welcome to Axiom Systems</h1>
+        <p>You’re Axiom’s new field engineer. We build controllers for customers who care what happens first.</p>
+        <p>Tune existing designs on a real QNX target. Once you’ve learned the workstation, you’ll build controllers of your own.</p>
+        <p><strong>First job</strong> Get Northline’s safety check to finish first.</p>
         <div class="training-actions">
           <button id="begin-training" class="training-primary" type="button">Begin training <span aria-hidden="true">→</span></button>
           <button id="welcome-skip" class="training-link" type="button">Open workstation without guidance</button>

@@ -4,7 +4,7 @@
 
 A robot controller needs to read calibration data before issuing its next command. A maintenance thread holds the mutex that protects the data. A third thread is running unrelated diagnostics. The controller has the highest priority. Which thread actually determines when it can proceed?
 
-**Allow 20–30 minutes** after target setup. You'll run both versions of the same three-thread workload on QNX, read the event stream, change the workload yourself, and explain the difference. The terminal lab stands on its own. The graphical walkthrough and IPC experiment are optional.
+**Allow 20–30 minutes** after target setup. Run the same workload with priority inheritance off and on. Compare the event times to see how long the controller waited in each run, then change the workload and test your prediction. The terminal lab stands on its own. The graphical walkthrough and IPC experiment are optional.
 
 ## Before you start
 

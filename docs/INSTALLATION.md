@@ -1,6 +1,6 @@
 # Install KERNEL PANIC
 
-Choose one path. **A** is the fastest way to see a genuine QNX run. **B** connects a target you already use. **C** walks through vendor installation on Windows before returning to B.
+Choose **A** to replay a recorded run. To run your own designs, start at **B** if your target is ready. For a new Windows setup, complete **C** first, then return to **B**.
 
 | Path | You need |
 | --- | --- |

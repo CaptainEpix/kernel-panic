@@ -3,8 +3,8 @@
   "puzzle_id": "assignment_03_special_delivery",
   "campaign_order": 3,
   "title": "Special Delivery",
-  "briefing": "Morrow Medical's time-sensitive dispatch client sends a synchronous request to a separate service process. The service is shared with less urgent background activity and must keep a constrained base priority. Make sure a valid reply reaches the client before competing background work completes.",
-  "educational_context": "QNX synchronous message passing can lend the sender's priority to a server blocked in MsgReceive. ChannelCreate's fixed-priority behavior changes that interaction; message inheritance must be observed directly and is not interchangeable with mutex inheritance.",
+  "briefing": "Morrow’s dispatch desk needs a reply before routine background work finishes. The service runs in a separate QNX process and must keep its base priority within the customer’s limit.",
+  "educational_context": "A thread calling MsgSend waits for a reply. On an ordinary channel, the QNX receiver can take on the sender’s priority. A fixed-priority channel disables that behavior.",
   "initial_system_configuration": {
     "schema_version": 1,
     "workload_id": "special-delivery",
@@ -53,5 +53,5 @@
   ],
   "certification_trials": 1,
   "tutorial_text": "The service's base priority cannot reach the client's range. Try the ordinary message-driven channel and compare the server's post-receive priority and CPU_COMPLETE event with the fixed-priority control. The client must also print and complete with the expected reply.",
-  "technical_explanation": "The QNX client and server are separate native processes, and MsgSend remains synchronous until MsgReply. The service base priority is deliberately lower than both the background worker and client, so its successful ordering requires the message interaction to affect execution. The evaluator checks the server's observed priority, service/background ordering, reply event, client completion, and the actual native IPC_RESULT output. A selected ChannelCreate mode by itself cannot complete the assignment."
+  "technical_explanation": "Follow the service’s priority sample after receipt, then the reply and client completion. Certification checks the actual reply and the order in which the work finished."
 }

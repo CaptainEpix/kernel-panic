@@ -5,8 +5,8 @@
   "customer": "Redwood Waterworks",
   "initial_solution_id": "telemetry_router_initial",
   "title": "Telemetry Router",
-  "briefing": "Redwood Waterworks needs a reporting service to combine three independent sensor batches before issuing a plant status total. A previous controller repeated one source and omitted another during a shift change. The service must account for each named source and return an acknowledgement to its sender.",
-  "engineering_context": "Three source threads publish locked sensor ranges. Native synchronous QNX messages provide evidence of which reporting thread received and acknowledged each value. The design may use one service or an intermediate reporting tier; the customer specifies information flow and output, not a prescribed endpoint count or graph.",
+  "briefing": "At shift change, Redwood’s old controller counted one sensor twice and skipped another. Operations needs one total from three named sources and an acknowledgement back to each sender.",
+  "engineering_context": "Follow each source value through receipt and reply before checking the plant total. A single service or an intermediate reporting tier can satisfy the order.",
   "requirements": [
     "Publish each of the three named sensor totals exactly once with its trusted value.",
     "Deliver every source value through native QNX synchronous IPC to a reporting service that receives and replies to the request.",

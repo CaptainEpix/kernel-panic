@@ -5,8 +5,8 @@
   "customer": "Redwood Flood Bureau",
   "initial_solution_id": "relay_station_initial",
   "title": "Relay Station",
-  "briefing": "The district report now includes a canal station. The existing upland radio office must still acknowledge both hillside stations and file its own report before the district considers their contribution.",
-  "engineering_context": "The customer audits the upland and district message exchanges separately. A service can be a receiving server for one channel and a client of another.",
+  "briefing": "The flood bureau added a canal station to the district report. The upland office still needs its own acknowledged hillside report before the district can use it.",
+  "engineering_context": "The bureau checks the upland and district exchanges separately. A thread can receive requests on one channel and send a request to another service.",
   "objective_summary": "Relay the upland report and canal tally into an acknowledged district total.",
   "requirements": [
     "Publish north_tally and south_tally as the sum of each ridge range. Before publishing their sum as upland_report, receive and acknowledge both tallies through QNX IPC.",

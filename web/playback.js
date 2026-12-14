@@ -37,12 +37,12 @@ const Playback = (() => {
     ["PASS", "FAIL"].includes(result.overall_result);
 
   function outcome(result) {
-    if (result.cancelled) return "Run cancelled · No engineering verdict";
-    if (result.overall_result === "INFRASTRUCTURE_ERROR") return "Native infrastructure failure · No engineering verdict";
-    if (result.overall_result === "INCONCLUSIVE") return "Native execution inconclusive · No engineering verdict";
+    if (result.cancelled) return "Run cancelled";
+    if (result.overall_result === "INFRASTRUCTURE_ERROR") return "QNX run could not complete";
+    if (result.overall_result === "INCONCLUSIVE") return "Incomplete execution evidence";
     if (result.overall_result === "PASS") return result.mode === "certify" || result.evaluation_scope === "ALL_CASES"
-      ? "All required cases passed" : "This case meets the requirements";
-    return "Customer requirements unmet";
+      ? "All required cases passed" : "Case passed";
+    return "Requirements unmet";
   }
 
   function presentOutcome(root, heading, detail) {
@@ -115,7 +115,7 @@ const Playback = (() => {
       </div>
       <div class="graph-panel" aria-label="Animated native execution graph">
         <div class="graph-header"><span id="capture-state">Paused</span><strong id="graph-clock"></strong>
-          <span>Spaced for playback · exact timestamps in Event Recorder</span></div>
+          <span>Spaced for playback · exact timestamps in Event recorder</span></div>
         <div class="graph-viewport"></div>
         <p class="capture-empty">Run a case to see its recorded execution.</p>
         <div class="graph-controls">
@@ -137,7 +137,7 @@ const Playback = (() => {
       </div>
       <div id="capture-output" class="capture-output" hidden></div>
       <div class="capture-foot"><span id="capture-source"></span>
-        <span>Bars connect application markers · CPU residency is unknown</span></div>
+        <span>Bars span recorded application events and can include waiting</span></div>
       <div class="capture-processing" hidden>
         <div class="capture-processing-card" role="status">
           <strong>Processing…</strong>

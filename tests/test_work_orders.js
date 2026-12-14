@@ -15,7 +15,7 @@ function assignments(folder) {
 for (const puzzle of assignments("puzzles")) {
   test(`${puzzle.title} briefing uses its trusted briefing, criteria, constraints and cases`, () => {
     const order = WorkOrders.commissioning(puzzle);
-    assert.ok(order.customer && puzzle.briefing.startsWith(order.customer));
+    assert.ok(order.customer);
     assert.equal(order.briefing, puzzle.briefing);
     assert.deepEqual(order.requirements, puzzle.mandatory_objectives.map(item => item.description));
     assert.deepEqual(order.constraints, [...new Set(puzzle.engineering_constraints.map(item => item.description))]);
@@ -38,7 +38,8 @@ for (const assignment of assignments("puzzles_v2")) {
       assert.ok(order.requirements.includes("Complete the calculations for range low and range high before publishing ledger_total."));
     }
     if (assignment.campaign_order >= 7) {
-      assert.equal(order.role, assignment.engineering_context);
+      assert.equal(order.role, undefined);
+      assert.deepEqual(order.notes, [assignment.engineering_context]);
       assert.ok(assignment.objective_summary.length <= 160);
     }
   });

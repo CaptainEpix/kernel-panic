@@ -1,5 +1,11 @@
 # Changelog
 
+## Final editorial review
+
+- Rewrote all fourteen Work Order briefs, both training sequences, operation and handbook text, evaluation and status messages, qualification, the ending and the public guides. Requirements, cases, budgets and contract revisions are unchanged.
+- Failed output checks now state the expected and published values. Repeated diagnostics are hidden. Infrastructure and cancellation states no longer read as design failures.
+- Unified labels and terminology (Work Order, draft, Run case, Certify all cases, Event recorder). Fixed mojibake in the frontend contract and licensing guide. See [the editorial report](docs/PHASE_FINAL_EDITORIAL_REPORT.md).
+
 ## Judge deployment candidate
 
 - Corrected Windows paths in the setup guide and evaluator quick start. Documented the approved ElevenLabs asset provenance.

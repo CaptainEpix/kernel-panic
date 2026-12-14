@@ -5,8 +5,8 @@
   "customer": "Meridian Cold Storage",
   "initial_solution_id": "shared_actuator_initial",
   "title": "Shared Actuator",
-  "briefing": "Meridian Cold Storage has two command sources that contribute approved position changes to one loading-bay actuator. The current controller can publish a partial state when commands arrive together. Every accepted contribution must be accounted for before the final actuator state is reported.",
-  "engineering_context": "The QNX controller receives two independent command streams. The customer accepts either safe shared-state ownership or a request/reply service that serializes both commands. The work order does not mandate a mutex or channel; native output records and observed protection or acknowledgements establish the accepted path.",
+  "briefing": "Two command sources move the same loading-bay actuator. Meridian has seen the controller report the first contribution as the final position. The bay crew needs a reading it can use after both commands are accounted for.",
+  "engineering_context": "The customer accepts a protected shared-state update or a native request and reply for each command. The run must show how the design safely accounts for both contributions.",
   "requirements": [
     "Publish each command contribution exactly once with its trusted value.",
     "Publish one final actuator_state equal to the sum of both accepted contributions.",

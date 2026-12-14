@@ -186,7 +186,7 @@ dialog[data-work-order]::backdrop { background: #090b0be8; }
 .order-brief-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 17px 23px; }
 .order-brief-body > section { min-width: 0; }
 .order-brief-body h3 { margin: 0 0 5px; color: var(--text); font: 700 15px/1.35 var(--sans); }
-.order-brief-body p { margin: 0 0 13px; color: var(--muted); }
+.order-brief-body p { margin: 0 0 12px; color: var(--muted); line-height: 1.5; }
 .order-brief-body ul { margin: 0 0 12px; padding-inline-start: 19px; }
 .order-brief-body li + li { margin-top: 5px; }
 .order-brief-body details { margin-top: 7px; border-top: 1px solid var(--line-soft); }
@@ -198,14 +198,13 @@ dialog[data-work-order]::backdrop { background: #090b0be8; }
   bottom: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   flex-wrap: wrap;
   gap: 9px 16px;
   padding: 12px 23px;
   background: var(--panel2);
   border-top: 1px solid var(--line-soft);
 }
-.order-brief-footer p { margin: 0; color: var(--muted); font-size: 13px; }
 .stamp, .completion-stamp, .target-pill, .target-state strong, .target-identity { font-size: 10px; }
 .target-strip { background: var(--panel3); }
 .campaign-select { min-height: 34px; width: 164px; color: var(--text); font-size: 11px; }
@@ -348,6 +347,9 @@ dialog[data-work-order]::backdrop { background: #090b0be8; }
 .outcome-note { display: block; margin-top: 3px; color: var(--text); font-size: 12px; }
 .result-summary[data-verdict="CERTIFIED"]:not([data-stale]) .outcome-title { font-size: 19px; }
 .result-summary[data-verdict="CERTIFIED"] .outcome-title::before { content: "✓  "; }
+.objective-copy { min-width: 0; }
+.objective-evidence { margin: 3px 0 0; color: var(--muted); line-height: 1.45; }
+.objective-message { min-width: 0; white-space: pre-line; overflow-wrap: anywhere; }
 
 #evaluation-dialog { width: min(860px, calc(100vw - 24px)); max-height: 86dvh; padding: 0; overflow: hidden; }
 #evaluation-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }

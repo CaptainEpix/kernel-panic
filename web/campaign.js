@@ -127,13 +127,13 @@ const CampaignMap = (() => {
       const progress = final ? `${order.prerequisites.length - missing.length} of ${order.prerequisites.length} prerequisites certified.` : "";
       gate.hidden = !final && !missing.length && !order.requires_revalidation;
       gate.textContent = order.requires_revalidation && order.available
-        ? "Your earlier certification is part of your record. Certify again to meet the current contract."
-        : [final ? `Requires current certification for all preceding orders. ${progress}` : "",
+        ? "The Work Order changed. Certify again to meet its current requirements."
+        : [final ? `Certify every preceding Work Order to open Harbor Exchange. ${progress}` : "",
           missing.length > 0 && missing.length <= 4 ? `Still required: ${missing.join(", ")}.` : "",
           !final && missing.length > 4 ? `${missing.length} prerequisite Work Orders remain.` : ""].filter(Boolean).join(" ");
       const enter = $("enter-order");
       enter.hidden = !order.available;
-      enter.textContent = order.requires_revalidation ? "Open Work Order to recertify →" :
+      enter.textContent = order.requires_revalidation ? "Open to recertify →" :
         order.completed ? "Revisit Work Order →" : state === "working" ? "Continue Work Order →" : "Enter Work Order →";
       if (order.available) enter.href = CampaignNavigation.route(order);
       else enter.removeAttribute("href");
@@ -198,7 +198,7 @@ const CampaignMap = (() => {
       CampaignNavigation.cue("scene", { scene });
       if (scene === "completion") CampaignNavigation.cue("completion-flourish");
     } catch {
-      message.textContent = "Could not read the local campaign. Reload this page to try again.";
+      message.textContent = "Campaign progress is unavailable. Reload to retry.";
     }
   }
 

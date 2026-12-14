@@ -1,8 +1,10 @@
 # KERNEL PANIC
 
-**An engineering puzzle game built around a real QNX kernel.**
+**Build a concurrent system, run it on QNX 8.0, and find out why the safety check finished late.**
 
-Design, debug, and optimize concurrent systems at the fictional Axiom Systems engineering workstation. Your designs execute on QNX 8.0 using real threads, scheduling priorities, mutexes, and synchronous message passing. Inspired by *TIS-100* and *SHENZHEN I/O*, KERNEL PANIC turns operating-system behavior into an open-ended engineering campaign.
+At Axiom Systems, your first job is to tune thread priorities on a production line. By the time the harbor reopens, you’ll be designing systems of your own with mutexes and synchronous message passing. Inspect recorded events to see where work stalled, then test your next design on the target.
+
+Inspired by *TIS-100* and *SHENZHEN I/O*.
 
 QNX Global Hackathon entry · **Developer Tooling & Host Tools**
 
@@ -12,11 +14,11 @@ QNX Global Hackathon entry · **Developer Tooling & Host Tools**
 
 ## From commissioning to Harbor Exchange
 
-The campaign has **14 assignments and 43 distinct trusted test cases**. Interactive commissioning lessons introduce the tools and concepts. Qualification opens a graphical construction workstation, then two branches of field contracts converge at Harbor Exchange. The campaign map tracks certification and recertification, and the last Work Order unlocks a dedicated ending.
+The campaign has **14 Work Orders and 43 distinct trusted test cases**. Interactive commissioning lessons introduce the workstation and the concepts. Qualification opens a graphical construction workstation, then two branches of field contracts converge at Harbor Exchange. The campaign map tracks certification and recertification, and the last Work Order unlocks a dedicated ending.
 
 Each Work Order explains what the customer needs. Assemble a system from threads, operations, shared resources, connections, and dependencies. Run one case to see the recorded events animate across the schematic and execution graph. **Run case** gives a provisional result. **Certify all cases** checks the design across the trusted cases and can award campaign credit and personal optimization records.
 
-Many construction orders admit different architectures. The editor uses a bounded vocabulary of validated operations, with trusted inputs, output checks, and behavioral constraints. The workstation brings together configuration, native deployment, evidence capture, and evaluation. It also has a soundtrack, execution cues, independent audio controls, and mute.
+Many construction orders accept more than one architecture. The editor uses a bounded vocabulary of validated operations, with trusted inputs, output checks, and behavioral constraints. The workstation brings together configuration, native deployment, evidence capture, and evaluation. It also has a soundtrack, execution cues, independent audio controls, and mute.
 
 | Construction workstation | Recorded native execution |
 | --- | --- |

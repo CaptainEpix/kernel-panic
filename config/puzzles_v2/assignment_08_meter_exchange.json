@@ -5,8 +5,8 @@
   "customer": "Hawthorn District Heating",
   "initial_solution_id": "meter_exchange_initial",
   "title": "Meter Exchange",
-  "briefing": "A billing meter was swapped mid-season. The replacement must publish adjusted readings at each inlet, a combined reading, and the service tag for the technician's records.",
-  "engineering_context": "The installed metering card holds eleven instructions for this entire work order. A local value stays available to later instructions in its thread, so multiple calculations can use the same reading. There are no shared memory or message ports on this card.",
+  "briefing": "Hawthorn replaced a billing meter mid-season. The technician needs an adjusted reading for each inlet, a combined reading, and the service tag before closing the ticket.",
+  "engineering_context": "The installed card has room for eleven operations across the design. A thread can reuse a value it has already calculated. The card has no shared storage or message ports.",
   "objective_summary": "Adjust both inlet readings, reconcile their total, and record the service tag.",
   "requirements": [
     "For each inlet, add the start of offset to the inclusive sum of its unit range. Publish north_adjusted and south_adjusted.",

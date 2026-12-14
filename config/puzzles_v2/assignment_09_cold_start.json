@@ -5,8 +5,8 @@
   "customer": "Boreal Cableworks",
   "initial_solution_id": "cold_start_initial",
   "title": "Cold Start",
-  "briefing": "Plant staff need an orderly restart after overnight maintenance. The replacement controller already reports all four codes, but it declares the plant online before the two readiness reports arrive.",
-  "engineering_context": "The starter represents four small service routines. Each worker has space for three operations. The panel acknowledges readiness in either order after receiving the boot code.",
+  "briefing": "Boreal’s restart panel says the plant is online while staff are still waiting for the coolant and battery checks. Fix the sequence so an operator can trust the online signal.",
+  "engineering_context": "The starter has four service routines with room for three operations apiece. After the boot code, the panel accepts the two readiness reports in either order.",
   "objective_summary": "Report boot, both readiness probes, then online status to the restart panel.",
   "requirements": [
     "Publish boot_code from the start of boot_tag before either readiness report.",
