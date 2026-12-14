@@ -1140,6 +1140,7 @@ async function loadWorkspace() {
     state.completed = data.completed;
     state.requiresRevalidation = data.requires_revalidation;
     state.available = data.available;
+    if (state.available) state.playback.reveal();
     state.personalRecords = data.optimization_records || {};
     state.designHash = data.design_hash;
     const sameOrder = current.job?.version === "v2" && current.job.puzzle_id === state.assignmentId;
@@ -1282,10 +1283,12 @@ async function startNative(mode) {
   state.jobStarting = true;
   updateControls();
   $("evaluation-dialog").close();
+  $("toast").classList.remove("visible");
   $("case-inputs").open = false;
   const caseId = $("case-select").value;
   $("job-stage").textContent = "QUEUED / VALIDATING PLAN";
   document.body.removeAttribute("data-native-issue");
+  state.playback.setProcessing("Preparing the native workload");
   try {
     const body = { solution: state.solution, layout: state.layout, assignment_id: state.assignmentId };
     if (mode === "run") body.case_id = caseId;
@@ -1299,9 +1302,9 @@ async function startNative(mode) {
       ? "RUN / one selected trusted input / provisional evidence only"
       : "CERTIFY / all trusted cases / completion only from verified native passes";
     renderObjectives([]);
-    clearTimeline();
     pollJob(job.job_id);
   } catch (error) {
+    state.playback.setProcessing(null);
     state.jobStarting = false;
     updateControls();
     $("job-stage").textContent = `Run did not start · ${error.message}`;
@@ -1317,6 +1320,7 @@ async function cancelNative() {
     const job = await request("/api/cancel", "POST", {});
     state.activeJob = job;
     $("job-stage").textContent = "CANCELLING / WAITING FOR RUN-SCOPED CLEANUP";
+    state.playback.setProcessing("Cancelling and verifying cleanup");
     updateControls();
   } catch (error) { showToast(`CANCEL REQUEST / ${error.message}`); }
 }
@@ -1331,10 +1335,12 @@ async function pollJob(jobId, present = true) {
       state.activeJob = job;
       $("job-stage").textContent = `${job.state.toUpperCase()} / ${job.phase || "NATIVE EXECUTION"}`;
       updateControls();
+      const thisDesign = job.version === "v2" && job.puzzle_id === state.assignmentId &&
+        Boolean(job.practice) === Boolean(state.practice);
+      state.playback.setProcessing(thisDesign && isActiveJob(job) ? job.phase || "Running on QNX" : null);
       if (["complete", "cancelled", "error"].includes(job.state)) {
         let automaticPlayback = false;
-        if (job.version !== "v2" || job.puzzle_id !== state.assignmentId ||
-            Boolean(job.practice) !== Boolean(state.practice)) {
+        if (!thisDesign) {
           $("job-stage").textContent = "NATIVE JOB COMPLETE / ANOTHER WORK ORDER";
           await refreshProgress();
           updateControls();
@@ -1388,6 +1394,7 @@ async function pollJob(jobId, present = true) {
       await new Promise(resolve => setTimeout(resolve, 450));
     }
   } catch (error) {
+    state.playback.setProcessing(null);
     renderInfraFailure(`Unable to retrieve job state: ${error.message}`);
     updateControls();
     if (present) showEvaluation();

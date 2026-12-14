@@ -38,7 +38,7 @@
 .canvas-actions { flex-wrap: wrap; justify-content: flex-end; }
 .canvas-actions #delete-component { min-width: max-content; }
 .canvas-actions :is(#undo-button, #redo-button) { min-width: 34px; }
-body[data-capture-loaded] #open-event-recorder { display: none; }
+body[data-capture-open] #open-event-recorder { display: none; }
 #recorder-dialog { width: min(1040px, calc(100vw - 28px)); max-height: min(86dvh, 780px); overflow: auto; }
 #recorder-dialog .recorder-body { padding: 8px 14px 14px; }
 #recorder-dialog :is(.timeline, .event-lanes) { max-height: min(44dvh, 440px); overflow: auto; }
@@ -230,9 +230,9 @@ body[data-practice-draft] :is(.thread-settings, #arrange-canvas) { display: none
 
 @media (min-width: 1100px) and (min-height: 740px) {
   html:has(body:is(.commissioning, .construction)),
-  html:has(body.construction[data-capture-loaded] .workspace),
+  html:has(body.construction[data-capture-open] .workspace),
   body:is(.commissioning, .construction),
-  body.construction[data-capture-loaded]:has(.workspace) {
+  body.construction[data-capture-open]:has(.workspace) {
     height: 100dvh;
     min-height: 0;
     overflow: clip;
@@ -305,7 +305,7 @@ body[data-practice-draft] :is(.thread-settings, #arrange-canvas) { display: none
   }
   .construction .system-canvas { --canvas-inset-y: min(34px,16%); }
 
-  body[data-capture-loaded] #schematic-playback {
+  body[data-capture-open] #schematic-playback {
     display: flex;
     flex: 0 1 46%;
     flex-direction: column;
@@ -313,7 +313,7 @@ body[data-practice-draft] :is(.thread-settings, #arrange-canvas) { display: none
     padding: 8px;
     overflow: clip;
   }
-  body[data-capture-loaded] #schematic-playback.graph-expanded { flex-basis: 57%; }
+  body[data-capture-open] #schematic-playback.graph-expanded { flex-basis: 57%; }
   .capture-tools { gap: 5px 7px; }
   .capture-heading { margin-right: auto; }
   .capture-heading strong { font-size: 18px; }
@@ -331,13 +331,13 @@ body[data-practice-draft] :is(.thread-settings, #arrange-canvas) { display: none
   .output-readings dd { margin: 0; }
   #graph-finish, #graph-comparison { margin-block: 2px; }
 
-  .commissioning[data-capture-loaded] .workbench {
+  .commissioning[data-capture-open] .workbench {
     display: grid;
     grid-template-columns: minmax(320px, .65fr) minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     grid-template-areas: "training training" "target target" "workspace graph" "run run";
   }
-  .commissioning[data-capture-loaded] .workbench:has(.graph-expanded) {
+  .commissioning[data-capture-open] .workbench:has(.graph-expanded) {
     grid-template-columns: minmax(300px, .45fr) minmax(0, 1fr);
   }
   #training-slot { grid-area: training; }
@@ -345,35 +345,35 @@ body[data-practice-draft] :is(.thread-settings, #arrange-canvas) { display: none
   .work-area-grid, .editor-row { grid-area: workspace; }
   #schematic-playback { grid-area: graph; }
   .execution-panel, .execution-dock { grid-area: run; }
-  .commissioning[data-capture-loaded] .work-area-grid {
+  .commissioning[data-capture-open] .work-area-grid {
     display: flex;
     flex-direction: column;
   }
-  .commissioning[data-capture-loaded] .schematic-panel { flex: none; }
-  .commissioning[data-capture-loaded] .schematic-board { margin: 0; padding: 5px 0 0; }
-  .commissioning[data-capture-loaded] .schematic-panel .panel-note { display: none; }
-  .commissioning[data-capture-loaded] .schematic-grid { grid-template-columns: repeat(auto-fit, minmax(94px, 1fr)); }
-  .commissioning[data-capture-loaded] .schematic-board .worker-node { min-height: 60px; padding: 5px 7px; }
-  .commissioning[data-capture-loaded] .schematic-board .relationships { margin-top: 5px; }
-  .commissioning[data-capture-loaded] .inspector-panel { flex: 1 1 auto; }
+  .commissioning[data-capture-open] .schematic-panel { flex: none; }
+  .commissioning[data-capture-open] .schematic-board { margin: 0; padding: 5px 0 0; }
+  .commissioning[data-capture-open] .schematic-panel .panel-note { display: none; }
+  .commissioning[data-capture-open] .schematic-grid { grid-template-columns: repeat(auto-fit, minmax(94px, 1fr)); }
+  .commissioning[data-capture-open] .schematic-board .worker-node { min-height: 60px; padding: 5px 7px; }
+  .commissioning[data-capture-open] .schematic-board .relationships { margin-top: 5px; }
+  .commissioning[data-capture-open] .inspector-panel { flex: 1 1 auto; }
 
-  .construction[data-capture-loaded] .workspace {
+  .construction[data-capture-open] .workspace {
     display: grid;
     grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas: "training training" "workspace graph" "run run";
   }
-  .construction[data-capture-loaded] .workspace:has(.graph-expanded) {
+  .construction[data-capture-open] .workspace:has(.graph-expanded) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   }
-  .construction[data-capture-loaded] .editor-row {
+  .construction[data-capture-open] .editor-row {
     display: grid;
     grid-template:
       "parts parts" auto
       "canvas inspector" minmax(0, 1fr)
       / minmax(0, 1fr) minmax(225px, .45fr);
   }
-  .construction[data-capture-loaded] .palette-panel {
+  .construction[data-capture-open] .palette-panel {
     grid-area: parts;
     display: grid;
     grid-template-columns: auto minmax(200px, 1fr) minmax(230px, 1.2fr);
@@ -381,28 +381,28 @@ body[data-practice-draft] :is(.thread-settings, #arrange-canvas) { display: none
     gap: 7px;
     overflow: clip;
   }
-  .construction[data-capture-loaded] .palette-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
-  .construction[data-capture-loaded] .palette-button { min-height: 32px; }
-  .construction[data-capture-loaded] .palette-button small { display: none; }
-  .construction[data-capture-loaded] .budget-box { margin: 0; padding: 0; border: 0; }
-  .construction[data-capture-loaded] .budget-box > .section-heading { display: none; }
-  .construction[data-capture-loaded] .budget-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px 5px; }
-  .construction[data-capture-loaded] .budget-row { gap: 2px; font-size: 9px; }
-  .construction[data-capture-loaded] .canvas-panel { grid-area: canvas; }
-  .construction[data-capture-loaded] .inspector-panel { grid-area: inspector; }
-  .construction[data-capture-loaded] .editor-row :is(.palette-panel, .canvas-panel, .inspector-panel) { padding: 8px; }
-  .construction[data-capture-loaded] .editor-row .component-node {
+  .construction[data-capture-open] .palette-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+  .construction[data-capture-open] .palette-button { min-height: 32px; }
+  .construction[data-capture-open] .palette-button small { display: none; }
+  .construction[data-capture-open] .budget-box { margin: 0; padding: 0; border: 0; }
+  .construction[data-capture-open] .budget-box > .section-heading { display: none; }
+  .construction[data-capture-open] .budget-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px 5px; }
+  .construction[data-capture-open] .budget-row { gap: 2px; font-size: 9px; }
+  .construction[data-capture-open] .canvas-panel { grid-area: canvas; }
+  .construction[data-capture-open] .inspector-panel { grid-area: inspector; }
+  .construction[data-capture-open] .editor-row :is(.palette-panel, .canvas-panel, .inspector-panel) { padding: 8px; }
+  .construction[data-capture-open] .editor-row .component-node {
     width: clamp(104px, 7.6vw, 142px);
     min-height: 53px;
     gap: 2px;
     padding-block: 4px;
   }
-  .construction[data-capture-loaded] .editor-row .canvas-actions { justify-content: flex-start; }
-  .construction[data-capture-loaded] .editor-row .canvas-head { flex-direction: column; }
-  .construction[data-capture-loaded] .editor-row .palette-button { padding-inline: 4px; }
-  .construction[data-capture-loaded] .editor-row .palette-button strong { font-size: 11px; }
-  .construction[data-capture-loaded] .layout-note { display: none; }
-  .construction[data-capture-loaded] .system-canvas { --canvas-inset-x: min(56px,11%); }
+  .construction[data-capture-open] .editor-row .canvas-actions { justify-content: flex-start; }
+  .construction[data-capture-open] .editor-row .canvas-head { flex-direction: column; }
+  .construction[data-capture-open] .editor-row .palette-button { padding-inline: 4px; }
+  .construction[data-capture-open] .editor-row .palette-button strong { font-size: 11px; }
+  .construction[data-capture-open] .layout-note { display: none; }
+  .construction[data-capture-open] .system-canvas { --canvas-inset-x: min(56px,11%); }
   .graph-lane-label, .graph-scale-title { padding-inline: 7px; }
 }
 
@@ -413,15 +413,15 @@ body[data-practice-draft] :is(.thread-settings, #arrange-canvas) { display: none
 }
 
 @media (min-width: 1100px) and (max-width: 1439px) and (min-height: 740px) {
-  .construction[data-capture-loaded] .palette-panel { grid-template-columns: auto minmax(0, 1fr); }
-  .construction[data-capture-loaded] .budget-box { grid-column: 1 / -1; }
-  .construction[data-capture-loaded] .editor-row { grid-template-columns: minmax(0, 1fr) minmax(165px, .55fr); }
+  .construction[data-capture-open] .palette-panel { grid-template-columns: auto minmax(0, 1fr); }
+  .construction[data-capture-open] .budget-box { grid-column: 1 / -1; }
+  .construction[data-capture-open] .editor-row { grid-template-columns: minmax(0, 1fr) minmax(165px, .55fr); }
 }
 
 @media (min-width: 1440px) and (min-height: 740px) and (max-height: 800px) {
-  .construction[data-capture-loaded] .workspace { grid-template-columns: minmax(0, .92fr) minmax(0, 1fr); }
-  .construction[data-capture-loaded] .editor-row { grid-template-columns: minmax(0, 1fr) minmax(200px, .45fr); }
-  .construction[data-capture-loaded] .component-node .node-name { font-size: 13px; }
-  .construction[data-capture-loaded] .budget-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .construction[data-capture-open] .workspace { grid-template-columns: minmax(0, .92fr) minmax(0, 1fr); }
+  .construction[data-capture-open] .editor-row { grid-template-columns: minmax(0, 1fr) minmax(200px, .45fr); }
+  .construction[data-capture-open] .component-node .node-name { font-size: 13px; }
+  .construction[data-capture-open] .budget-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .capture-tools :is(button, select) { min-height: 28px; padding: 3px 6px; }
 }

@@ -27,8 +27,6 @@ button:disabled, select:disabled { opacity: .43; cursor: not-allowed; }
 .live-dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; background: var(--green); box-shadow: 0 0 7px rgba(136,200,147,.5); }
 .top-divider { color: var(--amber); padding: 0 7px; }
 .topbar-right { display: flex; justify-content: flex-end; align-items: center; gap: 16px; color: var(--muted); font: 10px var(--mono); }
-.nav-link { color: var(--amber); text-decoration: none; }
-.nav-link:hover { color: #ffd28b; }
 .order-strip { height: 62px; display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 6px 18px; background: rgba(15,20,21,.96); border-bottom: 1px solid var(--line); }
 .order-title { min-width: 0; }
 .order-kicker { display: flex; align-items: center; gap: 8px; color: var(--amber); font: 9px var(--mono); letter-spacing: .09em; }

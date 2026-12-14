@@ -169,6 +169,7 @@ function renderAssignment() {
   renderInspector();
   renderResult(null);
   clearTimeline();
+  if (state.campaign.some(item => item.completed)) state.playback.reveal();
   setBusy(false);
   $("run-button").disabled = !state.available || !state.validation.valid;
   $("certify-button").disabled = !state.available || !state.validation.valid;
@@ -464,11 +465,12 @@ async function updateTarget() {
 async function startNative(mode) {
   if (!state.puzzle || !state.validation.valid || state.busy || state.recording) return;
   $("evaluation-dialog").close();
+  $("toast").classList.remove("visible");
   state.previousResult = state.liveResult;
   state.currentResult = null;
   renderResult(null);
   setBusy(true);
-  clearTimeline();
+  state.playback.setProcessing("Preparing the native workload");
   $("job-state").textContent = mode === "run" ? "RUN / ONE NATIVE CASE" : "CERTIFY / FULL CASE SET";
   try {
     const body = {
@@ -483,6 +485,8 @@ async function startNative(mode) {
     $("result-provenance").textContent = mode === "run" ? "PROVISIONAL / ONE CASE" : "CERTIFICATION / ALL CASES";
     await pollJob(job.job_id, mode);
   } catch (error) {
+    state.playback.setProcessing(null);
+    clearTimeline();
     const started = Boolean(state.activeJob);
     $("job-state").textContent = started ? "NATIVE STATUS UNAVAILABLE" : "START REJECTED / NO NATIVE PROCESS";
     $("result-provenance").textContent = "NO COMPLETE NATIVE RESULT";
@@ -497,6 +501,7 @@ async function pollJob(jobId, mode) {
     const job = await request(`/api/jobs/${jobId}`);
     $("job-state").textContent = `${job.state.toUpperCase()} / ${job.phase.toUpperCase()}`;
     if (["complete", "cancelled", "error"].includes(job.state)) {
+      state.playback.setProcessing(null);
       state.activeJob = null;
       let playResult;
       if (job.result) {
@@ -545,6 +550,7 @@ async function pollJob(jobId, mode) {
       showToast(job.message || "Native operation finished.");
       return;
     }
+    state.playback.setProcessing(job.phase || "Running on QNX");
     setBusy(true);
     await new Promise(resolve => setTimeout(resolve, 600));
   }
@@ -555,6 +561,7 @@ async function cancelNative() {
   try {
     await request("/api/cancel", { method: "POST", body: "{}" });
     $("job-state").textContent = "CANCELLING / WAITING FOR CLEANUP VERIFICATION";
+    state.playback.setProcessing("Cancelling and verifying cleanup");
     $("cancel-button").disabled = true;
   } catch (error) { showToast(error.message); }
 }
@@ -1066,8 +1073,10 @@ async function initialize() {
       if (["queued", "running", "cancelling"].includes(job.state)) {
         state.activeJob = job.job_id;
         setBusy(true);
+        state.playback.setProcessing(job.phase || "Running on QNX");
         pollJob(job.job_id, job.mode).catch(error => {
           state.activeJob = null;
+          state.playback.setProcessing(null);
           setBusy(false);
           showToast(error.message);
         });

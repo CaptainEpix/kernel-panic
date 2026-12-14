@@ -184,8 +184,8 @@ const Training = (() => {
   }
 
   function available(selector) {
-    return [...document.querySelectorAll(selector)].find(node => node.getClientRects().length &&
-      !node.closest("details:not([open]) :not(summary)") && !node.closest("[hidden]"));
+    return [...document.querySelectorAll(selector)].find(node => !node.disabled && node.getClientRects().length &&
+      !node.closest("details:not([open]) :not(summary)") && !node.closest("[hidden], [inert]"));
   }
 
   function findTarget() {
@@ -202,7 +202,7 @@ const Training = (() => {
       const selector = `[data-event-name="${name}"]${worker ? `[data-event-worker="${worker}"]` : ""}`;
       const marker = available(`.graph-event${selector}`);
       if (document.body.hasAttribute("data-capture-playing")) return available("#capture-play");
-      return marker || available("#capture-play") || available("#restore-capture") || available("#run-button");
+      return marker || available("#capture-play") || available("#run-button");
     }
     if (kind === "parameter") return available(`[data-parameter="${name}"]`) || available('[data-worker="production"]');
     const sample = {
@@ -271,7 +271,6 @@ const Training = (() => {
       if (!card.hidden) {
         const prepare = stage.expect.startsWith("event:") && {
           "run-button": "Press Run Case to make a new capture.",
-          "restore-capture": "Show the graph to return to the recorded capture.",
         }[target?.id];
         const copy = prepare
           ? prepare + " Then " + stage.instruction.charAt(0).toLowerCase() + stage.instruction.slice(1)
@@ -482,5 +481,6 @@ const Training = (() => {
   };
   return { mount, setContext, signal, render, highlightEvents, nativeResult, practiceSnapshot,
     hasProgress: id => Boolean(data.lessons[id]),
+    hasSeenPlayback: () => [first, critical, delivery].some(id => data.lessons[id] >= 2),
     workerName, goal, playbackMoment, evaluationAction, guided: () => Boolean(goal() && goal() !== "passed") };
 })();

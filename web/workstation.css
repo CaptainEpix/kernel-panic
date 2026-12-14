@@ -500,12 +500,12 @@ body[data-capture-playing] #capture-state::before { content: "▶"; color: var(-
   .schematic-panel, .work-area-grid .inspector-panel { padding: 9px 11px; }
 }
 @media (max-width: 1099px), (max-height: 739px) {
-  body:not([data-guided]):not([data-capture-loaded]) .workspace {
+  body:not([data-guided]):not([data-capture-open]) .workspace {
     height: auto;
     min-height: calc(100dvh - 145px);
     grid-template-rows: minmax(300px,1fr) auto auto;
   }
-  body:has(.workspace):not([data-guided]):not([data-capture-loaded]) { overflow-y: auto; }
+  body:has(.workspace):not([data-guided]):not([data-capture-open]) { overflow-y: auto; }
 }
 @media (max-width: 1280px) {
   .graph-board { grid-template-columns: 151px minmax(340px,1fr); }

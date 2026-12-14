@@ -111,13 +111,13 @@ const Playback = (() => {
         <button id="capture-results" type="button">Skip to results</button>
         <button id="capture-expand" type="button" aria-pressed="false">Expand graph</button>
         <button id="capture-recorder" type="button" aria-haspopup="dialog">Event recorder</button>
-        <button id="capture-hide" type="button" title="Return to a full-width workspace">Hide graph</button>
         <span id="capture-case-slot"></span>
       </div>
       <div class="graph-panel" aria-label="Animated native execution graph">
         <div class="graph-header"><span id="capture-state">Paused</span><strong id="graph-clock"></strong>
           <span>Spaced for playback · exact timestamps in Event Recorder</span></div>
         <div class="graph-viewport"></div>
+        <p class="capture-empty">Run a case to see its recorded execution.</p>
         <div class="graph-controls">
           <label for="graph-scrubber">Scrub events</label><input id="graph-scrubber" type="range" min="0" value="0">
           <div class="graph-legend" aria-label="Graph legend">
@@ -137,7 +137,13 @@ const Playback = (() => {
       </div>
       <div id="capture-output" class="capture-output" hidden></div>
       <div class="capture-foot"><span id="capture-source"></span>
-        <span>Bars connect application markers · CPU residency is unknown</span></div>`;
+        <span>Bars connect application markers · CPU residency is unknown</span></div>
+      <div class="capture-processing" hidden>
+        <div class="capture-processing-card" role="status">
+          <strong>Processing…</strong>
+          <span id="capture-phase"></span>
+        </div>
+      </div>`;
     const at = id => document.getElementById(id);
     const recorderControls = caseSelect.parentElement;
     const recorder = at("recorder-dialog");
@@ -147,8 +153,48 @@ const Playback = (() => {
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const graph = ExecutionGraph.mount(root, seek);
     const speed = at("capture-speed");
+    const introducedKey = "kernel-panic-graph-introduced-v1";
+    const tools = root.querySelector(".capture-tools");
+    const plot = root.querySelector(".graph-panel");
+    const empty = root.querySelector(".capture-empty");
+    const processingCard = root.querySelector(".capture-processing");
+    const playbackControls = ["capture-play", "capture-step", "capture-replay", "capture-results",
+      "capture-recorder", "graph-scrubber"].map(at);
+    let processing = false, introduced = Training.hasSeenPlayback();
     try { preferred = localStorage.getItem(key) || preferred; } catch { /* Session preference only. */ }
+    try { introduced ||= localStorage.getItem(introducedKey) === "yes"; } catch { /* Session only. */ }
     if (!Object.hasOwn(pace, preferred)) preferred = "normal";
+
+    function updateVisibility() {
+      root.hidden = !introduced;
+      document.body.toggleAttribute("data-capture-open", introduced);
+      empty.hidden = Boolean(events.length);
+      playbackControls.forEach(control => { control.disabled = !events.length; });
+    }
+
+    function reveal() {
+      if (introduced) return;
+      introduced = true;
+      try { localStorage.setItem(introducedKey, "yes"); } catch { /* Session only. */ }
+      updateVisibility();
+    }
+
+    function setProcessing(phase) {
+      if (phase) {
+        reveal();
+        if (!processing) {
+          pause();
+          recorder.close();
+        }
+        if (at("capture-phase").textContent !== phase) at("capture-phase").textContent = phase;
+      }
+      processing = Boolean(phase);
+      tools.inert = processing;
+      plot.inert = processing;
+      at("open-event-recorder").disabled = processing;
+      processingCard.hidden = !processing;
+      root.toggleAttribute("data-processing", processing);
+    }
 
     function showVerdict() {
       verdictOpen = true;
@@ -158,7 +204,6 @@ const Playback = (() => {
         at("capture-state").textContent = "Capture complete";
       }
       at("capture-results").textContent = "View results";
-      at("capture-hide").disabled = false;
       at("graph-comparison").textContent = previous ? `Previous capture · ${previous}` : "";
       at("graph-comparison").hidden = !previous;
       const callback = verdictCallback;
@@ -172,7 +217,8 @@ const Playback = (() => {
       playing = false;
       document.body.removeAttribute("data-capture-playing");
       at("capture-play").textContent = "Play";
-      at("capture-state").textContent = index === events.length - 1 ? "Capture complete" : "Paused";
+      at("capture-state").textContent = !events.length ? "Awaiting capture"
+        : index === events.length - 1 ? "Capture complete" : "Paused";
     }
 
     function showFrame(position, inspect = false) {
@@ -184,7 +230,7 @@ const Playback = (() => {
     }
 
     function seek(position) {
-      if (!events.length) return false;
+      if (!events.length || processing) return false;
       pause();
       at("capture-play").classList.remove("capture-continue");
       showFrame(position, true);
@@ -228,7 +274,7 @@ const Playback = (() => {
     }
 
     function play() {
-      if (!events.length || playing) return;
+      if (!events.length || playing || processing) return;
       if (index === events.length - 1) showFrame(0);
       at("capture-play").classList.remove("capture-continue");
       at("capture-play").textContent = "Pause";
@@ -248,9 +294,8 @@ const Playback = (() => {
       automatic ||= Boolean(pendingCaseChange);
       guided = automatic && Training.guided();
       speed.value = guided ? "slow" : preferred;
-      root.hidden = !events.length;
-      document.body.toggleAttribute("data-capture-loaded", Boolean(events.length));
-      at("restore-capture").hidden = true;
+      if (events.length) reveal();
+      updateVisibility();
       (events.length ? at("capture-case-slot") : recorderControls).append(caseSelect);
       at("capture-play").classList.remove("capture-continue");
       at("capture-source").textContent = source;
@@ -274,14 +319,18 @@ const Playback = (() => {
           document.body.setAttribute("data-verdict-pending", "");
           at("graph-comparison").hidden = true;
           at("capture-results").textContent = "Skip to results";
-          at("capture-hide").disabled = true;
         } else showVerdict();
         showFrame(0);
         if (automatic) {
           play();
           root.scrollIntoView({ block: "start" });
         }
-      } else showVerdict();
+      } else {
+        for (const id of ["graph-clock", "capture-position", "capture-event", "capture-detail"]) at(id).textContent = "";
+        at("capture-output").hidden = true;
+        at("capture-state").textContent = "Awaiting capture";
+        showVerdict();
+      }
       Training.highlightEvents();
     }
 
@@ -300,28 +349,13 @@ const Playback = (() => {
       viewResult();
     });
     const openRecorder = () => {
-      if (at("event-recorder").hidden || recorder.open) return;
+      if (processing || at("event-recorder").hidden || recorder.open) return;
       pause();
       recorder.showModal();
       at("recorder-title").focus();
     };
     at("capture-recorder").addEventListener("click", openRecorder);
     at("open-event-recorder").addEventListener("click", openRecorder);
-    at("capture-hide").addEventListener("click", () => {
-      if (!verdictOpen) return;
-      pause();
-      root.hidden = true;
-      document.body.removeAttribute("data-capture-loaded");
-      at("restore-capture").hidden = false;
-      at("restore-capture").focus();
-    });
-    at("restore-capture").addEventListener("click", () => {
-      root.hidden = false;
-      document.body.setAttribute("data-capture-loaded", "");
-      at("restore-capture").hidden = true;
-      at("capture-play").focus();
-      root.scrollIntoView({ block: "nearest" });
-    });
     at("capture-expand").addEventListener("click", event => {
       const expanded = root.classList.toggle("graph-expanded");
       event.currentTarget.setAttribute("aria-pressed", String(expanded));
@@ -364,7 +398,9 @@ const Playback = (() => {
       if (events.length && index === events.length - 1 && !verdictOpen) showVerdict();
     }
 
-    return { open, display, pause, seek };
+    at("capture-state").textContent = "Awaiting capture";
+    updateVisibility();
+    return { open, display, pause, seek, reveal, setProcessing };
   }
 
   function openEvaluation({ available, certify, pause }) {

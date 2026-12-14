@@ -60,7 +60,6 @@ body[data-training-intro] .topbar-right { display: none; }
 body[data-guided]:not([data-lesson-show~="campaign"]) .shell { grid-template-columns: minmax(0, 1fr); }
 body[data-guided]:not([data-lesson-show~="campaign"]) .campaign-rail,
 body[data-guided]:not([data-lesson-show~="campaign"]) .v2-workbench-link,
-body[data-guided]:not([data-lesson-show~="campaign"]) #browse-orders,
 body[data-guided] .assignment-id,
 body[data-guided] .order-kicker,
 body[data-guided] #system-locked,
