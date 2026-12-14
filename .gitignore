@@ -41,3 +41,10 @@ config/phase0.local.json
 .env
 .venv/
 node_modules/
+
+# Private audio production inputs. Approved game assets are tracked under web/audio-assets.
+private-download-manifest.json
+private-music-manifest.json
+Download-Approved-*.ps1
+!artifacts/verification/priority-inheritance-codelab.json
+!artifacts/verification/hackathon-native-summary.json

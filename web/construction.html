@@ -10,15 +10,18 @@
   <link rel="stylesheet" href="/playback.css">
   <link rel="stylesheet" href="/workstation.css">
   <link rel="stylesheet" href="/desktop.css">
+  <link rel="stylesheet" href="/audio.css">
+  <script src="/audio.js" defer></script>
   <script src="/training.js" defer></script>
   <script src="/work-orders.js" defer></script>
+  <script src="/campaign-navigation.js" defer></script>
   <script src="/execution-graph.js" defer></script>
   <script src="/playback.js" defer></script>
   <script src="/construction.js" defer></script>
 </head>
 <body class="construction">
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Return to the v1 campaign">
+    <a class="brand" href="/campaign" data-leave-workspace aria-label="Kernel Panic campaign home">
       <span class="brand-mark">KP</span>
       <span><strong>KERNEL PANIC</strong><small>AXIOM SYSTEMS / SYSTEMS CONSTRUCTION</small></span>
     </a>
@@ -42,7 +45,7 @@
         <span id="target-pill" class="target-pill unknown"><i></i><span>CHECKING TARGET</span></span>
       </div>
     </section>
-    <div class="topbar-right"><button id="browse-orders" class="button button-secondary" aria-haspopup="dialog">Campaign</button><span id="clock">--:--:--</span></div>
+    <div class="topbar-right"><span class="audio-control" hidden></span><a id="browse-orders" class="button button-secondary" href="/campaign" data-leave-workspace>Campaign</a><span id="clock">--:--:--</span></div>
   </header>
   <div id="training-introduction"></div>
 
@@ -129,11 +132,6 @@
 
   </main>
 
-  <dialog id="campaign-register" class="modal panel" aria-labelledby="register-title">
-    <div class="modal-head"><h2 id="register-title" tabindex="-1">Axiom order register</h2><button class="button button-quiet close-modal">Close</button></div>
-    <div class="register-sections"></div>
-  </dialog>
-
   <dialog id="recorder-dialog" class="modal panel" aria-labelledby="recorder-title">
     <div class="modal-head"><h2 id="recorder-title" tabindex="-1">Event recorder</h2><button class="button button-quiet close-modal">Close</button></div>
     <div id="event-recorder" class="recorder-body" hidden>
@@ -162,7 +160,8 @@
     <footer class="evaluation-actions">
       <p id="certify-description">Certify runs your current design through every required test case.</p>
       <button id="certify-button" class="button button-certify" aria-describedby="certify-description" disabled>Certify all cases</button>
-      <button id="evaluation-next-order" class="button button-secondary" hidden>Choose next order</button>
+      <a id="evaluation-next-order" class="button button-secondary" href="/campaign" data-leave-workspace hidden>Return to Campaign</a>
+      <a id="evaluation-ending" class="button button-certify" href="/completion" data-leave-workspace hidden>View campaign ending →</a>
       <button id="evaluation-lesson-action" class="training-primary" type="button" hidden></button>
     </footer>
   </dialog>

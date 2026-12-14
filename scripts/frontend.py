@@ -41,6 +41,13 @@ JOB_ID = re.compile(r"^[a-f0-9]{32}$")
 PUZZLE_ID = re.compile(r"^[A-Za-z0-9_-]{1,31}$")
 STATIC_FILES = {
     "/": "index.html",
+    "/campaign": "campaign.html",
+    "/completion": "completion.html",
+    "/campaign.css": "campaign.css",
+    "/campaign.js": "campaign.js",
+    "/campaign-navigation.js": "campaign-navigation.js",
+    "/audio.js": "audio.js",
+    "/audio.css": "audio.css",
     "/app.css": "app.css",
     "/workstation.css": "workstation.css",
     "/desktop.css": "desktop.css",
@@ -55,6 +62,16 @@ STATIC_FILES = {
     "/construction.css": "construction.css",
     "/construction.js": "construction.js",
 }
+LOCAL_AUDIO_DIRECTORY = ROOT / ".local" / "audio"
+AUDIO_DIRECTORY = LOCAL_AUDIO_DIRECTORY if LOCAL_AUDIO_DIRECTORY.is_dir() else WEB_ROOT / "audio-assets"
+AUDIO_ASSETS = (
+    "title.wav", "workstation.wav", "ending.mp3", "workstation_click.mp3", "component_insert.mp3",
+    "native_run_start.mp3", "ipc_request.mp3", "ipc_reply.mp3", "evaluation_success.mp3",
+    "evaluation_failure.mp3", "certification.mp3", "component_remove.mp3", "connection_established.mp3",
+    "work_order_accepted.mp3", "mutex_acquire.mp3", "mutex_release.mp3", "output_publish.mp3",
+    "infrastructure_warning.mp3", "engineering_qualification.mp3", "campaign_complete.mp3",
+)
+MAX_AUDIO_BYTES = 16 * 1024 * 1024
 
 
 def _construction_practice(assignment: dict[str, Any]) -> dict[str, Any]:
@@ -506,10 +523,14 @@ class FrontendApp:
             except game.GameError:
                 solution = game.construct_initial_solution(puzzle)
                 saved = False
+            required = [item["puzzle_id"] for item in assignments]
             assignments.append({
                 "puzzle_id": state["puzzle_id"],
                 "campaign_order": puzzle["campaign_order"],
                 "title": puzzle["title"],
+                "briefing": puzzle["briefing"],
+                "prerequisites": required,
+                "blocked_by": [item for item in required if item not in progress["completed_assignments"]],
                 "available": state["available"],
                 "completed": state["puzzle_id"] in progress["completed_assignments"],
                 "has_saved_solution": saved,
@@ -517,6 +538,7 @@ class FrontendApp:
                 "saved_changes": solution["changes"] if saved else {},
             })
         completed_v1 = set(progress["completed_assignments"])
+        commissioning_ids = [item["puzzle_id"] for item in assignments]
         commissioning_complete = all(item["puzzle_id"] in completed_v1 for item in assignments)
         v2_progress = system_plan.load_progress()
         completed_v2 = set(v2_progress["completed_assignments"])
@@ -526,7 +548,7 @@ class FrontendApp:
             assignment_id = assignment["assignment_id"]
             completed = assignment_id in completed_v2
             required = system_plan.required_prior_orders(assignment, construction_campaign)
-            missing = [item for item in required if item not in completed_v2]
+            missing = system_plan.missing_prior_orders(assignment, construction_campaign, v2_progress)
             try:
                 latest = self.latest_v2_result(assignment_id, contract_revision=assignment.get("contract_revision", 1))
                 native_result = latest["result"] if latest else None
@@ -536,8 +558,12 @@ class FrontendApp:
                 "puzzle_id": assignment_id,
                 "campaign_order": assignment["campaign_order"],
                 "title": assignment["title"],
-                "section": ("field_contracts" if assignment["campaign_order"] >= system_plan.FIELD_CONTRACT_START
+                "briefing": assignment["briefing"],
+                "customer": assignment["customer"],
+                "section": ("final_assignment" if assignment_id == system_plan.FINALE_ASSIGNMENT_ID else
+                            "field_contracts" if assignment["campaign_order"] >= system_plan.FIELD_CONTRACT_START
                             else "customer_work_orders"),
+                "prerequisites": commissioning_ids + required,
                 "engine_version": 2,
                 "available": commissioning_complete and not missing,
                 "blocked_by": unfinished_commissioning + missing,
@@ -554,8 +580,12 @@ class FrontendApp:
             item.setdefault("section", "engineer_commissioning")
             item.setdefault("engine_version", 1)
         assignments.sort(key=lambda item: item["campaign_order"])
+        current = sum(item["completed"] and not item.get("requires_revalidation") for item in assignments)
+        finale = next((item for item in assignments if item["section"] == "final_assignment"), None)
         return {"assignments": assignments,
-                "sections": ["engineer_commissioning", "customer_work_orders", "field_contracts"]}
+                "sections": ["engineer_commissioning", "customer_work_orders", "field_contracts", "final_assignment"],
+                "completion": {"certified": current, "total": len(assignments),
+                               "finished": bool(finale and current == len(assignments))}}
 
     def assignment(self, puzzle_id: str) -> dict[str, Any]:
         puzzle = game.load_puzzle(puzzle_id)
@@ -908,7 +938,26 @@ class FrontendApp:
                 "result": public_result(value)}
 
     def handle_get(self, path: str) -> tuple[int, str, bytes]:
+        if path == "/api/audio":
+            return self._json(200, {"assets": [asset for asset in AUDIO_ASSETS
+                                               if (AUDIO_DIRECTORY / asset).is_file()]})
+        if path.startswith("/audio/"):
+            name = path.removeprefix("/audio/")
+            if name not in AUDIO_ASSETS:
+                raise FrontendError("Audio asset is unavailable.", 404)
+            try:
+                with (AUDIO_DIRECTORY / name).open("rb") as asset:
+                    data = asset.read(MAX_AUDIO_BYTES + 1)
+            except OSError:
+                raise FrontendError("Audio asset is unavailable.", 404) from None
+            if not 0 < len(data) <= MAX_AUDIO_BYTES:
+                raise FrontendError("Audio asset is unavailable.", 404)
+            return 200, "audio/wav" if name.endswith(".wav") else "audio/mpeg", data
         if path in STATIC_FILES:
+            if path == "/completion" and not self.campaign()["completion"]["finished"]:
+                return 403, "text/html; charset=utf-8", (
+                    b'<!doctype html><title>Campaign incomplete</title><p>Certify every current Work Order '
+                    b'to view the ending.</p><a href="/campaign">Return to campaign</a>')
             filename = STATIC_FILES[path]
             asset = WEB_ROOT / filename
             try:
@@ -1108,7 +1157,7 @@ class FrontendApp:
         campaign_item = next(item for item in self.campaign()["assignments"]
                              if item["puzzle_id"] == assignment_id)
         if not campaign_item["available"]:
-            raise FrontendError("This work order is locked until prior assignments are certified.", 403)
+            raise FrontendError("This work order is locked until its required assignments are certified.", 403)
         design_hash = self._v2_design_hash(solution, layout)
         return self._json(202, self.jobs.start(
             assignment_id, solution, mode, case_id,

@@ -152,6 +152,7 @@ const Training = (() => {
     stage = !data.skipped && context.available !== false ? lesson?.[index] : undefined;
     const introductory = !data.introSeen && !context.construction;
     welcome.hidden = !introductory;
+    GameAudio.setScene(introductory ? "campaign" : "workstation");
     document.body.removeAttribute("data-training-loading");
     document.body.toggleAttribute("data-training-intro", introductory);
     card.hidden = !stage || introductory;
@@ -480,6 +481,7 @@ const Training = (() => {
       (stage?.title === "Why urgent work can wait" && event.detail === "mutex_contention");
   };
   return { mount, setContext, signal, render, highlightEvents, nativeResult, practiceSnapshot,
+    launchState: () => ({ started: data.introSeen, restarting: data.forceIntro }),
     hasProgress: id => Boolean(data.lessons[id]),
     hasSeenPlayback: () => [first, critical, delivery].some(id => data.lessons[id] >= 2),
     workerName, goal, playbackMoment, evaluationAction, guided: () => Boolean(goal() && goal() !== "passed") };

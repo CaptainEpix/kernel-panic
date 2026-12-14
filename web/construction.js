@@ -12,6 +12,7 @@ const state = {
   selectedCase: null, playback: null, validationTimer: null, toastTimer: null,
   pendingRunIds: [], pollingJobId: null, safetyRequestPending: false, jobStarting: false, eventMarkers: [],
   practice: null,
+  leaving: false, campaignFinished: false,
   eventRunLabel: "NATIVE QNX RESULT",
 };
 
@@ -599,6 +600,7 @@ function renderWorkerInspector(root, worker, settingsOpen) {
         ? [...worker.start_after, other.id]
         : worker.start_after.filter(id => id !== other.id);
       markEdited(); renderInspector();
+      if (checkbox.checked) GameAudio.effect("connection_established");
       if (worker.id === state.practice?.worker && other.id === "setup_worker" && checkbox.checked) {
         Training.signal("dependency");
       }
@@ -657,6 +659,7 @@ function renderWorkerInspector(root, worker, settingsOpen) {
   addButton.addEventListener("click", () => {
     pushUndo();
     worker.operations.push(defaultOperation(operationSelect.value, worker));
+    GameAudio.effect("component_insert");
     markEdited("Operation added. Resolve any references before execution.");
     renderInspector();
     if (worker.id === state.practice?.worker && operationSelect.value === "load_input") Training.signal("add-load");
@@ -687,6 +690,7 @@ function renderWorkerInspector(root, worker, settingsOpen) {
     remove.addEventListener("click", () => {
       pushUndo(); worker.operations.splice(operationIndex, 1);
       markEdited("Operation removed; downstream value references may need repair."); renderInspector();
+      GameAudio.effect("component_remove");
     });
     title.append(up, down, duplicate, remove); card.append(title);
     const details = node("details", "operation-details");
@@ -777,7 +781,11 @@ function renderEndpointInspector(root, endpoint) {
   const workerChoices = state.solution.components.map(item => [item.id, item.id]);
   if (!workerChoices.some(([id]) => id === endpoint.server)) workerChoices.unshift([endpoint.server, `UNRESOLVED: ${endpoint.server}`]);
   addSelect(root, "Server thread", endpoint.server, [["", "— choose server —"], ...workerChoices],
-    value => changeField(endpoint, "server", value), "Must match ipc_receive and ipc_reply operations.");
+    value => {
+      const changed = endpoint.server !== value;
+      changeField(endpoint, "server", value);
+      if (changed && value) GameAudio.effect("connection_established");
+    }, "Must match ipc_receive and ipc_reply operations.");
   addSelect(root, "Channel priority", endpoint.channel_priority,
     [["inherit", "Message-driven inheritance"], ["fixed_priority", "Fixed channel priority"]],
     value => changeField(endpoint, "channel_priority", value), "Affects native ChannelCreate behavior, not mutexes.");
@@ -792,6 +800,7 @@ function renderEndpointInspector(root, endpoint) {
         ? [...endpoint.clients, worker.id]
         : endpoint.clients.filter(id => id !== worker.id);
       markEdited(); renderInspector();
+      if (checkbox.checked) GameAudio.effect("connection_established");
     });
     label.append(checkbox, node("span", worker.id === endpoint.server && checkbox.checked ? "node-problem" : "",
       worker.id === endpoint.server ? `${worker.id} is server; remove client role` : `${worker.id} sends requests`)); clients.append(label);
@@ -1017,9 +1026,9 @@ function renderCampaignNavigation() {
     const option = node("option", "", `${String(item.campaign_order).padStart(2, "0")} / ${item.title}${status}`);
     option.value = item.puzzle_id;
     option.selected = item.puzzle_id === state.assignmentId;
+    option.disabled = !item.available;
     group.append(option);
   }
-  CampaignRegister.render(state.campaign, state.assignmentId);
 }
 
 function renderReference() {
@@ -1124,9 +1133,12 @@ async function loadWorkspace() {
   try {
     const campaign = await request("/api/campaign");
     state.campaign = campaign.assignments || [];
+    state.campaignFinished = campaign.completion?.finished === true;
     const requested = new URLSearchParams(location.search).get("assignment") || "batch_ledger";
     const selected = state.campaign.find(item => item.puzzle_id === requested && item.engine_version === 2);
-    state.assignmentId = selected?.puzzle_id || "batch_ledger";
+    if (!selected?.available) { location.replace(CampaignNavigation.home(requested)); return; }
+    state.assignmentId = selected.puzzle_id;
+    CampaignNavigation.remember(state.assignmentId);
     const [data, target, latest, current] = await Promise.all([
       request(`/api/v2/assignments/${encodeURIComponent(state.assignmentId)}`),
       request("/api/target").catch(() => ({ state: "UNAVAILABLE" })),
@@ -1196,6 +1208,7 @@ function addWorker() {
     ? { x: 48, y: 66 }
     : { x: 25 + (state.solution.components.length % 3) * 25, y: 25 + (state.solution.components.length % 2) * 32 };
   markEdited("Thread added. Add operations and define its native role.");
+  GameAudio.effect("component_insert");
   if (state.practice) Training.signal("add-worker");
 }
 
@@ -1210,6 +1223,7 @@ function addEndpoint() {
   state.selected = { id: endpoint.id, type: "endpoint" };
   state.layout.positions[endpoint.id] = { x: 52, y: 78 };
   markEdited("QNX channel added. Choose its server and client threads.");
+  GameAudio.effect("component_insert");
 }
 
 function addResource() {
@@ -1220,6 +1234,7 @@ function addResource() {
   state.selected = { id: resource.id, type: "resource" };
   state.layout.positions[resource.id] = { x: 78, y: 50 };
   markEdited("Native mutex added. Reference it from balanced worker operations.");
+  GameAudio.effect("component_insert");
 }
 
 function deleteSelected() {
@@ -1232,23 +1247,28 @@ function deleteSelected() {
   delete state.layout.positions[id];
   state.selected = null;
   markEdited(`${id} deleted. Any dependent references remain visible as validation errors until repaired.`);
+  GameAudio.effect("component_remove");
 }
 
 async function saveDraft() {
   if (state.practice) { showToast("Practice is saved automatically for this browser."); return; }
-  const savedRevision = state.edits;
   try {
-    const result = await request("/api/v2/save", "POST", {
-      solution: state.solution, layout: state.layout, assignment_id: state.assignmentId,
-    });
-    state.saved = true;
-    if (savedRevision === state.edits) {
-      state.dirty = false;
-      state.designHash = result.design_hash;
-    }
+    await persistDraft();
     showToast("Draft saved locally. Certification progress was not changed.");
     renderAll();
   } catch (error) { showToast(`SAVE REJECTED / ${error.message}`); }
+}
+
+async function persistDraft() {
+  const savedRevision = state.edits;
+  const result = await request("/api/v2/save", "POST", {
+    solution: state.solution, layout: state.layout, assignment_id: state.assignmentId,
+  });
+  state.saved = true;
+  if (savedRevision === state.edits) {
+    state.dirty = false;
+    state.designHash = result.design_hash;
+  }
 }
 
 async function loadSaved() {
@@ -1295,6 +1315,7 @@ async function startNative(mode) {
     if (state.practice) body.practice = true;
     const job = await request(`/api/v2/${mode}`, "POST", body);
     state.activeJob = job;
+    GameAudio.effect("native_run_start");
     state.evaluationError = false;
     state.resultStale = false;
     $("result-summary").className = "result-summary";
@@ -1340,6 +1361,7 @@ async function pollJob(jobId, present = true) {
       state.playback.setProcessing(thisDesign && isActiveJob(job) ? job.phase || "Running on QNX" : null);
       if (["complete", "cancelled", "error"].includes(job.state)) {
         let automaticPlayback = false;
+        let announce = () => { if (job.state !== "cancelled") GameAudio.effect("infrastructure_warning"); };
         if (!thisDesign) {
           $("job-stage").textContent = "NATIVE JOB COMPLETE / ANOTHER WORK ORDER";
           await refreshProgress();
@@ -1350,6 +1372,13 @@ async function pollJob(jobId, present = true) {
           state.latestResultHash = job.design_hash;
           state.resultStale = job.design_hash !== state.designHash || state.validation === null;
           renderResult(job.result, state.resultStale);
+          const previousCampaign = state.campaign;
+          const trainingOrders = previousCampaign.filter(item => item.section === "engineer_commissioning" ||
+            item.section === "customer_work_orders");
+          const qualified = trainingOrders.length === 6 && trainingOrders.every(item =>
+            item.completed || item.puzzle_id === state.assignmentId) && trainingOrders.some(item => !item.completed);
+          const complete = Playback.complete(job.result);
+          announce = () => GameAudio.result(job.result, complete, job.result.certified === true, qualified);
           if (!state.resultStale) {
             const advanceGuide = () => Training.nativeResult(job, Boolean(state.practice));
             automaticPlayback = present && canPlayCase();
@@ -1359,6 +1388,7 @@ async function pollJob(jobId, present = true) {
               key: `${state.assignmentId}/${state.selectedCase}/${Boolean(state.practice)}`,
               onVerdict: () => {
                 if (deferGuide) advanceGuide();
+                announce();
                 showEvaluation();
               },
             });
@@ -1369,26 +1399,24 @@ async function pollJob(jobId, present = true) {
             state.requiresRevalidation = false;
             renderCertificationStatus();
           }
-          const previouslyAvailable = new Set(state.campaign.filter(item => item.available).map(item => item.puzzle_id));
           await refreshProgress();
           if (state.completed && job.result.certified === true && !state.resultStale) {
             const newlyUnlocked = state.campaign.filter(item => item.engine_version === 2 &&
-              item.available && !item.completed && !previouslyAvailable.has(item.puzzle_id));
-            const available = state.campaign.filter(item => item.engine_version === 2 && item.available && !item.completed);
+              item.available && !item.completed && !previousCampaign.some(previous =>
+                previous.puzzle_id === item.puzzle_id && previous.available));
+            CampaignNavigation.certificationCues(previousCampaign, state.campaign);
             const summary = $("result-summary");
-            const qualification = state.campaign.length >= 6 &&
-              state.campaign.every(item => item.completed && !item.requires_revalidation);
             const detail = newlyUnlocked.length ? `${newlyUnlocked.map(item => item.title).join(" and ")} unlocked`
-              : qualification ? "Axiom field contracts complete" : "Campaign credit recorded";
+              : state.campaignFinished ? "Axiom field contracts complete" : "Campaign credit recorded";
             Playback.presentOutcome(summary, "Certified · Customer accepted the design", detail);
-            $("evaluation-next-order").hidden = !available.length;
+            updateCampaignActions(job.result);
             $("job-stage").textContent = "CERTIFIED / CUSTOMER CONTRACT ACCEPTED";
           }
         } else {
           renderInfraFailure(job.message || "Native operation did not produce a complete result record.");
         }
         updateControls();
-        if (present && !automaticPlayback) showEvaluation();
+        if (present && !automaticPlayback) { announce(); showEvaluation(); }
         return;
       }
       await new Promise(resolve => setTimeout(resolve, 450));
@@ -1396,6 +1424,7 @@ async function pollJob(jobId, present = true) {
   } catch (error) {
     state.playback.setProcessing(null);
     renderInfraFailure(`Unable to retrieve job state: ${error.message}`);
+    if (present) GameAudio.effect("infrastructure_warning");
     updateControls();
     if (present) showEvaluation();
   } finally {
@@ -1413,6 +1442,7 @@ async function refreshProgress() {
     renderCertificationStatus();
     const campaign = await request("/api/campaign");
     state.campaign = campaign.assignments || [];
+    state.campaignFinished = campaign.completion?.finished === true;
     renderCampaignNavigation();
     renderPersonalRecords();
   } catch { /* Progress display is supplementary; native result remains visible. */ }
@@ -1450,8 +1480,7 @@ function representativeTrial(batch) {
 
 function renderResult(result, stale = false) {
   state.evaluationError = false;
-  $("evaluation-next-order").hidden = stale || result?.certified !== true ||
-    !state.campaign.some(item => item.engine_version === 2 && item.available && !item.completed);
+  updateCampaignActions(result, stale);
   document.body.toggleAttribute("data-native-issue", Boolean(result && !Playback.complete(result)));
   if (!result) {
     const summary = $("result-summary");
@@ -1603,7 +1632,7 @@ function objectiveText(objective) {
 
 function renderInfraFailure(message) {
   state.evaluationError = true;
-  $("evaluation-next-order").hidden = true;
+  updateCampaignActions(null);
   clearTimeline();
   document.body.setAttribute("data-native-issue", "");
   const summary = $("result-summary"); summary.className = "result-summary INFRASTRUCTURE_ERROR";
@@ -1795,27 +1824,35 @@ function showEvaluation() {
   });
 }
 
-function chooseCampaignOrder(assignmentId) {
-  const target = state.campaign.find(item => item.puzzle_id === assignmentId);
-  if (!target) return false;
-  if (target.puzzle_id === state.assignmentId) return true;
+function updateCampaignActions(result, stale = false) {
+  const certified = !stale && result?.certified === true && Playback.complete(result);
+  const finale = state.campaign.find(item => item.puzzle_id === state.assignmentId)?.section === "final_assignment";
+  $("evaluation-next-order").hidden = !certified;
+  $("evaluation-ending").hidden = !(certified && finale && state.campaignFinished);
+}
+
+async function leaveWorkspace(url) {
+  if (state.leaving) return false;
   if (state.jobStarting || isActiveJob(state.activeJob)) {
-    showToast("Wait for the active native job to finish or cancel it before switching work orders.");
+    showToast("Wait for the native job to finish or cancel it before leaving.");
     return false;
   }
-  if (state.dirty && !window.confirm("Discard unsaved edits and open another work order?")) return false;
-  const route = target.engine_version === 1 ? "/" : "/construction";
-  location.href = `${route}?assignment=${encodeURIComponent(assignmentId)}`;
-  return true;
+  state.leaving = true;
+  try {
+    while (state.dirty && !state.practice) await persistDraft();
+    location.assign(url);
+    return true;
+  } catch (error) {
+    state.leaving = false;
+    showToast(`Could not save the draft. ${error.message}`);
+    return false;
+  }
 }
 
 function bindEvents() {
   state.playback = Playback.mount(selectEvent, $("evaluation-dialog"), $("result-case-select"), showEvaluation);
   Playback.bindEvaluation(showEvaluation);
-  $("evaluation-next-order").addEventListener("click", () => {
-    $("evaluation-dialog").close();
-    CampaignRegister.open();
-  });
+  CampaignNavigation.bindLeave(leaveWorkspace);
   $("add-worker").addEventListener("click", addWorker);
   $("add-endpoint").addEventListener("click", addEndpoint);
   $("add-resource").addEventListener("click", addResource);
@@ -1841,8 +1878,9 @@ function bindEvents() {
   $("result-case-select").addEventListener("change", event => {
     state.selectedCase = event.target.value; loadCaseTimeline(state.selectedCase, true);
   });
-  $("campaign-select").addEventListener("change", event => {
-    if (!chooseCampaignOrder(event.target.value)) renderCampaignNavigation();
+  $("campaign-select").addEventListener("change", async event => {
+    const target = state.campaign.find(item => item.puzzle_id === event.target.value);
+    if (!target?.available || !(await leaveWorkspace(CampaignNavigation.route(target)))) renderCampaignNavigation();
   });
   $("personal-records").addEventListener("click", async event => {
     const button = event.target.closest("[data-record-metric]");
@@ -1877,6 +1915,5 @@ function bindEvents() {
 
 Training.mount();
 WorkOrders.mount();
-CampaignRegister.mount(chooseCampaignOrder);
 bindEvents();
 loadWorkspace();

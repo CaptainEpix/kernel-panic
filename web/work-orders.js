@@ -122,6 +122,7 @@ const WorkOrders = (() => {
     within("[data-accept-work-order]").addEventListener("click", () => {
       remember(order.id);
       dialog.close("accepted");
+      GameAudio.effect("work_order_accepted");
       const lesson = document.getElementById("lesson-title");
       (lesson?.getClientRects().length ? lesson : document.getElementById("assignment-title")).focus();
     });
@@ -174,73 +175,6 @@ const WorkOrders = (() => {
   }
 
   return { commissioning, construction, mount, present, open };
-})();
-
-const CampaignRegister = (() => {
-  const sectionNames = {
-    engineer_commissioning: "Commissioning",
-    customer_work_orders: "Engineering qualification",
-    field_contracts: "Field contracts",
-  };
-  let dialog, sections, choose;
-  function element(tag, className, value) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (value) node.textContent = value;
-    return node;
-  }
-
-  function open() {
-    if (dialog.open) return;
-    dialog.showModal();
-    dialog.querySelector("h2").focus();
-  }
-
-  function mount(onChoose) {
-    dialog = document.getElementById("campaign-register");
-    sections = dialog.querySelector(".register-sections");
-    choose = onChoose;
-    document.getElementById("browse-orders").addEventListener("click", open);
-  }
-
-  function render(assignments, activeId) {
-    const labels = new Map(assignments.map(order => [order.puzzle_id, order.title]));
-    sections.replaceChildren();
-    for (const [section, title] of Object.entries(sectionNames)) {
-      const orders = assignments.filter(order => order.section === section);
-      if (!orders.length) continue;
-      const group = element("section", "register-group");
-      const grid = element("div", "register-grid");
-      group.append(element("h3", "", title), grid);
-      for (const order of orders) {
-        const current = order.puzzle_id === activeId;
-        const button = element("button", "register-order");
-        const available = order.available || order.completed;
-        button.type = "button";
-        button.disabled = !available;
-        button.dataset.order = order.puzzle_id;
-        button.dataset.registerStatus = order.completed && !order.requires_revalidation ? "certified" : available ? "available" : "locked";
-        if (current) button.setAttribute("aria-current", "step");
-        const number = String(order.campaign_order).padStart(2, "0");
-        const status = order.requires_revalidation ? "Recertify"
-          : order.completed ? "Certified" : order.available ? "Available" : "Locked";
-        button.append(element("span", "register-order-number", number),
-          element("strong", "", order.title), element("span", "register-order-status", status));
-        const missing = order.blocked_by?.map(id => labels.get(id)).filter(Boolean) || [];
-        if (!available && missing.length) {
-          const displayed = missing.length > 2 ? `${missing.length} prior orders` : missing.join(" and ");
-          button.append(element("span", "register-order-requires", `Requires ${displayed}`));
-        }
-        button.addEventListener("click", () => {
-          if (choose(order.puzzle_id) !== false) dialog.close();
-        });
-        grid.append(button);
-      }
-      sections.append(group);
-    }
-  }
-
-  return { mount, render, open };
 })();
 
 if (typeof module !== "undefined") module.exports = WorkOrders;

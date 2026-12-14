@@ -1,50 +1,60 @@
 # KERNEL PANIC
 
-**An engineering puzzle game built around real QNX execution.** Design systems in the Axiom Systems workstation, watch the recorded behavior, and certify designs against customer work orders.
+**An engineering puzzle game built around a real QNX kernel.**
 
-The campaign has fourteen assignments and 43 trusted test cases. Three commissioning exercises teach scheduling, mutex priority inheritance, and separate-process synchronous IPC. Three qualification orders introduce graphical system construction. Eight independent field contracts extend those tools through publication sequencing, startup dependencies, shared storage, and multi-stage message routing.
+Design, debug, and optimize concurrent systems at the fictional Axiom Systems engineering workstation. Your designs execute on QNX 8.0 using real threads, scheduling priorities, mutexes, and synchronous message passing. Inspired by *TIS-100* and *SHENZHEN I/O*, KERNEL PANIC turns operating-system behavior into an open-ended engineering campaign.
 
-Run a single test case to watch the recorded QNX events on the schematic and execution graph. **Certify all cases** in Evaluation checks the same design against every required case. Certification requires complete, verified target evidence. Recorded runs remain read-only and never unlock progress.
+QNX Global Hackathon entry · **Developer Tooling & Host Tools**
+
+![KERNEL PANIC campaign map showing fourteen Work Orders and two field-contract branches converging at Harbor Exchange](docs/media/campaign.webp)
+
+[Try the recorded demonstration](docs/EVALUATOR_QUICK_START.md#recorded-demonstration) · [Build and play on QNX](docs/INSTALLATION.md) · [Inspect native evidence](docs/VERIFICATION.md)
+
+## From commissioning to Harbor Exchange
+
+The campaign has **14 assignments and 43 distinct trusted test cases**. Interactive commissioning lessons introduce the tools and concepts. Qualification opens a graphical construction workstation, then two branches of field contracts converge at Harbor Exchange. The campaign map tracks certification and recertification, and the last Work Order unlocks a dedicated ending.
+
+Each Work Order explains what the customer needs. Assemble a system from threads, operations, shared resources, connections, and dependencies. Run one case to see the recorded events animate across the schematic and execution graph. **Run case** gives a provisional result. **Certify all cases** checks the design across the trusted cases and can award campaign credit and personal optimization records.
+
+Many construction orders admit different architectures. The editor uses a bounded vocabulary of validated operations, with trusted inputs, output checks, and behavioral constraints. The workstation brings together configuration, native deployment, evidence capture, and evaluation. It also has a soundtrack, execution cues, independent audio controls, and mute.
+
+| Construction workstation | Recorded native execution |
+| --- | --- |
+| ![Batch Ledger starter in the construction editor with the schematic and parameter inspector](docs/media/construction.webp) | ![Special Delivery playback drawing a QNX message exchange between worker lanes](docs/media/playback.webp) |
+
+[View a commissioning certification report](docs/media/certification.webp)
+
+## What players learn
+
+Players build intuition for concurrency by changing a design and observing how it behaves. They practice scheduling and priorities, priority inversion and inheritance, mutex ownership, protected shared state, synchronous IPC, and dependencies and data flow. Functional checks ask whether a system produced the right result. Behavioral checks ask how it got there. The animation makes execution ordering and sampled priorities inspectable, and repeatable cases support debugging and optimization. Axiom certifications are accomplishments within the game.
+
+## Why QNX?
+
+- [Commissioning engine](native/workload_engine.c) translates bounded teaching workloads to POSIX threads and scheduling attributes. It samples scheduling priority with `pthread_getschedparam`, configures `PTHREAD_PRIO_INHERIT` with `pthread_mutexattr_setprotocol`, and uses native mutex operations and QNX messaging.
+- [Construction executor](native/system_executor_v2.c) executes host-composed systems and configures real QNX channels via `ChannelCreate` and `ConnectAttach`. Sync IPC uses `MsgSend`, `MsgReceive`, and `MsgReply`. Protected storage updates execute inside native pthread mutex regions.
+- [Host harness](scripts/phase0.py), [commissioning runner](scripts/workload.py), and [construction composer](scripts/system_plan.py) cross-compile native C with x86-64 `qcc`, deploy using SSH/SCP, check target identity, and evaluate the collected evidence. The [workstation server](scripts/frontend.py) binds to loopback.
+
+The graph animates application events and paired application-level spans. CPU residency, exact preemption boundaries, and complete kernel scheduling state are outside the recorded evidence. Native timing measurements in the tested VMware guest carry no hard-real-time guarantee.
 
 ## Try it
 
-The source bundle includes genuine historical QNX recordings for offline use. The Local Recordings list labels them **Demo**. Replay can be inspected without starting a native job or changing campaign credit.
+**Recorded demonstration.** From a writable checkout, run `scripts\launch_game.cmd` and open the printed loopback URL. Follow the [recorded demonstration quick start](docs/EVALUATOR_QUICK_START.md#recorded-demonstration) to replay genuine historical QNX evidence without installing the SDK. Replay is read-only and awards no certification.
 
-1. Install Python 3.10 or later on Windows.
-2. Clone this repository or extract its source ZIP to a writable folder.
-3. Run `scripts\launch_game.cmd` and open the loopback URL printed in the console.
-4. Choose a recorded demo or follow the native configuration steps in the [evaluator quick start](docs/EVALUATOR_QUICK_START.md).
+**Native gameplay.** Connect the same workstation to a licensed QNX 8.0 x86-64 target. The tested setup uses Windows 10, Python 3.12, QNX SDP 8.0, VMware Workstation, and key-based OpenSSH. The [installation guide](docs/INSTALLATION.md) covers prerequisites, an existing-target shortcut, build, smoke test, launch, and exact-ID cleanup recovery.
 
-The web backend binds to `127.0.0.1` only. It needs no Internet connection and has no arbitrary command or source-code execution endpoint.
+## Verification and documentation
 
-## Native play
+- [Verification and native evidence](docs/VERIFICATION.md) covers build and test results, target identity, and genuine QNX captures.
+- [Priority inheritance codelab](docs/tutorials/qnx-priority-inheritance.md) walks through a reproducible two-run mutex experiment on QNX 8.0.
+- [Architecture](docs/ARCHITECTURE.md), [host API](docs/FRONTEND_CONTRACT.md), and [operation reference](docs/OPERATION_REFERENCE.md) explain how the workstation, validators, and executors fit together.
+- [Documentation index](docs/README.md) · [Release notes](docs/RELEASE_NOTES.md)
 
-Native gameplay requires your own QNX SDP 8.0 installation and licensed QNX target. The tested setup uses Windows 10 22H2, QNX SDP 8.0.0 with the `gcc_ntox86_64` target, VMware Workstation Pro 26.0.1, a host-only x86-64 QNX guest, and Windows OpenSSH. Configure the SDK, VM and SSH settings before running the commands below. [Installation and recovery](docs/INSTALLATION.md)
+## Development and acknowledgements
 
-Run the bounded environment check, compiler build, and native Phase 0 smoke test:
+CaptainEpix originated the concept, directed design, reviewed implementations, manually playtested the game, and selected and approved the audio. ChatGPT assisted design research and planning. JetBrains Junie contributed during earlier implementation. OpenAI Codex assisted implementation, test automation, verification, and release preparation. ElevenLabs generated the selected music and sound effects. All gameplay, execution, and evaluation run locally without LLM inference or an AI service account.
 
-```powershell
-python scripts\phase0.py --config .local\phase0.json check
-python scripts\phase0.py --config .local\phase0.json build
-python scripts\phase0.py --config .local\phase0.json run
-```
-
-Then start `scripts\launch_game.cmd`, select an unlocked assignment, and use Run for a single-case experiment or Certify for the required campaign cases. Only complete verified native certification can unlock the next order.
-
-## How it works
-
-- The v1 commissioning engine uses QNX scheduling, POSIX threads/mutex protocols, and native synchronous message passing between separate processes.
-- The v2 construction engine interprets a strictly validated bounded plan in native C threads, with actual QNX mutexes, channels, messages, and typed operations. It does not accept player-provided C, shell commands, or scripts.
-- Python validates player designs, composes the declarative plan, starts and bounds native execution, evaluates the returned evidence against trusted puzzle contracts, and maintains local progress.
-- The event recorder shows application-instrumented events, not a complete kernel scheduling trace. VMware timing is not a hard-real-time guarantee.
-
-Run the included host tests with `python -m unittest discover -s tests -v`. With Node.js installed, run `node --test tests/test_campaign_navigation.js tests/test_execution_graph.js tests/test_work_orders.js`. The verification notes identify native and host coverage and link to recorded QNX output. [Verification](docs/VERIFICATION.md)
-
-## Project and release notes
-
-- [Documentation index](docs/README.md)
-- [Evaluator quick start](docs/EVALUATOR_QUICK_START.md) · [Campaign](docs/CAMPAIGN_DESIGN.md) · [Architecture](docs/ARCHITECTURE.md)
+The game draws design inspiration from Zachtronics. Axiom Systems is fictional. KERNEL PANIC is an independent project.
 
 ## License
 
-KERNEL PANIC’s original code, assets and documentation are available under the MIT License. QNX, VMware and other separately installed software retain their own terms. [MIT License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+The original software and documentation are under the [MIT License](LICENSE). The third-party game audio has separate terms. Obtain QNX, the SDK, and any target environment directly from their providers. [Asset licenses](ASSET_LICENSES.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)

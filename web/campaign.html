@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KERNEL PANIC | Campaign</title>
+  <link rel="stylesheet" href="/campaign.css">
+  <link rel="stylesheet" href="/audio.css">
+  <script src="/audio.js" defer></script>
+  <script src="/campaign-navigation.js" defer></script>
+  <script src="/campaign.js" defer></script>
+</head>
+<body data-audio-scene="campaign">
+  <main class="campaign-console">
+    <header class="campaign-masthead">
+      <div>
+        <p class="eyebrow axiom"><span aria-hidden="true">◢</span> AXIOM SYSTEMS</p>
+        <h1>KERNEL<span>PANIC</span></h1>
+      </div>
+      <div class="campaign-masthead-right"><span class="audio-control" hidden></span>
+      <div class="campaign-completion" id="campaign-completion" hidden>
+        <span id="campaign-count" class="count"></span>
+        <progress id="campaign-progress" aria-label="Current Work Orders certified"></progress>
+        <span class="eyebrow">WORK ORDERS CERTIFIED</span>
+      </div>
+      </div>
+    </header>
+    <p id="campaign-message" role="status">Loading your campaign…</p>
+    <div class="campaign-main" id="campaign-main" hidden>
+      <section class="map" aria-label="Work Order progression">
+        <div id="campaign-grid" class="order-map">
+          <svg id="campaign-wires" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+          <h2 class="map-band commissioning">Commissioning</h2>
+          <h2 class="map-band qualification">Engineering qualification</h2>
+          <h2 class="map-band field">Field contracts</h2>
+          <h2 class="map-band finale">Final assignment</h2>
+        </div>
+      </section>
+      <aside class="order-docket" aria-labelledby="selected-title">
+        <div class="docket-selection">
+          <p class="eyebrow" id="selected-number"></p>
+          <h2 id="selected-title"></h2>
+          <p id="selected-status" class="docket-status"></p>
+          <p id="selected-customer" class="docket-customer"></p>
+          <p id="selected-briefing" class="docket-briefing"></p>
+          <p id="selected-gate" class="docket-gate" hidden></p>
+          <a id="enter-order" class="map-action primary" hidden>Enter Work Order <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="docket-footer">
+          <a id="resume-order" class="map-action" hidden></a>
+          <a id="view-ending" class="map-action finish-link" href="/completion" hidden>View campaign ending <span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

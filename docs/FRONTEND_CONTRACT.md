@@ -27,14 +27,15 @@ Open `http://127.0.0.1:8765`. The service binds only to `127.0.0.1`, serves stat
 
 | Route | Request / result |
 |---|---|
-| `GET /api/campaign` | Assignment availability, completion, saved-change summaries, and latest result summaries. |
+| `GET /api/campaign` | Assignment availability, prerequisites, certification, and total current-contract completion. |
+| `GET /api/audio` and `GET /audio/{filename}` | Optional allowlisted game audio served from the installed application. |
 | `GET /api/assignments/{puzzle_id}` | Trusted briefing, constraints, fixed workload pattern, objective text, and current local solution. |
 | `GET /api/target` | Verified QNX 8.0 identity or a safe unavailable/setup message; the native job verifies identity again. |
-| `POST /api/solutions/validate` | `{ "puzzle_id": "…", "changes": { … } }`; validates editable IDs/types/ranges and engineering constraints. |
+| `POST /api/solutions/validate` | `{ "puzzle_id": "â€¦", "changes": { â€¦ } }`; validates editable IDs/types/ranges and engineering constraints. |
 | `POST /api/solutions/save` / `GET /api/solutions/{puzzle_id}` | Save/load only validated player parameters under `.local/game/solutions/`. |
 | `POST /api/solutions/reset` | Reset the assignment and dependent campaign progress using the existing game API. |
-| `POST /api/run` | `{ "puzzle_id": "…", "case_id": "…", "changes": { … } }`; one selected native case, one trial, never awards progress. |
-| `POST /api/certify` | `{ "puzzle_id": "…", "changes": { … } }`; all trusted evaluation cases and the puzzle's `certification_trials` policy. |
+| `POST /api/run` | `{ "puzzle_id": "â€¦", "case_id": "â€¦", "changes": { â€¦ } }`; one selected native case, one trial, never awards progress. |
+| `POST /api/certify` | `{ "puzzle_id": "â€¦", "changes": { â€¦ } }`; all trusted evaluation cases and the puzzle's `certification_trials` policy. |
 | `POST /api/cancel` / `GET /api/jobs/{job_id}` | Cooperative cancellation/status for the single active native job; cancellation runs run-ID/PID-scoped cleanup. |
 | `GET /api/recordings` / `GET /api/recordings/{recording_id}` | Bounded local evidence listing and read-only event replay; response explicitly sets `campaign_credit: false`. |
 
@@ -48,7 +49,7 @@ The development checkout's `scripts/phase3_matrix.py` runs the fixed Phase 3 acc
 
 ## Unified campaign and v2 work orders
 
-`GET /api/campaign` combines the v1 commissioning assignments (01–03), the v2 qualification assignments (04–06), and the v2 field contracts (07–14). Each entry carries `engine_version`, section, campaign order, completion, saved-draft, availability, and a summary-only recent result. v2 entries expose `blocked_by` prerequisites and `requires_revalidation` for earlier certificates. Earlier completion keeps downstream access. Work order 04 requires all v1 native certifications. Orders 05–07 follow in sequence, and the remaining field orders use two prerequisite branches that meet at order 14. The v1 and v2 progress, drafts, layouts, and results use separate local stores.
+`GET /api/campaign` combines the v1 commissioning assignments (01â€“03), the v2 qualification assignments (04â€“06), and the v2 field contracts (07â€“14). Each entry carries `engine_version`, section, campaign order, completion, saved-draft, availability, and a summary-only recent result. v2 entries expose `blocked_by` prerequisites and `requires_revalidation` for earlier certificates. Earlier completion keeps ordinary downstream access. Harbor Exchange and the ending require current certification on all predecessor contracts. Work order 04 requires all v1 native certifications. Orders 05â€“07 follow in sequence, and the remaining field orders use two prerequisite branches that meet at order 14. The v1 and v2 progress, drafts, layouts, and results use separate local stores. The `/campaign` map uses the trusted prerequisite sets. The server gates `/completion` on certification of all current contracts.
 
 | Route | Request / result |
 |---|---|

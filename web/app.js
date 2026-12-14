@@ -7,6 +7,7 @@ const state = {
   trials: [], events: [], selectedEvent: -1, target: null, playback: null, verifiedRecording: false,
   validationTimer: null, busy: false, draftRevision: 0, assignmentRequest: 0,
   eventMarkers: [], evaluationAvailable: false,
+  savedChanges: null, leaving: false,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -68,13 +69,13 @@ function campaignLabel(assignment) {
 function chooseCampaignOrder(puzzleId) {
   if (state.busy) return false;
   const assignment = campaignFor(puzzleId);
-  if (!assignment) return false;
+  if (!assignment?.available) return false;
   if (assignment.engine_version === 2) {
-    location.href = `/construction?assignment=${encodeURIComponent(puzzleId)}`;
+    void leaveWorkspace(CampaignNavigation.route(assignment));
   } else if (state.recording && state.recordingOrigin?.puzzle.puzzle_id === puzzleId) {
     returnToDesign();
   } else if (state.recording || state.puzzle?.puzzle_id !== puzzleId) {
-    selectAssignment(puzzleId);
+    void leaveWorkspace(CampaignNavigation.route(assignment));
   }
   return true;
 }
@@ -108,11 +109,11 @@ async function refreshCampaign() {
   }
   const qualification = $("qualification-button");
   if (qualification) {
-    const trainingOrders = state.campaign.filter(item => item.section !== "field_contracts");
+    const trainingOrders = state.campaign.filter(item =>
+      ["engineer_commissioning", "customer_work_orders"].includes(item.section));
     qualification.hidden = trainingOrders.length < 6 || !trainingOrders.every(item => item.completed);
   }
   if (state.puzzle) updateAssignmentStamp();
-  CampaignRegister.render(state.campaign, state.puzzle?.puzzle_id);
 }
 
 async function selectAssignment(puzzleId, preserveResult = false) {
@@ -126,6 +127,10 @@ async function selectAssignment(puzzleId, preserveResult = false) {
     state.puzzle = data.puzzle;
     if (!preserveResult) history.replaceState(null, "", `/?assignment=${encodeURIComponent(puzzleId)}`);
     state.solution = data.solution;
+    if (!preserveResult) {
+      state.savedChanges = JSON.stringify(data.solution.changes);
+      CampaignNavigation.remember(puzzleId);
+    }
     state.available = data.available;
     state.selectedWorker = state.puzzle.initial_system_configuration.workers[0]?.id || null;
     state.validation = { valid: false, constraints: [] };
@@ -173,12 +178,11 @@ function renderAssignment() {
   setBusy(false);
   $("run-button").disabled = !state.available || !state.validation.valid;
   $("certify-button").disabled = !state.available || !state.validation.valid;
-  Training.setContext({ id: puzzle.puzzle_id, established: state.campaign.some(item => item.completed),
+  Training.setContext({ id: puzzle.puzzle_id, established: CampaignNavigation.established(state.campaign),
     available: state.available }, {
     navigate(id) {
       const assignment = campaignFor(id);
-      if (assignment?.engine_version === 2) location.assign(`/construction?assignment=${encodeURIComponent(id)}`);
-      else selectAssignment(id);
+      if (assignment?.available) void leaveWorkspace(CampaignNavigation.route(assignment));
     },
     handbook: () => WorkOrders.open({ notes: true }),
   });
@@ -400,13 +404,35 @@ async function validateDraft() {
 
 async function saveSolution() {
   try {
-    await request("/api/solutions/save", {
-      method: "POST",
-      body: JSON.stringify({ puzzle_id: state.puzzle.puzzle_id, changes: state.solution.changes })
-    });
+    await persistSolution(state.puzzle, state.solution);
     showToast("Solution saved to the local campaign workspace.");
     await refreshCampaign();
   } catch (error) { showToast(error.message); }
+}
+
+async function persistSolution(puzzle, solution) {
+  const changes = JSON.stringify(solution.changes);
+  await request("/api/solutions/save", {
+    method: "POST",
+    body: JSON.stringify({ puzzle_id: puzzle.puzzle_id, changes: solution.changes }),
+  });
+  state.savedChanges = changes;
+}
+
+async function leaveWorkspace(url) {
+  if (state.leaving) return;
+  if (state.busy) { showToast("Wait for the native job to finish or cancel it before leaving."); return; }
+  const { puzzle, solution, available } = state.recordingOrigin || state;
+  state.leaving = true;
+  try {
+    while (available && JSON.stringify(solution.changes) !== state.savedChanges) {
+      await persistSolution(puzzle, solution);
+    }
+    location.assign(url);
+  } catch (error) {
+    state.leaving = false;
+    showToast(`Could not save the draft. ${error.message}`);
+  }
 }
 
 async function loadSolution() {
@@ -417,6 +443,7 @@ async function loadSolution() {
     clearTimeout(state.validationTimer);
     state.draftRevision += 1;
     state.solution = data.solution;
+    state.savedChanges = JSON.stringify(data.solution.changes);
     renderSchematic();
     renderInspector();
     await validateDraft();
@@ -482,12 +509,14 @@ async function startNative(mode) {
       method: "POST", body: JSON.stringify(body)
     });
     state.activeJob = job.job_id;
+    GameAudio.effect("native_run_start");
     $("result-provenance").textContent = mode === "run" ? "PROVISIONAL / ONE CASE" : "CERTIFICATION / ALL CASES";
     await pollJob(job.job_id, mode);
   } catch (error) {
     state.playback.setProcessing(null);
     clearTimeline();
     const started = Boolean(state.activeJob);
+    if (started) GameAudio.effect("infrastructure_warning");
     $("job-state").textContent = started ? "NATIVE STATUS UNAVAILABLE" : "START REJECTED / NO NATIVE PROCESS";
     $("result-provenance").textContent = "NO COMPLETE NATIVE RESULT";
     unavailableEvaluation(started ? "Native status unavailable" : "Native job could not start", error.message);
@@ -504,6 +533,7 @@ async function pollJob(jobId, mode) {
       state.playback.setProcessing(null);
       state.activeJob = null;
       let playResult;
+      let announce = () => { if (job.state !== "cancelled") GameAudio.effect("infrastructure_warning"); };
       if (job.result) {
         state.currentResult = job.result;
         state.liveResult = job.result;
@@ -513,8 +543,13 @@ async function pollJob(jobId, mode) {
           ? "CANCELLED / NO CAMPAIGN CREDIT"
           : mode === "certify" ? "NATIVE CERTIFICATION / TARGET VERIFIED PER JOB"
             : "NATIVE RUN / PROVISIONAL OBJECTIVES";
+        const previousCampaign = state.campaign;
         await refreshCampaign().catch(error => showToast(error.message));
         renderResult(job.result, state.resultMode);
+        const complete = Playback.complete(job.result);
+        const certified = mode === "certify" && complete && job.result.overall_result === "PASS" &&
+          campaignFor(job.puzzle_id)?.completed;
+        announce = () => GameAudio.result(job.result, complete, certified);
         const advanceGuide = () => {
           if (mode !== "certify" || campaignFor(job.puzzle_id)?.completed) Training.nativeResult(job);
         };
@@ -524,11 +559,13 @@ async function pollJob(jobId, mode) {
           key: `${job.puzzle_id}/${state.trials[Number($("trial-select").value)].caseId}`,
           onVerdict: () => {
             if (deferGuide) advanceGuide();
+            announce();
             showEvaluation();
           },
         });
         if (mode === "certify" && Playback.complete(job.result) && job.result.overall_result === "PASS" &&
             state.campaign.find(item => item.puzzle_id === state.puzzle.puzzle_id)?.completed) {
+          CampaignNavigation.certificationCues(previousCampaign, state.campaign);
           const next = state.campaign.find(item =>
             item.campaign_order > state.puzzle.campaign_order && item.available && !item.completed);
           const note = $("result-summary").querySelector(".outcome-note");
@@ -546,7 +583,7 @@ async function pollJob(jobId, mode) {
       }
       setBusy(false);
       if (playResult) playResult();
-      else showEvaluation();
+      else { announce(); showEvaluation(); }
       showToast(job.message || "Native operation finished.");
       return;
     }
@@ -567,6 +604,7 @@ async function cancelNative() {
 }
 
 function renderResult(result, mode = state.resultMode) {
+  $("evaluation-next-order").hidden = true;
   const objectiveRoot = $("objectives");
   const diagnostics = $("diagnostics");
   document.body.toggleAttribute("data-native-issue", Boolean(result && !Playback.complete(result)));
@@ -589,6 +627,7 @@ function renderResult(result, mode = state.resultMode) {
   const trueCertification = mode === "CERTIFY" && !state.recording &&
     result.overall_result === "PASS" && result.evaluation_scope === "ALL_CASES" &&
     nativeVerified && result.cleanup_verified === true;
+  $("evaluation-next-order").hidden = !trueCertification;
   const summary = $("result-summary");
   summary.dataset.verdict = trueCertification ? "CERTIFIED" : result.overall_result;
   summary.className = `result-summary status-${result.overall_result || "INCONCLUSIVE"}`;
@@ -642,6 +681,7 @@ function setEvaluationAvailable(available) {
 }
 
 function unavailableEvaluation(title, detail) {
+  $("evaluation-next-order").hidden = true;
   const summary = $("result-summary");
   summary.dataset.verdict = "INFRASTRUCTURE_ERROR";
   Playback.presentOutcome(summary, title, detail);
@@ -1030,7 +1070,7 @@ function clock() {
 async function initialize() {
   Training.mount();
   WorkOrders.mount();
-  CampaignRegister.mount(chooseCampaignOrder);
+  CampaignNavigation.bindLeave(leaveWorkspace);
   for (const id of ["begin-training", "welcome-skip"]) {
     $(id).addEventListener("click", () => WorkOrders.open({ automatic: true }));
   }
@@ -1059,8 +1099,9 @@ async function initialize() {
     await refreshCampaign();
     const requested = new URLSearchParams(location.search).get("assignment");
     const requestedAssignment = state.campaign.find(item => item.puzzle_id === requested);
-    if (requestedAssignment?.engine_version === 2) {
-      location.replace(`/construction?assignment=${encodeURIComponent(requestedAssignment.puzzle_id)}`);
+    const destination = CampaignNavigation.launch(state.campaign, requested, Training.launchState());
+    if (destination) {
+      location.replace(destination);
       return;
     }
     const commissioning = state.campaign.filter(item => item.engine_version === 1);

@@ -5,70 +5,85 @@ const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 const vm = require("node:vm");
-
+const nav = require("../web/campaign-navigation.js");
+const map = require("../web/campaign.js");
 const app = fs.readFileSync(path.join(__dirname, "../web/app.js"), "utf8");
 const commissioning = ["assignment_01_first_shift", "assignment_02_critical_section", "assignment_03_special_delivery"];
 
-async function openCampaign(completed, requested = "") {
-  const campaign = commissioning.map((puzzle_id, index) => ({
+function campaign(completed) {
+  return [...commissioning.map((puzzle_id, index) => ({
     puzzle_id, engine_version: 1, available: index <= completed, completed: index < completed,
-  }));
-  campaign.push({ puzzle_id: "batch_ledger", engine_version: 2, available: completed === 3, completed: false });
-  campaign.push({ puzzle_id: "signal_marshalling", section: "field_contracts",
-    engine_version: 2, available: false, completed: false });
-  const calls = [];
-  const context = vm.createContext({
-    campaign, calls, URLSearchParams,
-    location: { search: requested && `?assignment=${requested}`, replace: url => calls.push(url) },
-    document: { addEventListener() {}, querySelectorAll: () => [], getElementById: () => ({
-      addEventListener() {}, closest: () => null,
-    }) },
-    Training: { mount() {} },
-    WorkOrders: { mount() {} },
-    CampaignRegister: { mount() {} },
-    Playback: { mount() {}, bindEvaluation() {} },
-    setInterval() {},
-  });
-  vm.runInContext(app, context);
-  await vm.runInContext(`
-    refreshCampaign = async () => { state.campaign = campaign; };
-    selectAssignment = async id => calls.push(id);
-    request = async () => ({ job: null });
-    updateTarget = refreshRecordings = async () => {};
-    showToast = message => { throw new Error(message); };
-    initialize();
-  `, context);
-  return calls;
+  })), { puzzle_id: "batch_ledger", engine_version: 2, available: completed === 3, completed: false },
+  { puzzle_id: "harbor_exchange", engine_version: 2, available: false, completed: false }];
 }
 
-test("Campaign stays on commissioning after all three orders pass", async () => {
-  assert.deepEqual(await openCampaign(3), [commissioning[2]]);
+const fresh = { started: false, restarting: false };
+
+test("a new profile enters the workshop welcome, an established profile opens the campaign", () => {
+  assert.equal(nav.launch(campaign(0), null, fresh), null);
+  assert.equal(nav.launch(campaign(0), null, { ...fresh, started: true }), "/campaign");
+  assert.equal(nav.launch(campaign(3), null, fresh), "/campaign");
+  assert.equal(nav.launch(campaign(3), null, { ...fresh, restarting: true }), null);
+  const draft = campaign(0);
+  draft[0].has_saved_solution = true;
+  assert.equal(nav.launch(draft, null, fresh), "/campaign");
 });
 
-test("Campaign resumes the next unfinished commissioning order", async () => {
-  assert.deepEqual(await openCampaign(0), [commissioning[0]]);
-  assert.deepEqual(await openCampaign(1), [commissioning[1]]);
+test("deep links open unlocked orders and redirect locked orders for inspection", () => {
+  assert.equal(nav.launch(campaign(3), commissioning[0], fresh), null);
+  assert.equal(nav.launch(campaign(3), "batch_ledger", fresh), "/construction?assignment=batch_ledger");
+  assert.equal(nav.launch(campaign(0), commissioning[1], fresh), `/campaign?order=${commissioning[1]}`);
+  assert.equal(nav.launch(campaign(3), "harbor_exchange", fresh), "/campaign?order=harbor_exchange");
 });
 
-test("Explicit orders still open in their own workstation", async () => {
-  assert.deepEqual(await openCampaign(3, commissioning[0]), [commissioning[0]]);
-  assert.deepEqual(await openCampaign(3, "batch_ledger"), ["/construction?assignment=batch_ledger"]);
-  assert.deepEqual(await openCampaign(3, "signal_marshalling"), ["/construction?assignment=signal_marshalling"]);
+test("resume uses saved navigation and falls back to a currently available assignment", () => {
+  assert.equal(nav.resume(campaign(3)).puzzle_id, "batch_ledger");
+  const values = new Map();
+  global.localStorage = { setItem: (key, value) => values.set(key, value), getItem: key => values.get(key) };
+  try {
+    nav.remember(commissioning[1]);
+    assert.equal(nav.resume(campaign(3)).puzzle_id, commissioning[1]);
+    nav.remember("harbor_exchange");
+    assert.equal(nav.resume(campaign(3)).puzzle_id, "batch_ledger");
+  } finally { delete global.localStorage; }
 });
 
-test("Choosing the interrupted work order during a recording restores the live draft", () => {
+test("campaign status represents historical, current and active work separately", () => {
+  assert.equal(map.status({ available: false, completed: true }), "locked");
+  assert.equal(map.status({ available: true, completed: true, requires_revalidation: true }), "revised");
+  assert.equal(map.status({ available: true, completed: true }), "certified");
+  assert.equal(map.status({ available: true, puzzle_id: "ledger" }, "ledger"), "working");
+  assert.equal(map.status({ available: true, has_saved_solution: true }), "working");
+  assert.equal(map.status({ available: true }, "another"), "available");
+});
+
+test("the map reduces transitive prerequisites into readable converging branches", () => {
+  const orders = new Map([
+    ["commissioning", { prerequisites: [] }],
+    ["signal", { prerequisites: ["commissioning"] }],
+    ["upper", { prerequisites: ["commissioning", "signal"] }],
+    ["lower", { prerequisites: ["commissioning", "signal"] }],
+    ["final", { prerequisites: ["commissioning", "signal", "upper", "lower"] }],
+  ]);
+  assert.deepEqual(map.immediateParents(orders.get("final"), orders), ["upper", "lower"]);
+  assert.deepEqual(map.immediateParents(orders.get("upper"), orders), ["signal"]);
+  assert.deepEqual(map.immediateParents(orders.get("signal"), orders), ["commissioning"]);
+});
+
+test("returning to the recorded order restores its live draft and rejects locked selections", () => {
   const calls = [];
-  const context = vm.createContext({ calls, commissioning, document: { addEventListener() {} } });
+  const context = vm.createContext({ calls, commissioning, CampaignNavigation: nav, document: { addEventListener() {} } });
   vm.runInContext(app, context);
   vm.runInContext(`
-    state.campaign = commissioning.map(puzzle_id => ({ puzzle_id, engine_version: 1 }));
+    state.campaign = commissioning.map((puzzle_id, index) => ({ puzzle_id, engine_version: 1, available: index < 2 }));
     state.puzzle = state.campaign[1];
     state.recording = true;
     state.recordingOrigin = { puzzle: state.campaign[0] };
-    selectAssignment = id => calls.push(id);
+    leaveWorkspace = url => calls.push(url);
     returnToDesign = () => calls.push("restored");
     chooseCampaignOrder(commissioning[0]);
     chooseCampaignOrder(commissioning[1]);
+    chooseCampaignOrder(commissioning[2]);
   `, context);
-  assert.deepEqual(calls, ["restored", commissioning[1]]);
+  assert.deepEqual(calls, ["restored", `/?assignment=${commissioning[1]}`]);
 });

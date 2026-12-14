@@ -1,5 +1,11 @@
 # Changelog
 
+## Hackathon build
+
+- Added the branching campaign home, continuation controls, a final Work Order gate based on current certificates, and a replayable completion screen.
+- Integrated the approved soundtrack and execution effects with independent volume controls and immediate mute. The audio has separate terms from the MIT source.
+- Added a judge quick start, new native verification, and a standalone QNX priority inheritance codelab.
+
 ## Public campaign source
 
 - Added a fourteen-order campaign with three commissioning exercises, three construction qualifications and eight independent field contracts.

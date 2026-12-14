@@ -212,7 +212,8 @@ const Playback = (() => {
       Training.highlightEvents();
     }
 
-    function pause() {
+    function pause(keepCue = false) {
+      if (!keepCue) GameAudio.stopExecution();
       cancelAnimationFrame(frameRequest);
       playing = false;
       document.body.removeAttribute("data-capture-playing");
@@ -221,11 +222,12 @@ const Playback = (() => {
         : index === events.length - 1 ? "Capture complete" : "Paused";
     }
 
-    function showFrame(position, inspect = false) {
+    function showFrame(position, inspect = false, sonify = false) {
       const next = Math.max(0, Math.min(events.length - 1, position));
       progress = 0;
       if (next === index) graph.frame(next);
       select(next, inspect);
+      if (sonify) GameAudio.recorded(events[next]);
       if (index === events.length - 1) showVerdict();
     }
 
@@ -240,7 +242,7 @@ const Playback = (() => {
     function tick() {
       if (!playing) return;
       if (index >= events.length - 1) {
-        pause();
+        pause(true);
         return;
       }
       const delay = pace[speed.value];
@@ -261,10 +263,10 @@ const Playback = (() => {
           frameRequest = requestAnimationFrame(advance);
           return;
         }
-        showFrame(index + 1);
+        showFrame(index + 1, false, true);
         if (guided && (Training.playbackMoment(next) ||
             (next.event === "CPU_COMPLETE" && next.worker_id === "quality_log" && Training.goal() === "continue"))) {
-          pause();
+          pause(true);
           at("capture-play").textContent = "Continue playback";
           at("capture-play").classList.add("capture-continue");
           Training.render();
@@ -312,7 +314,6 @@ const Playback = (() => {
       }
       if (events.length) {
         if (automatic) {
-          at("campaign-register").close();
           verdictCallback = options.onVerdict || verdictCallback;
           verdictOpen = false;
           resultRoot.classList.add("verdict-pending");
@@ -335,7 +336,12 @@ const Playback = (() => {
     }
 
     at("capture-play").addEventListener("click", () => playing ? pause() : play());
-    at("capture-step").addEventListener("click", () => seek(index + 1));
+    at("capture-step").addEventListener("click", () => {
+      if (processing || index >= events.length - 1) return;
+      pause();
+      at("capture-play").classList.remove("capture-continue");
+      showFrame(index + 1, true, true);
+    });
     at("capture-replay").addEventListener("click", () => {
       pause();
       guided = false;
@@ -364,6 +370,7 @@ const Playback = (() => {
     speed.addEventListener("change", () => {
       preferred = speed.value;
       try { localStorage.setItem(key, preferred); } catch { /* Session preference only. */ }
+      if (!pace[speed.value]) GameAudio.stopExecution();
       if (playing) { cancelAnimationFrame(frameRequest); tick(); }
     });
 

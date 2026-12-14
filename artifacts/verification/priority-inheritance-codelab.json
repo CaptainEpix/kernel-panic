@@ -1,0 +1,203 @@
+{
+  "provenance": "Selected genuine application events. Time offsets are relative to the first captured event of each run.",
+  "runs": [
+    {
+      "definition": "priority_no_inheritance.json",
+      "run_id": "rda80c0265487-001",
+      "target": {
+        "sysname": "QNX",
+        "release": "8.0.0",
+        "verified_qnx_8_0": true
+      },
+      "status": "FAIL",
+      "validity": "VALID",
+      "cleanup_verified": true,
+      "original_event_stream_sha256": "1f5942f343032a7a072c563a4408dfd8ecf466f6f49aadea8366eb3328611fc1",
+      "observations": [
+        {
+          "worker_id": "low_holder",
+          "event": "SCHED_OBSERVED",
+          "requested_priority": 20,
+          "actual_priority": 20,
+          "relative_ns": 43982
+        },
+        {
+          "worker_id": "high_waiter",
+          "event": "SCHED_OBSERVED",
+          "requested_priority": 50,
+          "actual_priority": 50,
+          "relative_ns": 3396100
+        },
+        {
+          "worker_id": "medium_competitor",
+          "event": "SCHED_OBSERVED",
+          "requested_priority": 40,
+          "actual_priority": 40,
+          "relative_ns": 4974055
+        },
+        {
+          "worker_id": "low_holder",
+          "event": "MUTEX_ATTEMPT",
+          "requested_priority": 20,
+          "actual_priority": 20,
+          "relative_ns": 4989814
+        },
+        {
+          "worker_id": "low_holder",
+          "event": "MUTEX_ACQUIRED",
+          "requested_priority": 20,
+          "actual_priority": 20,
+          "relative_ns": 4990256
+        },
+        {
+          "worker_id": "high_waiter",
+          "event": "MUTEX_ATTEMPT",
+          "requested_priority": 50,
+          "actual_priority": 50,
+          "relative_ns": 4991960
+        },
+        {
+          "worker_id": "medium_competitor",
+          "event": "CPU_COMPLETE",
+          "requested_priority": 40,
+          "actual_priority": 40,
+          "relative_ns": 112962168
+        },
+        {
+          "worker_id": "low_holder",
+          "event": "SCHED_OBSERVED",
+          "requested_priority": 20,
+          "actual_priority": 20,
+          "relative_ns": 113404453
+        },
+        {
+          "worker_id": "low_holder",
+          "event": "CPU_COMPLETE",
+          "requested_priority": 20,
+          "actual_priority": 20,
+          "relative_ns": 119271397
+        },
+        {
+          "worker_id": "high_waiter",
+          "event": "MUTEX_ACQUIRED",
+          "requested_priority": 50,
+          "actual_priority": 50,
+          "relative_ns": 119283501
+        },
+        {
+          "worker_id": "high_waiter",
+          "event": "MUTEX_RELEASED",
+          "requested_priority": 50,
+          "actual_priority": 50,
+          "relative_ns": 119284133
+        },
+        {
+          "worker_id": "low_holder",
+          "event": "MUTEX_RELEASED",
+          "requested_priority": 20,
+          "actual_priority": 20,
+          "relative_ns": 119382294
+        }
+      ]
+    },
+    {
+      "definition": "priority_inheritance.json",
+      "run_id": "r8c7d9a54d7ef-001",
+      "target": {
+        "sysname": "QNX",
+        "release": "8.0.0",
+        "verified_qnx_8_0": true
+      },
+      "status": "PASS",
+      "validity": "VALID",
+      "cleanup_verified": true,
+      "original_event_stream_sha256": "90fc68a9fdd59d3e104d143beccef5c0bf91ae32805ea8e27ee69b890b669c64",
+      "observations": [
+        {
+          "worker_id": "low_holder",
+          "event": "SCHED_OBSERVED",
+          "requested_priority": 20,
+          "actual_priority": 20,
+          "relative_ns": 80264
+        },
+        {
+          "worker_id": "high_waiter",
+          "event": "SCHED_OBSERVED",
+          "requested_priority": 50,
+          "actual_priority": 50,
+          "relative_ns": 114786
+        },
+        {
+          "worker_id": "medium_competitor",
+          "event": "SCHED_OBSERVED",
+          "requested_priority": 40,
+          "actual_priority": 40,
+          "relative_ns": 3767060
+        },
+        {
+          "worker_id": "low_holder",
+          "event": "MUTEX_ATTEMPT",
+          "requested_priority": 20,
+          "actual_priority": 20,
+          "relative_ns": 3794295
+        },
+        {
+          "worker_id": "low_holder",
+          "event": "MUTEX_ACQUIRED",
+          "requested_priority": 20,
+          "actual_priority": 20,
+          "relative_ns": 3794910
+        },
+        {
+          "worker_id": "high_waiter",
+          "event": "MUTEX_ATTEMPT",
+          "requested_priority": 50,
+          "actual_priority": 50,
+          "relative_ns": 3797239
+        },
+        {
+          "worker_id": "low_holder",
+          "event": "SCHED_OBSERVED",
+          "requested_priority": 20,
+          "actual_priority": 50,
+          "relative_ns": 3802450
+        },
+        {
+          "worker_id": "low_holder",
+          "event": "CPU_COMPLETE",
+          "requested_priority": 20,
+          "actual_priority": 50,
+          "relative_ns": 11081250
+        },
+        {
+          "worker_id": "high_waiter",
+          "event": "MUTEX_ACQUIRED",
+          "requested_priority": 50,
+          "actual_priority": 50,
+          "relative_ns": 11096890
+        },
+        {
+          "worker_id": "high_waiter",
+          "event": "MUTEX_RELEASED",
+          "requested_priority": 50,
+          "actual_priority": 50,
+          "relative_ns": 11097631
+        },
+        {
+          "worker_id": "medium_competitor",
+          "event": "CPU_COMPLETE",
+          "requested_priority": 40,
+          "actual_priority": 40,
+          "relative_ns": 120586193
+        },
+        {
+          "worker_id": "low_holder",
+          "event": "MUTEX_RELEASED",
+          "requested_priority": 20,
+          "actual_priority": 20,
+          "relative_ns": 120887349
+        }
+      ]
+    }
+  ]
+}

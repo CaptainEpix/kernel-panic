@@ -1,20 +1,15 @@
-# Third-party notices and distribution boundaries
+# Third-party notices
 
-The KERNEL PANIC source bundle does not include third-party runtime packages,
-QNX SDK files, VMware files, licenses, target images, or generated native
-executables.
+| Item | Use and distribution |
+| --- | --- |
+| ElevenLabs soundtrack and effects | Twenty approved playable assets are integrated under `web/audio-assets/`. They carry separate terms. [Asset licenses](ASSET_LICENSES.md) |
+| Python | Separately installed host runtime. The application uses the standard library with no additional runtime Python packages. |
+| Browser and system fonts | The installed browser supplies HTML, CSS, Web Audio, and system fonts. The project ships no browser code, third-party font binaries, or icon library. Schematic and diagram graphics are implemented in the project. |
+| QNX SDP 8.0 and target | Separately installed and licensed. The repository contains original C code and toolchain invocation, plus sanitized recorded evidence. [QNX license options](https://qnx.software/en/developers/get-started/qnx-everywhere/licensing) |
+| VMware Workstation | Separately installed test hypervisor. No VM image or VMware executable is bundled. |
+| OpenSSH | Separately installed or supplied by Windows. The application uses `ssh` and `scp`. |
+| Node.js | Optional tool for frontend tests. No npm dependencies are installed or shipped. |
+| FFmpeg and Chromium DevTools | Optional development tools for asset preparation and application-page recording. The game does not bundle the tools or depend on them at runtime. |
+| External design references | Zachtronics titles and other interfaces informed the design. Game screenshots in this repository were captured from KERNEL PANIC. |
 
-| Item | Use | Distribution and license note |
-|---|---|---|
-| Python standard library | Host automation, evaluator, local HTTP service, and tests | Included with the Python installation; no extra Python package is required. |
-| QNX SDP 8.0 and QNX target | Cross-compilation and native gameplay | Must be acquired and licensed directly by the evaluator. This project does not grant QNX rights or redistribute QNX software. |
-| VMware Workstation | Tested Windows virtual-machine target | Must be acquired separately under VMware's current terms; not bundled. |
-| Windows OpenSSH / OpenSSH client | SSH/SCP target transport | Supplied by Windows or installed separately; no SSH client is bundled. |
-| Browser | Local graphical workstation | Uses the evaluator's installed browser; no browser code or web service is bundled. |
-| Node.js | Optional JavaScript regression tests | Installed separately for development. |
-| FFmpeg | Optional development-time review-video encoding | Not required at runtime and not bundled. |
-
-The MIT license covers KERNEL PANIC’s original source, assets and documentation.
-QNX, VMware, Windows and other separately supplied products retain their own
-terms. Obtain any proprietary software and applicable licenses from their providers.
-[MIT License](LICENSE) · [QNX licensing guidance](https://qnx.software/en/developers/get-started/qnx-everywhere/licensing)
+The [MIT License](LICENSE) applies to the project's original software and documentation. Separately licensed products keep their own terms. The owner's approved audio carries the separate scope in [ASSET_LICENSES.md](ASSET_LICENSES.md).

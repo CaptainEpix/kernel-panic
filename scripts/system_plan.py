@@ -54,6 +54,7 @@ MAX_DURATION_MS = 20000
 MAX_INPUT_END = 1_000_000
 MAX_WORK_UNITS = 200_000
 FIELD_CONTRACT_START = 7
+FINALE_ASSIGNMENT_ID = "harbor_exchange"
 MAX_CAMPAIGN_ORDER = 99
 PREFLIGHT_TIMEOUT_SECONDS = 150
 VMWARE_START_TIMEOUT_SECONDS = 45
@@ -427,10 +428,21 @@ def load_assignments() -> list[dict[str, Any]]:
 
 def required_prior_orders(assignment: dict[str, Any], campaign: list[dict[str, Any]]) -> list[str]:
     order = assignment["campaign_order"]
+    if assignment["assignment_id"] == FINALE_ASSIGNMENT_ID:
+        return [item["assignment_id"] for item in campaign if item["assignment_id"] != FINALE_ASSIGNMENT_ID]
     if "prerequisites" in assignment:
         qualifications = [item["assignment_id"] for item in campaign if item["campaign_order"] < FIELD_CONTRACT_START]
         return qualifications + assignment["prerequisites"]
     return [item["assignment_id"] for item in campaign if item["campaign_order"] < order]
+
+
+def missing_prior_orders(assignment: dict[str, Any], campaign: list[dict[str, Any]],
+                         progress: dict[str, Any]) -> list[str]:
+    completed = set(progress["completed_assignments"])
+    if assignment["assignment_id"] == FINALE_ASSIGNMENT_ID:
+        completed.difference_update(item["assignment_id"] for item in campaign
+                                    if requires_revalidation(item, progress))
+    return [prior_id for prior_id in required_prior_orders(assignment, campaign) if prior_id not in completed]
 
 
 def assert_work_order_unlocked(assignment: dict[str, Any]) -> None:
@@ -451,9 +463,7 @@ def assert_work_order_unlocked(assignment: dict[str, Any]) -> None:
     trusted = next((item for item in assignments if item["assignment_id"] == assignment_id), None)
     if trusted is None:
         raise SystemPlanError("assignment is not part of the customer work-order campaign")
-    completed_v2 = set(load_progress()["completed_assignments"])
-    missing_v2 = [prior_id for prior_id in required_prior_orders(trusted, assignments)
-                  if prior_id not in completed_v2]
+    missing_v2 = missing_prior_orders(trusted, assignments, load_progress())
     if missing_v2:
         raise SystemPlanError("customer work order is locked until prior work orders are certified", 3)
 

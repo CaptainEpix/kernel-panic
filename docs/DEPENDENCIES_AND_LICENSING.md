@@ -1,6 +1,6 @@
 # Dependency and licensing inventory
 
-Inventory reviewed 2026-12-12. Versions below were observed on the tested
+Inventory reviewed for the December 14, 2026 release candidate. Versions below were observed on the tested
 Windows development host; machine-specific executable paths, account names,
 private IP addresses, and VM locations are intentionally omitted.
 
@@ -21,12 +21,11 @@ private IP addresses, and VM locations are intentionally omitted.
 
 The application has no JavaScript package manager, external web service, or
 third-party Python runtime dependency. The system fonts are supplied by the
-host. The source bundle contains original project files, schemas, and a small
-allowlisted set of native results, not proprietary runtime files.
+host. The source bundle contains original project files, schemas, a small allowlist of native results, and separately governed in-game audio. QNX runtime and SDK files are acquired separately.
 
 ## License scope
 
-The MIT license covers the original project files. QNX and VMware components
+The MIT license covers the original software and documentation. The integrated music and effects are documented in [Asset licenses](../ASSET_LICENSES.md). QNX and VMware components
 are separately acquired under their applicable terms. Keep target configuration
 and keys in a private location, such as ignored `.local/` or an external path.
-[MIT License](../LICENSE) · [Third-party notices](../THIRD_PARTY_NOTICES.md)
+[MIT License](../LICENSE) Â· [Third-party notices](../THIRD_PARTY_NOTICES.md)

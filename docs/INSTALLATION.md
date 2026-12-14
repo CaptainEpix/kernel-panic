@@ -2,126 +2,58 @@
 
 ## Supported and tested setup
 
-The fully exercised native development setup is Windows 10 22H2 (build 19045),
-QNX SDP 8.0.0, VMware Workstation Pro 26.0.1, a one-vCPU/1024-MiB QNX 8.0 x86-64
-guest on a private host-only network, Python 3.12.10, and Windows OpenSSH
-9.5p2. These are the versions recorded for this project; they are not minimum
-versions guaranteed to work. A separate clean Windows machine has not been
-tested. Other Windows versions, hypervisors, and guest configurations are
-unverified.
+The native release checks use Windows 10 22H2 (build 19045), Python 3.12.10, Windows OpenSSH 9.5p2, QNX SDP 8.0.0, and a one-vCPU QNX 8.0.0 x86-64 guest on VMware Workstation Pro 26.0.1 with a private host-only network. Python 3.10 is the application minimum. Python's standard library and a current Web Audio-capable browser provide the runtime. Node.js is optional for JavaScript tests.
 
-QEMU is not a tested release target. The transport uses SSH/SCP and is
-independent of the hypervisor, but this does not establish that the official
-QNX QSTI for QEMU, Windows QEMU, or QEMU VM lifecycle is supported. Do not
-disable Hyper-V, WSL2, Windows Hypervisor Platform, Docker Desktop, or host
-security features to use this project.
+QEMU, physical targets, and Linux native development are unverified release configurations. The SSH transport can reach an existing compatible target, independent of its VM lifecycle. The official QNX QSTI for QEMU targets Ubuntu 22.04/24.04, and this project makes no Windows QEMU claim. Keep existing Windows hypervisor and security features enabled. [QNX downloads and setup](https://www.qnx.com/getqnx)
 
-## Host-only demonstration
+## Connect an existing QNX target
 
-Install Python 3.10 or later. The runtime uses the standard library. Clone the
-repository or extract the source ZIP, then run:
+1. Obtain and activate [QNX SDP 8.0 directly from QNX](https://www.qnx.com/getqnx). The build uses the installed `qcc` and its `gcc_ntox86_64` variant. Initialize the SDP environment with the vendor's script or configure the installed compiler path and `QNX_SDP_HOME`.
+2. Boot a compatible QNX 8.0 x86-64 target. Provide a reachable OpenSSH server on a private network, a key accepted by the target account, and a private `known_hosts` file containing the verified guest host key. The host requires `ssh` and `scp` on `PATH`. The configured account must be able to use the scheduler settings and POSIX/QNX IPC facilities in the workloads and write under `remote_base_dir`.
+3. Create a machine-local configuration from the template.
 
-```powershell
-scripts\launch_game.cmd
-```
+   ```powershell
+   New-Item -ItemType Directory -Force .local | Out-Null
+   Copy-Item config\phase0.example.json .local\phase0.json
+   ```
 
-Open the printed loopback URL. The curated commissioning demos replay locally
-without an SDK or a running target. Campaign credit requires native certification.
+   Replace `target_host`, `target_user`, `identity_file`, and `known_hosts_file` with your target's private settings. Set `qcc` to an absolute compiler path or leave `qcc` if it is on `PATH`. The template host is a documentation address. When the target is already booted and managed externally, the build, smoke test, and application do not need the VMware lifecycle command or VM path. Leave the local config untracked, or point `KERNEL_PANIC_CONFIG` to a private external file.
+4. Build the native tools and run the smoke test from the repository root.
 
-## Native prerequisites
+   ```powershell
+   python scripts\phase0.py --config .local\phase0.json build
+   python scripts\phase0.py --config .local\phase0.json run
+   python scripts\system_plan.py build --config .local\phase0.json
+   scripts\launch_game.cmd
+   ```
 
-The evaluator must independently obtain and install QNX SDP 8.0 under the
-license terms offered by QNX, plus VMware Workstation (or another separately
-configured native QNX target). The project does not contain any QNX SDK,
-target image, license, generated executable, or VMware disk. The QNX toolchain
-must be initialized using its installed environment scripts; the host harness
-locates the compiler and invokes the documented x86-64 target variant.
+   `build` cross-compiles the QNX hello, IPC and commissioning tools. The smoke test verifies target identity and performs real native hello and two-client IPC work. Read its output and confirm successful client replies and cleanup. A separate command builds the construction executor. The workstation cross-builds and deploys the appropriate native runner when required. Open the printed `http://127.0.0.1:8765/` URL.
 
-Configure the target with a private host-only network, a reachable SSH server,
-and key-based noninteractive SSH/SCP access. Generate or obtain the guest and
-host keys through the normal secure setup process. Pin the guest host key in a
-private known-hosts file; do not disable host-key checking.
+## Use the tested VMware setup
 
-## Machine-local configuration
-
-Copy the placeholder template and edit it locally:
-
-```powershell
-New-Item -ItemType Directory -Force .local | Out-Null
-Copy-Item config\phase0.example.json .local\phase0.json
-```
-
-Set `qcc` to the installed x86-64 QNX compiler executable (or ensure `qcc` is
-available on `PATH`), and set `vmrun`, `vmware_vmx`, `target_host`,
-`target_user`, `identity_file`, and `known_hosts_file` for the evaluator's
-machine. `target_host` must be the private guest address. The build harness
-initializes the SDK through `qnxsdp-env.bat`, found from `QNX_SDP_HOME` or the
-configured compiler's SDK location. Keep the private config and key files
-outside version control; `.local/` is ignored. Alternatively, set
-`KERNEL_PANIC_CONFIG` to a private external JSON configuration file. Never put
-credentials or a real guest address into the example template or public issue
-reports.
-
-For isolated play, use a separate writable source checkout. By default, v1
-progress and designs live under `.local/game/` and v2 state lives under
-`.local/game_v2/`. When multiple checkouts use the same QNX guest, run one
-native workload at a time and point `KERNEL_PANIC_GAME_V2_PENDING_RUNS` and
-`KERNEL_PANIC_GAME_V2_RECOVERY` to the same private registries for that guest.
-
-The native harness accepts bounded command, readiness, shutdown, and workload
-timeouts from the config. It verifies QNX 8.0 identity before deployment and
-again for each native job. It uses run-scoped remote process records; cleanup
-failure blocks further native work until the documented `recover-run` command
-confirms cleanup for the exact run ID.
-
-## Diagnostics and native smoke test
-
-From the repository root:
+Install VMware Workstation separately and set `vmware_vmx` and `vmrun` in the local config for your licensed guest. The optional lifecycle and inventory commands are:
 
 ```powershell
 python scripts\phase0.py --config .local\phase0.json check
 python scripts\phase0.py --config .local\phase0.json vm-start
-python scripts\phase0.py --config .local\phase0.json build
-python scripts\phase0.py --config .local\phase0.json run
-python scripts\system_plan.py build --config .local\phase0.json
 ```
 
-`check` returns bounded structured JSON for required host tools and target
-configuration; it does not prove the guest is running or reachable. `vm-start`
-performs bounded VM startup/readiness and QNX 8.0 identity checks. A nonzero
-result identifies the failed stage. `build` cross-compiles the original Phase
-0 hello and IPC programs. The final command cross-builds the v2 executor. The Phase 0 `run` command
-deploys and executes those programs on QNX and writes local evidence beneath
-`artifacts/runs/`. The `native_execution`, `target_identity`, actual program
-output, and `cleanup_confirmed` fields must support the result; host tests or
-fixtures are not native evidence.
+`check` inventories host tools and configuration. It also reports the availability of optional VM tools. `vm-start` boots or reuses the configured VM and waits for verified QNX identity. If you already have an independently managed target, use the smoke test to verify it. QNX SDP files, target images, activation data, VMware files, and compiled native binaries are obtained or built separately. [QNX license options](https://qnx.software/en/developers/get-started/qnx-everywhere/licensing)
 
-To check the graphical API and host contracts without a native target:
+## Profiles and host tests
+
+Separate writable checkouts have separate `.local/game/` and `.local/game_v2/` state. To use the same guest from several checkouts, run one workload at a time and point `KERNEL_PANIC_GAME_V2_PENDING_RUNS` and `KERNEL_PANIC_GAME_V2_RECOVERY` to the same private registries. The bundled audio is local, and browsers may require a click before playing. Audio and the recorded demo need no QNX connection.
 
 ```powershell
-python -m unittest discover -s tests -v
-node --test tests/test_campaign_navigation.js tests/test_execution_graph.js tests/test_work_orders.js
+python -m unittest discover -s tests
+node --test tests/test_audio.js tests/test_campaign_navigation.js tests/test_execution_graph.js tests/test_work_orders.js
 ```
 
-Node.js is needed only for the JavaScript test command. The included tests exercise
-host behavior. Use the native smoke test and verified recordings to inspect QNX
-execution. [Verification](VERIFICATION.md)
+[Offline quick start](EVALUATOR_QUICK_START.md#recorded-demonstration) · [Verification](VERIFICATION.md)
 
 ## Recovery
 
-1. Run `check` and read the first failed readiness item.
-2. Confirm VMware reports the intended guest powered on, the host-only address
-   is current, and TCP/SSH is reachable without an interactive password prompt.
-3. Confirm the configured key and pinned `known_hosts` file match the target.
-4. Run `vm-start` to wait for bounded QNX 8.0 identity verification. Do not
-   replace identity checks with a ping or a host-side mock.
-5. If a prior v2 run reports cleanup as unverified, use
-   `python scripts\system_plan.py recover-run --help` and recover only the
-   exact pending run ID. Do not delete the pending-run record or kill unrelated
-   target processes.
-6. Inspect that run's local evidence directory and logs before retrying. If
-   the configured guest cannot be reached or identity fails, stop and resolve
-   the target configuration; use recordings only as clearly labeled demos.
-
-To stop the VM intentionally, use `python scripts\phase0.py --config
-.local\phase0.json vm-stop` after active native work has completed.
+1. Check the network, target identity, SSH key, and pinned host key before running again.
+2. If QNX is managed by VMware, use `vm-start` to wait for the target identity checks.
+3. If v2 cleanup remains unverified, use `python scripts\system_plan.py recover-run --help` to recover the exact pending run ID. Keep that recovery record. Do not kill unrelated processes or delete a pending record to force a retry.
+4. Inspect local evidence beneath `artifacts/` if a case returns no verdict. An unavailable target does not count as a failed engineering design. Once all native work has completed, `python scripts\phase0.py --config .local\phase0.json vm-stop` stops the configured VMware target if desired.
