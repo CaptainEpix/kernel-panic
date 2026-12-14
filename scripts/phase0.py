@@ -640,6 +640,7 @@ def require_target_config(config: dict[str, Any]) -> tuple[str, str, str, str | 
         raise Phase0Error("set target_host, target_user, and identity_file in the local config")
     if not re.fullmatch(r"[A-Za-z0-9_.-]+", host) or not re.fullmatch(r"[A-Za-z0-9_.-]+", user):
         raise Phase0Error("target_host/target_user contains unsupported characters")
+    target_port(config)
     identity_path = Path(os.path.expandvars(os.path.expanduser(identity)))
     if not identity_path.is_file():
         raise Phase0Error(f"SSH identity file does not exist: {identity_path}")
@@ -655,6 +656,18 @@ def require_target_config(config: dict[str, Any]) -> tuple[str, str, str, str | 
             raise Phase0Error(f"known_hosts_file does not exist: {known_hosts_path}")
         known_hosts = str(known_hosts_path)
     return host, user, str(identity_path), known_hosts
+
+
+def target_port(config: dict[str, Any]) -> int:
+    port = config.get("target_port", 22)
+    if type(port) is not int or not 1 <= port <= 65535:
+        raise Phase0Error("target_port must be an integer from 1 to 65535")
+    return port
+
+
+def target_destination(config: dict[str, Any], host: str, user: str) -> str:
+    port = target_port(config)
+    return f"{user}@{host}:{port}" if port != 22 else f"{user}@{host}"
 
 
 def ssh_options(identity: str, known_hosts: str | None) -> list[str]:
@@ -675,7 +688,11 @@ def ssh_options(identity: str, known_hosts: str | None) -> list[str]:
         identity,
     ]
     if known_hosts:
-        options.extend(["-o", f"UserKnownHostsFile={known_hosts}"])
+        # OpenSSH parses this option a second time, after argv decoding.
+        path = Path(known_hosts).resolve().as_posix()
+        if '"' in path or any(ord(char) < 32 for char in path):
+            raise Phase0Error("known_hosts_file contains unsupported characters")
+        options.extend(["-o", f'UserKnownHostsFile="{path}"'])
     return options
 
 
@@ -688,11 +705,13 @@ def ssh_run(
     operation: str = "SSH command",
     retries: int = 0,
 ) -> subprocess.CompletedProcess[str]:
+    address, _, port = destination.partition(":")
     command = [
         shutil.which("ssh") or "ssh",
         "-n",
         *ssh_options(identity, known_hosts),
-        destination,
+        *(["-p", port] if port else []),
+        address,
         remote_command,
     ]
     for attempt in range(retries + 1):
@@ -818,11 +837,13 @@ def scp_upload_many(
     timeout: float,
     retries: int = 1,
 ) -> None:
+    address, _, port = destination.partition(":")
     command = [
         shutil.which("scp") or "scp",
         *ssh_options(identity, known_hosts),
+        *(["-P", port] if port else []),
         *(str(source) for source in sources),
-        f"{destination}:{remote_directory}/",
+        f"{address}:{remote_directory}/",
     ]
     names = ", ".join(source.name for source in sources)
     for attempt in range(retries + 1):
@@ -910,7 +931,7 @@ def start_vmware_target(config: dict[str, Any],
     vmx_file = vmware_vmx_file(config, required=True)
     vm_started = ensure_vmware_target_started(config)
     target_identity, _ = wait_for_target_identity(
-        f"{user}@{host}",
+        target_destination(config, host, user),
         identity,
         known_hosts,
         command_timeout(config),
@@ -934,7 +955,7 @@ def stop_vmware_target(config: dict[str, Any]) -> dict[str, Any]:
         return {"passed": True, "already_stopped": True, "vmware_vmx_path": str(vmx_file)}
 
     host, user, identity, known_hosts = require_target_config(config)
-    destination = f"{user}@{host}"
+    destination = target_destination(config, host, user)
     command_limit = command_timeout(config)
     target_identity, _ = wait_for_target_identity(
         destination,
@@ -1037,7 +1058,7 @@ def run_native(
     command_limit = command_timeout(config)
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
     remote_dir = f"{base_dir}/{run_id}"
-    destination = f"{user}@{host}"
+    destination = target_destination(config, host, user)
     local_run_dir = ROOT / "artifacts" / "runs" / run_id
     local_run_dir.mkdir(parents=True, exist_ok=False)
     result_data: dict[str, Any] = {

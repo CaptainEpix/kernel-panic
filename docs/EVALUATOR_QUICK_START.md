@@ -2,15 +2,16 @@
 
 ## Recorded demonstration
 
-1. Install Python 3.10 or later. Clone the repository or extract the source ZIP to a writable directory.
-2. From the checkout root, run `scripts\launch_game.cmd` on Windows, or `python scripts/frontend.py` if Python is already on `PATH`. Open `http://127.0.0.1:8765/`.
-3. On a fresh profile, choose **Open workstation without guidance** and **Accept Work Order**. On a returning profile, select **First Shift** on the campaign map and enter the Work Order. The direct URL is `http://127.0.0.1:8765/?assignment=assignment_01_first_shift`.
-4. Under **Local Recordings**, choose an item marked **Demo** and select **Load recording**. Choose **Play** on the execution graph or inspect the Event Recorder. **Return to design** restores your draft.
+1. [Download or clone the source](INSTALLATION.md#get-the-source) and install Python 3.10 or later.
+2. Double-click **Launch-Demo.cmd** on Windows, or run `python scripts/recorded_demo.py` from an existing terminal. Open the printed local URL if the browser does not open.
+3. Pick a Work Order and press **Play**. Use **Step** or **Event recorder** to inspect exact timestamps.
 
-The demos came from genuine QNX 8.0 runs and are included in the repository. This procedure replays recorded evidence, requires no QNX connection, executes no new native workload, and awards no campaign credit or optimization record. [Published recordings](VERIFICATION.md#recorded-demonstrations)
+The demo plays genuine historical QNX 8.0 evidence in a read-only viewer. It needs no SDK, license, or target, and cannot award campaign credit or optimization records. The normal workstation also retains its **Local Recordings** control. [Published recordings](VERIFICATION.md#recorded-demonstrations)
 
 ## Native gameplay
 
-Install the [QNX SDP](https://www.qnx.com/getqnx) and configure a running QNX 8.0 x86-64 target you can authenticate to with pinned SSH/SCP. You can use an existing compatible target. See the [installation guide](INSTALLATION.md#connect-an-existing-qnx-target) for the private JSON configuration and smoke test.
+Run **Setup-KernelPanic.cmd** and choose **Connect an existing QNX target** if you already have the SDK and an independently managed QNX 8.0 x86-64 target. The installer verifies pinned SSH, builds the native programs and runs a hello and two-client IPC smoke test. For installation from scratch, follow the [complete guided Windows path](INSTALLATION.md#c-complete-guided-windows-installation).
 
-Launch the game and choose **Begin training** for the guided lessons. **Run case** executes one trusted case on the target. **Certify all cases**, available in Evaluation, runs the full set and can award campaign credit. A failure to verify or clean up a native workload prevents certification. [Recovery](INSTALLATION.md#recovery)
+After setup, run **Launch-KernelPanic.cmd** or use the existing `scriptslaunch_game.cmd` workflow. Choose **Begin training**. **Run case** executes one trusted case on the target. **Certify all cases** in the Evaluation window tests the full contract and can award campaign credit. Unverified native results or cleanup failures cannot certify a design.
+
+[Connect an existing target](INSTALLATION.md#connect-an-existing-qnx-target) · [Recovery](INSTALLATION.md#recovery) · [Hands-on QNX codelab](tutorials/priority-inheritance.md)

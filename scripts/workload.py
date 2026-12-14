@@ -968,7 +968,7 @@ def run_timeout_cleanup_test(spec: dict[str, Any], config_path: Path,
         if config.get("vmware_vmx"):
             phase0.start_vmware_target(config)
         host, user, identity, known_hosts = phase0.require_target_config(config)
-        destination = f"{user}@{host}"
+        destination = phase0.target_destination(config, host, user)
         identity_data, identity_log = phase0.wait_for_target_identity(
             destination, identity, known_hosts, phase0.command_timeout(config),
             phase0.target_ready_timeout(config),
@@ -1106,7 +1106,7 @@ def run_native(spec: dict[str, Any], config_path: Path, trial_count: int,
         stage_timings["build_cache_reused"] = _ensure_native_build(config)
         stage_timings["native_build_ms"] = round((time.perf_counter() - stage_started) * 1000, 3)
         host, user, identity, known_hosts = phase0.require_target_config(config)
-        destination = f"{user}@{host}"
+        destination = phase0.target_destination(config, host, user)
         _raise_if_cancelled(cancel_event)
         stage_started = time.perf_counter()
         try:

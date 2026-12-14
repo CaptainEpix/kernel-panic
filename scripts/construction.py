@@ -554,7 +554,7 @@ def _run_trial(spec: dict[str, Any], config: dict[str, Any], trial_number: int,
     command_limit = phase0.command_timeout(config)
     try:
         host, user, identity, known_hosts = phase0.require_target_config(config)
-        destination = f"{user}@{host}"
+        destination = phase0.target_destination(config, host, user)
         phase0.ensure_vmware_target_started(config)
         started = time.perf_counter()
         target_identity, identity_log = phase0.wait_for_target_identity(

@@ -5,6 +5,7 @@
   "mkqnximage": "mkqnximage",
   "vmware_vmx": "C:\\Users\\OWNER\\qnx_phase0_vmware\\local\\vmware_files\\vmware.vmx",
   "target_host": "192.0.2.10",
+  "target_port": 22,
   "target_user": "root",
   "identity_file": "C:\\Users\\OWNER\\.ssh\\qnx_qsti_ed25519",
   "known_hosts_file": "C:\\Users\\OWNER\\.ssh\\known_hosts",

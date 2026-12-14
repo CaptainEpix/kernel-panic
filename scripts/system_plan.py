@@ -1558,7 +1558,7 @@ def _run_native_guard_tests(config_path: Path) -> dict[str, Any]:
     config = phase0.load_config(config_path)
     build = build_native(config)
     host, user, identity, known_hosts = phase0.require_target_config(config)
-    destination = f"{user}@{host}"
+    destination = phase0.target_destination(config, host, user)
     phase0.ensure_vmware_target_started(config)
     target_identity, identity_log = phase0.wait_for_target_identity(
         destination, identity, known_hosts, phase0.command_timeout(config),
@@ -1668,7 +1668,7 @@ def _run_trial(assignment: dict[str, Any], plan: dict[str, Any], case_id: str,
         check_cancelled()
         set_stage("Checking QNX target identity")
         host, user, identity, known_hosts = phase0.require_target_config(config)
-        destination = f"{user}@{host}"
+        destination = phase0.target_destination(config, host, user)
         preflight_deadline = time.monotonic() + PREFLIGHT_TIMEOUT_SECONDS
         configured_ready_timeout = phase0.target_ready_timeout(config)
         startup_budget = min(VMWARE_START_TIMEOUT_SECONDS,
@@ -2079,7 +2079,7 @@ def recover_remote_run(run_id: str, config_path: Path) -> dict[str, Any]:
 def _recover_remote_run(run_id: str, config_path: Path) -> dict[str, Any]:
     config = phase0.load_config(config_path)
     host, user, identity, known_hosts = phase0.require_target_config(config)
-    destination = f"{user}@{host}"
+    destination = phase0.target_destination(config, host, user)
     phase0.ensure_vmware_target_started(config)
     identity_data, identity_log = phase0.wait_for_target_identity(
         destination, identity, known_hosts, phase0.command_timeout(config),

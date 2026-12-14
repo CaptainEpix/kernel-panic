@@ -14,6 +14,7 @@ import threading
 import time
 import traceback
 import uuid
+import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
@@ -826,7 +827,7 @@ class FrontendApp:
             config = phase0.load_config(self.config_path)
             host, user, identity, known_hosts = phase0.require_target_config(config)
             details, _ = phase0.wait_for_target_identity(
-                f"{user}@{host}", identity, known_hosts,
+                phase0.target_destination(config, host, user), identity, known_hosts,
                 min(5, phase0.command_timeout(config)), 2)
             return {"state": "READY", "identity": _public_identity(details),
                     "message": "QNX 8.0 identity verified; each native job verifies identity again."}
@@ -1270,13 +1271,17 @@ def create_server(app: FrontendApp | None = None,
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--open-browser", action="store_true", help="open the workstation in the default browser")
     args = parser.parse_args(argv)
     if not 1 <= args.port <= 65535:
         parser.error("--port must be between 1 and 65535")
     server = create_server(port=args.port)
-    print(f"KERNEL PANIC workstation: http://127.0.0.1:{server.server_port}")
+    url = f"http://127.0.0.1:{server.server_port}/"
+    print(f"KERNEL PANIC workstation: {url}", flush=True)
     print("Bound to localhost only. Press Ctrl+C to stop; native jobs keep QNX running.")
     try:
+        if args.open_browser:
+            webbrowser.open(url)
         server.serve_forever()
     except KeyboardInterrupt:
         pass

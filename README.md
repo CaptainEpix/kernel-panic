@@ -38,9 +38,9 @@ The graph animates application events and paired application-level spans. CPU re
 
 ## Try it
 
-**Recorded demonstration.** From a writable checkout, run `scripts\launch_game.cmd` and open the printed loopback URL. Follow the [recorded demonstration quick start](docs/EVALUATOR_QUICK_START.md#recorded-demonstration) to replay genuine historical QNX evidence without installing the SDK. Replay is read-only and awards no certification.
+**Recorded demonstration.** Run `Launch-Demo.cmd` from a writable checkout. The read-only recording viewer opens directly in the browser. Follow the [recorded demonstration quick start](docs/EVALUATOR_QUICK_START.md#recorded-demonstration) to replay genuine historical QNX evidence without installing the SDK. Replay is read-only and awards no certification.
 
-**Native gameplay.** Connect the same workstation to a licensed QNX 8.0 x86-64 target. The tested setup uses Windows 10, Python 3.12, QNX SDP 8.0, VMware Workstation, and key-based OpenSSH. The [installation guide](docs/INSTALLATION.md) covers prerequisites, an existing-target shortcut, build, smoke test, launch, and exact-ID cleanup recovery.
+**Native gameplay.** Run `Setup-KernelPanic.cmd` to connect a licensed QNX 8.0 x86-64 target, then `Launch-KernelPanic.cmd` to play. The tested setup uses Windows 10, Python 3.12, QNX SDP 8.0, VMware Workstation, and key-based OpenSSH. The [installation guide](docs/INSTALLATION.md) covers prerequisites, an existing-target shortcut, build, smoke test, launch, and exact-ID cleanup recovery.
 
 ## Verification and documentation
 

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KERNEL PANIC | Recorded demonstration</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="workstation.css">
+  <link rel="stylesheet" href="playback.css">
+  <script src="audio.js" defer></script>
+  <script src="training.js" defer></script>
+  <script src="execution-graph.js" defer></script>
+  <script src="playback.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <main class="workspace" style="width: min(96%, 1400px); margin: 1rem auto">
+    <header class="panel" style="padding: 1rem">
+      <h1>KERNEL PANIC</h1>
+      <h2>Recorded demonstration</h2>
+      <p>Inspect historical QNX 8.0 executions. Playback is read-only and cannot run new workloads or award campaign certification.</p>
+      <label for="demo-recording">Work Order recording</label>
+      <select id="demo-recording" disabled></select>
+      <p id="demo-status" role="status">Loading recorded evidence…</p>
+    </header>
+    <section id="schematic-playback" class="schematic-playback" aria-label="Recorded execution" hidden></section>
+    <section id="demo-results" aria-label="Recorded evaluation"></section>
+  </main>
+  <dialog id="recorder-dialog" class="work-order-dialog panel" aria-labelledby="recorder-title">
+    <form method="dialog"><button class="button button-quiet">Close</button></form>
+    <h2 id="recorder-title" tabindex="-1">Event recorder</h2>
+    <div id="event-recorder">
+      <label for="demo-event">Select a recorded event</label>
+      <input id="demo-event" type="range" min="0" value="0">
+      <p id="demo-event-detail"></p>
+    </div>
+  </dialog>
+  <span hidden><select id="demo-trial" aria-label="Recorded case"></select><button id="open-event-recorder"></button></span>
+</body>
+</html>

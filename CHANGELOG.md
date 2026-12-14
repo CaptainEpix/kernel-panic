@@ -1,5 +1,11 @@
 # Changelog
 
+## Judge deployment candidate
+
+- Added standalone read-only recorded playback, guided Windows setup, existing-target verification and sanitized diagnostics.
+- Documented complete vendor installation, SSH host-key pinning, exact-ID recovery, and QEMU and hosted deployment feasibility.
+- Corrected codelab UTF-8 presentation and added optional SSH ports for compatible existing targets.
+
 ## Hackathon build
 
 - Added the branching campaign home, continuation controls, a final Work Order gate based on current certificates, and a replayable completion screen.
