@@ -8,7 +8,7 @@
 
 These recordings come from QNX 8.0. Playback requires no SDK, license, or target. It cannot certify a Work Order or set a personal record. [Published recordings](VERIFICATION.md#recorded-demonstrations)
 
-To build or review the static GitHub Pages preview, use the [static export instructions](DEPLOYMENT_ASSESSMENT.md#hosted-recorded-preview).
+The same recordings play in the [browser preview](https://captainepix.github.io/kernel-panic/) with nothing to install. To build or review that static GitHub Pages preview, use the [static export instructions](DEPLOYMENT_ASSESSMENT.md#hosted-recorded-preview).
 
 ## Native gameplay
 

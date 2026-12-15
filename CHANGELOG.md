@@ -1,5 +1,12 @@
 # Changelog
 
+## Final publication
+
+- Added the [competition trailer](https://www.youtube.com/watch?v=TwgUoIZ4aZU) and the [recorded browser preview](https://captainepix.github.io/kernel-panic/) to the README and release notes. The preview replays historical QNX recordings only.
+- Refreshed the README screenshots from the final build.
+- Updated the development acknowledgements, including Anthropic Claude's trailer production, and restated that the ElevenLabs audio is separate from the MIT license.
+- Published the recorded preview with the existing manual GitHub Pages workflow. Gameplay, Work Orders, contracts, engines and audio are unchanged.
+
 ## Final editorial review
 
 - Rewrote all fourteen Work Order briefs, both training sequences, operation and handbook text, evaluation and status messages, qualification, the ending and the public guides. Requirements, cases, budgets and contract revisions are unchanged.

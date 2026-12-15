@@ -1,5 +1,7 @@
 # KERNEL PANIC hackathon build
 
+[Competition trailer](https://www.youtube.com/watch?v=TwgUoIZ4aZU) · [Recorded browser preview](https://captainepix.github.io/kernel-panic/) · [Priority inheritance codelab](tutorials/priority-inheritance.md)
+
 - Fourteen engineering assignments with 43 trusted test cases, guided commissioning, qualification, branching field contracts, and a final capstone.
 - Real QNX 8.0 execution using native threads, scheduling, POSIX mutexes and synchronous QNX IPC.
 - Graphical system construction, Work Order briefings, recorded execution playback, full-case certification and personal optimization records.

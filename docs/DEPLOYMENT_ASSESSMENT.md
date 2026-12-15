@@ -19,9 +19,9 @@ python scripts/export_recorded_demo.py .local/preview/kernel-panic
 python -m http.server --bind 127.0.0.1 --directory .local/preview 8000
 ```
 
-Open [the local repository-subpath preview](http://127.0.0.1:8000/kernel-panic/). The viewer loads scripts, styles and recordings relative to that directory. The same export is suitable for the proposed [GitHub Pages preview](https://captainepix.github.io/kernel-panic/) after owner approval.
+Open [the local repository-subpath preview](http://127.0.0.1:8000/kernel-panic/). The viewer loads scripts, styles and recordings relative to that directory. The same export is published as the [GitHub Pages preview](https://captainepix.github.io/kernel-panic/).
 
-After publication approval, fast-forward the reviewed candidate to `main` without a release tag. In GitHub open **Settings → Pages**, and under **Build and deployment** select **GitHub Actions**. Then open **Actions → Deploy recorded judge preview → Run workflow**, select **main**, and confirm **Run workflow**. The [workflow](../.github/workflows/recorded-preview.yml) runs only by manual dispatch and publishes only the allowlisted export. Compare the deployment's commit to the approved SHA and test the URL without signing in before adding it to the submission. Pages is not enabled by preparing the workflow. [GitHub Pages publishing setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+The preview is deployed from `main`. To set it up again, in GitHub open **Settings → Pages**, and under **Build and deployment** select **GitHub Actions**. Then open **Actions → Deploy recorded judge preview → Run workflow**, select **main**, and confirm **Run workflow**. The [workflow](../.github/workflows/recorded-preview.yml) runs only by manual dispatch and publishes only the allowlisted export. Compare the deployment's commit to the approved SHA and test the URL without signing in before adding it to the submission. Pages is not enabled by preparing the workflow. [GitHub Pages publishing setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Native workstation exposure review
 

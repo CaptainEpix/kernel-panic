@@ -8,9 +8,13 @@ Inspired by *TIS-100* and *SHENZHEN I/O*.
 
 QNX Global Hackathon entry · **Developer Tooling & Host Tools**
 
-![KERNEL PANIC campaign map showing fourteen Work Orders and two field-contract branches converging at Harbor Exchange](docs/media/campaign.webp)
+![KERNEL PANIC campaign map at 8 of 14 Work Orders, with two field-contract branches converging at Harbor Exchange](docs/media/campaign.webp)
 
-[Try the recorded demonstration](docs/EVALUATOR_QUICK_START.md#recorded-demonstration) · [Build and play on QNX](docs/INSTALLATION.md) · [Inspect native evidence](docs/VERIFICATION.md) · [Hands-on QNX codelab](docs/tutorials/priority-inheritance.md)
+**[▶ Watch the competition trailer](https://www.youtube.com/watch?v=TwgUoIZ4aZU)** · **[Open the recorded browser preview](https://captainepix.github.io/kernel-panic/)** · **[Hands-on QNX codelab](docs/tutorials/priority-inheritance.md)**
+
+The browser preview replays historical QNX 8.0 recordings. It does not run QNX or award campaign credit.
+
+[Build and play on QNX](docs/INSTALLATION.md) · [Inspect native evidence](docs/VERIFICATION.md) · [Recorded demonstration quick start](docs/EVALUATOR_QUICK_START.md#recorded-demonstration)
 
 ## From commissioning to Harbor Exchange
 
@@ -22,7 +26,7 @@ Many construction orders accept more than one architecture. The editor uses a bo
 
 | Construction workstation | Recorded native execution |
 | --- | --- |
-| ![Batch Ledger starter in the construction editor with the schematic and parameter inspector](docs/media/construction.webp) | ![Special Delivery playback drawing a QNX message exchange between worker lanes](docs/media/playback.webp) |
+| ![Batch Ledger guided practice in the construction editor, with the canvas, component inspector and the published ledger total in the execution graph](docs/media/construction.webp) | ![Telemetry Router playback drawing QNX message exchanges between sensor, router and reporter lanes](docs/media/playback.webp) |
 
 [View a commissioning certification report](docs/media/certification.webp)
 
@@ -40,7 +44,7 @@ The graph animates application events and paired application-level spans. CPU re
 
 ## Try it
 
-**Recorded demonstration.** Run `Launch-Demo.cmd` from a writable checkout. The read-only recording viewer opens directly in the browser. Follow the [recorded demonstration quick start](docs/EVALUATOR_QUICK_START.md#recorded-demonstration) to replay genuine historical QNX evidence without installing the SDK. Replay is read-only and awards no certification.
+**Recorded demonstration.** Open the [recorded browser preview](https://captainepix.github.io/kernel-panic/), or run `Launch-Demo.cmd` from a writable checkout. The read-only recording viewer opens directly in the browser. Follow the [recorded demonstration quick start](docs/EVALUATOR_QUICK_START.md#recorded-demonstration) to replay genuine historical QNX evidence without installing the SDK. Replay is read-only and awards no certification.
 
 **Native gameplay.** Run `Setup-KernelPanic.cmd` to connect a licensed QNX 8.0 x86-64 target, then `Launch-KernelPanic.cmd` to play. The tested setup uses Windows 10, Python 3.12, QNX SDP 8.0, VMware Workstation, and key-based OpenSSH. The [installation guide](docs/INSTALLATION.md) covers prerequisites, an existing-target shortcut, build, smoke test, launch, and exact-ID cleanup recovery.
 
@@ -53,10 +57,18 @@ The graph animates application events and paired application-level spans. CPU re
 
 ## Development and acknowledgements
 
-CaptainEpix originated the concept, directed design, reviewed implementations, manually playtested the game, and selected and approved the audio. ChatGPT assisted design research and planning. JetBrains Junie contributed during earlier implementation. OpenAI Codex assisted implementation, test automation, verification, and release preparation. ElevenLabs generated the selected music and sound effects. All gameplay, execution, and evaluation run locally without LLM inference or an AI service account.
+CaptainEpix originated the concept, directed design, reviewed implementations, manually playtested the game, selected and approved the audio, and approved the trailer.
+
+- ChatGPT assisted design research and planning.
+- JetBrains Junie Lite contributed during earlier implementation.
+- OpenAI Codex assisted implementation, test automation, verification, and release preparation.
+- Anthropic Claude (Claude Code) assisted the final editorial pass and the final release integration and publication. It also produced the [competition trailer](https://www.youtube.com/watch?v=TwgUoIZ4aZU) under the owner's direction: it captured gameplay and live QNX runs from isolated QA profiles, typeset the source and terminal excerpts, and edited and mastered the video. The trailer has no narration, synthetic voice, or generated imagery.
+- ElevenLabs generated the soundtrack and sound effects, which the owner selected. The trailer reuses the same approved soundtrack; no audio was generated for it.
+
+All gameplay, execution, and evaluation run locally without LLM inference or an AI service account.
 
 The game draws design inspiration from Zachtronics. Axiom Systems is fictional. KERNEL PANIC is an independent project.
 
 ## License
 
-The original software and documentation are under the [MIT License](LICENSE). The third-party game audio has separate terms. Obtain QNX, the SDK, and any target environment directly from their providers. [Asset licenses](ASSET_LICENSES.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+The original software and documentation are under the [MIT License](LICENSE). The ElevenLabs music and sound effects in the game and the trailer have separate terms and are not covered by the MIT License. Obtain QNX, the SDK, and any target environment directly from their providers. [Asset licenses](ASSET_LICENSES.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
